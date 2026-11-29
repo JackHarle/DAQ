@@ -1457,6 +1457,10 @@ table.stats3 th {
   height: 10px;
   border-radius: 5px;
 }
+@media (max-width: 700px) {
+  /* keep slider thumbs out of the iOS/Android edge-swipe zone (it goes Back/Forward) */
+  input[type=range] { width: calc(100% - 24px); margin-left: 12px; margin-right: 12px; }
+}
 input[type=range] {
   padding: 0;
   border: 0;
@@ -3061,7 +3065,7 @@ nav.tabs .ico {
 <body>
 <header>
   <div class="top">
-    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.24c</span></h1>
+    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.28b</span></h1>
     <span class="toprt"><span class="chip" id="linkChip"><span class="dot" id="linkDot"></span><span id="linkText">No logger</span></span>
     <button type="button" class="gear" id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
   </div>
@@ -4483,8 +4487,8 @@ const o=e.slice().sort((t,e)=>(e.partial?0:1)-(t.partial?0:1)).map(t=>p.find(e=>
 },"first time"),c=o.length?o.reduce((t,e)=>e.time<t.time?e:t):null,u=c||(i&&i.rideKey!==r.rideKey?i:null),f="loop"===e.kind?"loop":"trail",h=r.partial&&r.sec?P("span",{class:"pill"},"part: "+(r.sec[1]-r.sec[0]===1?"section "+(r.sec[0]+1):"sections "+(r.sec[0]+1)+"–"+r.sec[1])+" of "+(e.splits.length+1)):SEG.ranked(r)?l:P("span",{class:"pill"
 },"manual"===r.method||r.user||r.from?"placed by you":"≈ GPS time");a.append(P("div",{class:"segline"},P("a",{href:"#",onclick:t=>{t.preventDefault(),ve(e.id,r.id)}},e.name)," ",P("b",null,E(r.time))," ",h,r.user&&SEG.ranked(r)?P("span",{class:"muted"}," · you said so"):null,P("button",{class:"linkbtn",onclick:()=>it(t,r.t0,r.t1,e.id,"no")},"Not this "+f))),u&&a.append(P("div",{class:"gainloss"
 },Pe(e,r,u)),Te(null,()=>{const o=C(u.rideKey);o&&n.openCompare(o.id,[u.t0,u.t1],t.id,[r.t0,r.t1],e.name+": "+(u===c?"your best":"best")+" "+E(u.time)+" (A) vs this run "+E(r.time)+" (B)","loss")}))}for(const n of st(t.key).filter(t=>"no"===t.state&&at(t.t0,t.t1,e.t0,e.t1)>=.5)){const e=p.find(t=>t.id===n.segId);e&&a.append(P("div",{class:"muted segline"},"Not "+e.name+" · ",P("button",{
-class:"linkbtn",onclick:()=>it(t,n.t0,n.t1,n.segId,null)},"Undo")))}const h=P("div",{class:"assignbox hidden"});a.append(P("button",{class:"linkbtn",onclick:()=>{if(h.classList.toggle("hidden"),h.classList.contains("hidden"))return;h.textContent="";const n=gt.get(t.key),o=p.filter(t=>!n||!1!==SEG.ye(t,n));h.append(P("div",{class:"muted"},o.length?"This run is:":"No trails near this ride yet."))
-;for(const s of o)h.append(P("button",{class:"btn small",onclick:()=>{h.classList.add("hidden"),it(t,e.t0,e.t1,s.id,"yes")}},s.name+("loop"===s.kind?" (loop)":"")));h.append(P("button",{class:"btn small primary",onclick:()=>Jt(null,{ride:t,t0:e.t0,t1:e.t1})},"New trail from this run"))}
+class:"linkbtn",onclick:()=>it(t,n.t0,n.t1,n.segId,null)},"Undo")))}const h=P("div",{class:"assignbox hidden"});a.append(P("button",{class:"linkbtn","data-ak":t.key+"@"+e.t0,onclick:()=>{if(h.classList.toggle("hidden"),window.__ak=h.classList.contains("hidden")?null:t.key+"@"+e.t0,h.classList.contains("hidden"))return;h.textContent="";const n=gt.get(t.key),o=p.filter(t=>!n||!1!==SEG.ye(t,n));h.append(P("div",{class:"muted"},o.length?"This run is:":"No trails near this ride yet."))
+;for(const s of o)h.append(P("button",{class:"btn small",onclick:()=>{window.__ak=null,h.classList.add("hidden"),it(t,e.t0,e.t1,s.id,"yes")}},s.name+("loop"===s.kind?" (loop)":"")));h.append(P("button",{class:"btn small primary",onclick:()=>{window.__ak=null,window.SA_APP.showView("trails",{from:"Rides"}),Jt(null,{ride:t,t0:e.t0,t1:e.t1}),requestAnimationFrame(()=>{const s=document.getElementById("trNew");s&&s.scrollIntoView({block:"start"})})}},"New trail from this run"))}
 },s.length?s.some(t=>t.partial)?"This run is a whole trail…":"Wrong trail? Which trail is this…":"Which trail is this?"),h);const d=s.length&&s[0].stats?s[0].stats:null,m=P("div",{class:"runnums muted"
 },"Adding up…"),M=t=>(m.textContent=t?["Fork "+(null==t.travelF?"no sensor":Nt(t.travelF)+" travel"),"rear "+(null==t.travelR?"no sensor":Nt(t.travelR)+" travel"),n.plural((t.bottomF||0)+(t.bottomR||0),"bottom-out"),"packing "+Math.round(t.packing)+"/100",t.kmh?t.kmh+" km/h avg":""].filter(Boolean).join(" · "):"",t);k.push(d?Promise.resolve(M(d)):async function(t,e){const o=t.key+"@"+e.t0
 ;if(At.has(o))return At.get(o);const s=await Q(t),r=SEG.de(s.parsed,n.params(t.id),{t0:e.t0,t1:e.t1,time:e.t1-e.t0},null,s.r.zero);return At.set(o,r),r}(t,e).then(M).catch(()=>(m.textContent="",null))),a.append(P("div",{class:"row",style:"margin-top:4px"},P("button",{class:"btn small",onclick:()=>n.openAnalyze(t.id,e.t0,e.t1,"stats",i+(c?" · "+c.name:"")+" ("+Bt(R(t)+1e3*e.t0)+")")
@@ -4587,7 +4591,7 @@ isFinite(l)?Math.abs(l)<.005?"±0.00":(l>0?"+":"−")+Math.abs(l).toFixed(2):"�
 const e=t.partial?"part"+(t.sec?": "+(t.sec[1]-t.sec[0]===1?"section "+(t.sec[0]+1):"sections "+(t.sec[0]+1)+"–"+t.sec[1])+" of "+(s.splits.length+1):""):t.okS&&t.okE?"placed by hand":"≈ GPS time";R.append(P("tr",{class:"unranked"+(A&&A.id===t.id?" sel":""),onclick:()=>{A=t,Ae(!1)}},P("td",null,"–"),P("td",{class:"l"},xe(t)),P("td",{class:"l wide"
 },L(t.when)),P("td",null,(t.partial?"":"≈ ")+E(t.time)),P("td",{class:"l",colspan:3},P("span",{class:"muted"},e+" · not ranked"))))}T.append(R),b.append(P("div",{class:"row",style:"justify-content:space-between"},P("h2",{style:"margin:0"},"Leaderboard"),P("div",{class:"seg"},P("button",{"aria-pressed":"new"===F?"true":"false",onclick:()=>{F="new",Ae(!1)}},"Newest"),P("button",{
 "aria-pressed":"best"===F?"true":"false",onclick:()=>{F="best",Ae(!1)}},"Best per rider"),P("button",{"aria-pressed":"all"===F?"true":"false",onclick:()=>{F="all",Ae(!1)}},"Fastest"))),a.length?P("div",{class:"tbl"},T):P("div",{class:"empty"},et?"Checking your rides…":"No runs found yet. New rides are checked as they arrive."),a.length?P("div",{class:"muted"
-},"Tap a run to see it below. Only whole runs timed at the start and finish rank; parts of the trail and GPS-only times (≈) are listed under them. * tune carried over from an earlier ride on the same bike."):null),r.append(b),A&&r.append(function(t,e,o,s){const r=C(e.rideKey),a=J(r),i=P("div",{class:"card"}),l=o&&o.id!==e.id?o:s.find(t=>t.id!==e.id)||null,c=P("select",{"aria-label":"Compare with"
+},"Tap a run to see it below. Only whole runs timed at the start and finish rank; parts of the trail and GPS-only times (≈) are listed under them. * tune carried over from an earlier ride on the same bike."):""),r.append(b),A&&r.append(function(t,e,o,s){const r=C(e.rideKey),a=J(r),i=P("div",{class:"card"}),l=o&&o.id!==e.id?o:s.find(t=>t.id!==e.id)||null,c=P("select",{"aria-label":"Compare with"
 });for(const n of s)n.id!==e.id&&c.append(P("option",{value:n.id,selected:!(!l||n.id!==l.id)||null},E(n.time)+" · "+B(n.rider)+" · "+L(n.when)+" · "+n.rideName));const u=()=>s.find(t=>t.id===c.value)||l,f=P("table",{class:"stats3"}),d=()=>{f.textContent="";const t=u()
 ;f.append(P("thead",null,P("tr",null,P("th",null,""),P("th",null,"This run"),P("th",null,t?t===o?"Best":"Other":""),P("th",null,"Difference"))));const n=P("tbody");for(const[o,s,r,a,i]of Re){const l=t=>"number"==typeof t&&Number.isFinite(t)?t:NaN,c=l(s(e)),u=t?l(s(t)):NaN;if(!Number.isFinite(c)&&!Number.isFinite(u))continue;let f=Number.isFinite(c)&&Number.isFinite(u)?c-u:NaN
 ;Number.isFinite(f)&&Math.abs(f)<.5*Math.pow(10,-r)&&(f=0);const h=!isFinite(f)||Math.abs(f)<Math.pow(10,-r)||0===a?"":a>0==f>0?"better":"worse";n.append(P("tr",null,P("td",null,o),P("td",null,i?i(c):N(c,r)),P("td",null,t?i?i(u):N(u,r):""),P("td",{class:h},isFinite(f)?(f>0?"+":f<0?"−":"")+(i&&"Time"===o?Math.abs(f).toFixed(2)+" s":N(Math.abs(f),r)):"")))}f.append(n)},p=P("div",{class:"gainloss"
@@ -4660,9 +4664,9 @@ const e=t.target.closest&&t.target.closest(".modepick button[data-mode]");e&&e.d
 ;const M=new Map;let w=null,b=null,k=null,v=!1;if(null==o.get("params",null))try{const t=JSON.parse(localStorage.getItem("suspensionAnalyzerSettings")||"null");if(t&&"object"==typeof t){const e={};["frontTravel","rearTravel","frontPotStroke","rearPotStroke","velocityFilterWindow","rearA","rearB","rearC","rearD","velocityWindow","velocityThreshold"].forEach(n=>{const o=parseFloat(t[n])
 ;isFinite(o)&&(e[n]=o)}),["invertFront","invertRear"].forEach(n=>{"boolean"==typeof t[n]&&(e[n]=t[n])}),["savgol","moving_average","none"].includes(t.filterType)&&(e.filterType=t.filterType),Object.keys(e).length&&(o.set("params",e),v=!0)}}catch(e){}let x=Object.assign({},SA.DEFAULTS,o.get("params",{}));function A(t){setTimeout(()=>(t?t.querySelectorAll(".js-plotly-plot"):[]).forEach(t=>{
 null!==t.offsetParent&&window.Plotly&&Promise.resolve(Plotly.Plots.resize(t)).catch(()=>{})}),30)}delete x.trimStart,delete x.trimEnd;const F={rides:"Rides",trails:"Trails",analyze:"Analyze",compare:"Compare",setup:"Settings"};let S=null;function N(n,s){if(s=s||{},S!==n&&!s.pop)try{S?(history.replaceState(Object.assign({},history.state,{v:S,y:window.scrollY}),""),history.pushState({v:n,
-from:s.from||null},"")):history.replaceState(Object.assign({},history.state,{v:n}),"")}catch(e){}const r=S!==n;if(S=n,document.querySelectorAll("nav.tabs button").forEach(t=>t.classList.toggle("on",t.dataset.view===n)),document.querySelectorAll("section.view").forEach(t=>t.classList.toggle("on",t.id==="view-"+n)),o.set("view",n),function(e,n){
+from:s.from||null},"")):history.replaceState(Object.assign({},history.state,{v:n}),"")}catch(e){}S&&S!==n&&((window.__vy=window.__vy||{})[S]=window.scrollY);const r=S!==n;if(S=n,document.querySelectorAll("nav.tabs button").forEach(t=>t.classList.toggle("on",t.dataset.view===n)),document.querySelectorAll("section.view").forEach(t=>t.classList.toggle("on",t.id==="view-"+n)),o.set("view",n),function(e,n){
 if(document.querySelectorAll(".backbar").forEach(t=>t.remove()),!n)return;const o=t("view-"+e);if(!o)return;const s=i("div",{class:"backbar"},i("button",{class:"btn small",type:"button",onclick:()=>history.back()},"← Back to "+n));o.prepend(s)}(n,s.pop?history.state&&history.state.from:s.from),!r||s.pop||s.keepScroll||window.scrollTo(0,0),A(t("view-"+n)),"compare"===n){try{yo()}catch(e){}try{ia(),
-b||sa()||dt||ua(!0)}catch(e){console.warn(e)}}try{Oo()}catch(e){}}window.addEventListener("popstate",e=>{const n=e.state;if(!n||!n.v||!t("view-"+n.v))return;N(n.v,{pop:!0});const o=n.y||0;requestAnimationFrame(()=>setTimeout(()=>window.scrollTo(0,o),40))}),document.querySelectorAll("nav.tabs button").forEach(t=>t.addEventListener("click",()=>N(t.dataset.view)));{const e=t("gearBtn")
+b||sa()||dt||ua(!0)}catch(e){console.warn(e)}}try{Oo()}catch(e){}}window.addEventListener("popstate",e=>{const n=e.state;if(!n||!n.v||!t("view-"+n.v))return;N(n.v,{pop:!0});const o=window.__vy&&null!=window.__vy[n.v]?window.__vy[n.v]:n.y||0;requestAnimationFrame(()=>setTimeout(()=>window.scrollTo(0,o),40))}),document.querySelectorAll("nav.tabs button").forEach(t=>t.addEventListener("click",()=>N(t.dataset.view)));{const e=t("gearBtn")
 ;e&&e.addEventListener("click",()=>N("setup"))}const P=()=>{const t=document.querySelector("header");t&&document.documentElement.style.setProperty("--hdrH",t.offsetHeight+"px")};function T(t){t&&requestAnimationFrame(()=>t.scrollIntoView({block:"start",behavior:"smooth"}))}P(),window.addEventListener("resize",P);const B=Object.keys(SA.DEFAULTS).filter(t=>"trimStart"!==t&&"trimEnd"!==t),R={
 showRawData:"charts",frontSpeedThreshold:"balance",rearShockSpeedThreshold:"balance",autoReprocess:""};function C(){for(const e of B){const n=t("p_"+e);n&&("checkbox"===n.type?n.checked=!!x[e]:n.value=x[e])}t("rawToggle").checked=!!x.showRawData,O()}function I(){for(const e of B){const n=t("p_"+e);if(n)if("checkbox"===n.type)x[e]=n.checked;else if("SELECT"===n.tagName)x[e]=n.value;else{
 const t=parseFloat(n.value);isFinite(t)&&(x[e]=t)}}for(const t of["medianFilterSize","velocityWindow","positionFilterWindow","velocityFilterWindow"])x[t]%2==0&&(x[t]+=1);o.set("params",x),X()}function O(){const e=x.filterType
@@ -5390,6 +5394,23 @@ o.set("selA",y),o.set("selB",g),ut(),ht(),dt={A:e,B:s,label:r},mt(),Jr="",ca="",
 "https:"===location.protocol&&window.isSecureContext&&navigator.serviceWorker&&navigator.serviceWorker.register("push-sw.js",{scope:"./"}).then(()=>navigator.serviceWorker.ready).then(()=>{const e=t("offlineState");e&&(e.textContent="Analyzer "+(t("appVer")?t("appVer").textContent:"")+" is saved on this device: it opens, with your rides, even with no signal.")}).catch(()=>{})}catch(e){}try{
 const t=new URL("./",location.href).href;navigator.serviceWorker&&navigator.serviceWorker.getRegistrations&&navigator.serviceWorker.getRegistrations().then(e=>e.forEach(e=>{const n=e.active||e.waiting||e.installing;0!==e.scope.indexOf(t)||n&&/push-sw\.js$/.test(n.scriptURL)||e.unregister()})).catch(()=>{})}catch(e){}}()}catch(e){"function"==typeof reportError?reportError(e):setTimeout(function(){
 throw e})}
+</script>
+<script>
+/* Small UI fixes kept outside the main bundle */
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+(function () {
+  // Rides: keep an open "Which trail is this?" box open when the list is redrawn in the background
+  try {
+    new MutationObserver(function () {
+      var k = window.__ak; if (!k) return;
+      var bs = document.querySelectorAll("button.linkbtn[data-ak]");
+      for (var i = 0; i < bs.length; i++) {
+        var b = bs[i];
+        if (b.getAttribute("data-ak") === k && b.nextElementSibling && b.nextElementSibling.classList.contains("hidden")) b.click();
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
+})();
 </script>
 <script>
 /* ShokIQ — rear linkage calibration (measure the leverage curve on the bike).
