@@ -3059,13 +3059,33 @@ nav.tabs .ico {
 .lc-add { margin-top: 8px; }
 
 .lc-auto { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+
+/* Statistics: front | rear | difference */
+table.statsboth { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.statsboth th, table.statsboth td { padding: 6px 6px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+table.statsboth thead th { font-size: 12px; color: var(--ink2); font-weight: 600; }
+table.statsboth .l { text-align: left; }
+table.statsboth .n { text-align: right; white-space: nowrap; }
+table.statsboth td.n b { font-weight: 600; font-variant-numeric: tabular-nums; }
+table.statsboth td.n .sub { display: block; font-size: 11px; color: var(--muted); }
+table.statsboth tr.sgh th { text-align: left; padding-top: 14px; border-bottom: 2px solid var(--axis); font-weight: 400; }
+.sgk { display: inline-block; font-weight: 700; font-size: 12px; letter-spacing: .02em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-right: 8px; }
+.sgk.all { background: var(--chip); color: var(--accent); }
+.sgk.hit { background: rgba(235,104,52,.14); color: var(--s2); }
+.sgk.ev { background: var(--grid); color: var(--ink2); }
+.sgd { font-size: 12px; color: var(--muted); }
+.sd { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+.sd-ok { background: rgba(12,163,12,.13); color: var(--goodText); }
+.sd-mid { background: rgba(250,178,25,.22); color: var(--ink); }
+.sd-big { background: rgba(208,59,59,.15); color: var(--crit); }
+@media (max-width: 480px) { table.statsboth { font-size: 13px; } table.statsboth th, table.statsboth td { padding: 6px 4px; } .sgd { display: block; margin-top: 3px; } }
 @media (max-width: 480px) { .lc-choice { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.28b</span></h1>
+    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.29a</span></h1>
     <span class="toprt"><span class="chip" id="linkChip"><span class="dot" id="linkDot"></span><span id="linkText">No logger</span></span>
     <button type="button" class="gear" id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
   </div>
@@ -3274,13 +3294,10 @@ nav.tabs .ico {
         </div>
 
         <div class="subview" id="sub-stats" role="tabpanel">
-          <h3>Front suspension</h3>
-          <div class="tbl"><table id="statsFront" class="stats3"></table></div>
-          <h3>Rear suspension</h3>
-          <div class="tbl"><table id="statsRear" class="stats3"></table></div>
-          <div class="xp muted" style="margin-top:6px">A stroke is one compression or one rebound; see Settings &rarr; Stroke analysis (Expert) for the limits. Dynamic sag = average position while riding.</div>
-          <div class="xp"><h3>More statistics</h3>
-          <div class="tbl"><table id="anStats"></table></div></div>
+          <div class="muted" style="margin-bottom:6px">Front and rear side by side. Travel numbers are in % of each end's travel so they compare fairly. The last column shows how different they are: <span class="sd sd-ok">under 10%</span> <span class="sd sd-mid">10–25%</span> <span class="sd sd-big">over 25%</span></div>
+          <div id="statsNote"></div>
+          <div class="tbl"><table id="statsBoth" class="statsboth"></table></div>
+          <div class="xp muted" style="margin-top:6px">A stroke is one compression or one rebound; see Settings &rarr; Stroke analysis (Expert) for the limits. Expert mode shows extra rows.</div>
         </div>
 
         <div class="subview" id="sub-events" role="tabpanel">
@@ -4835,14 +4852,7 @@ x.autoReprocess||setTimeout($e,0)),s.classList.add("hidden")}},"Swap front and r
 }for(const[r,c]of l){const e="setup"===c?i("button",{type:"button",class:"btn small",onclick:()=>{N("setup")}},"Settings"):i("button",{type:"button",class:"btn small",onclick:()=>{const e=t("p_invert"+c.slice(4));e&&(e.checked=!e.checked,e.dispatchEvent(new Event("change",{bubbles:!0})),x.autoReprocess||setTimeout($e,0))}},"Flip it");a.append(i("div",{class:"notice"},i("span",null,r),e))}
 r()||a.append(i("div",{class:"muted",style:"font-size:13px"},[o,"Done in "+(s/1e3).toFixed(1)+" s."].filter(Boolean).join(" ")))}(u,h,a,performance.now()-c);const d=t("procLogText");return d&&(d.textContent="Analyzed "+u.rows.toLocaleString()+" rows in "+Math.round(performance.now()-c)+" ms.\n"+d.textContent),u}function Ke(t){return t=Math.max(0,Math.round(t)),
 Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}t("btnAnalyze").addEventListener("click",()=>$e()),t("anRide").addEventListener("change",()=>{et(),De=null,t("trimStart").value=0,t("trimEnd").value="",t("anPart").value="desc",t("anPart").dataset.ride="",$e()}),t("anPart").addEventListener("change",()=>{De=null,t("trimBox").classList.toggle("hidden","whole"!==t("anPart").value),$e()})
-;const Ze=["charts","laps","map","imu","stats","events","balance","advanced"];let Xe=o.get("anSub","charts");Ze.includes(Xe)||(Xe="charts");let Ye=new Set;const Qe={charts:t=>yn(t),laps:()=>br(),map:()=>Qn(),imu:t=>wn(t),stats:e=>function(e){const n=(e,n,o,s)=>{const r=o.position,a=o.strokes.compression,c=o.strokes.rebound,u=t(e);u.textContent="",u.append(i("thead",null,i("tr",null,i("th",{
-colspan:2},n+" position"),i("th",{colspan:2},n+" compression"),i("th",{colspan:2},n+" rebound"))))
-;const f=[["Max travel",l(r.max,1)+" mm ("+l(r.max/s*100,1)+"%)","Strokes",a.count,"Strokes",c.count],["Dynamic sag",l(r.mean,1)+" mm ("+l(r.mean/s*100,1)+"%)","Average depth",l(a.depthMean,1)+" mm","Average depth",l(c.depthMean,1)+" mm"],["Usual max (95th pct)",l(r.p95,1)+" mm","Average top speed",l(a.mean,0)+" mm/s","Average top speed",l(c.mean,0)+" mm/s"],["Movement (SD)",l(r.std,1)+" mm","Fastest",l(a.max,0)+" mm/s","Fastest",l(c.max,0)+" mm/s"],["Total movement",l(r.totalMovement/1e3,1)+" m","Fast (95th pct)",l(a.p95,0)+" mm/s","Fast (95th pct)",l(c.p95,0)+" mm/s"],["","","Bottom-outs",a.bottomOutCount,"Top-outs",c.topOutCount]]
-;if(window.innerWidth<640){u.textContent="";const t=i("tbody");return[[0,"Position"],[2,"Compression"],[4,"Rebound"]].forEach(([e,o])=>{t.append(i("tr",null,i("th",{colspan:2,class:"l"},n+" "+o.toLowerCase()))),f.forEach(n=>{""!==n[e]&&t.append(i("tr",null,i("td",null,n[e]),i("td",{style:"text-align:right;white-space:nowrap"},n[e+1])))})}),void u.append(t)}const h=i("tbody")
-;f.forEach(t=>h.append(i("tr",null,...t.map(t=>i("td",null,t))))),u.append(h)},o=e.potOn||{front:!0,rear:!0},s=(n,o,s)=>{const r=t(n);r.textContent="",r.append(i("tbody",null,i("tr",null,i("td",null,o+" pot not connected — "+(e.potWhy&&e.potWhy[s]||"no data")+". Change it in Settings → Sensors."))))}
-;o.front?n("statsFront","Front",e.stats.front,e.params.frontTravel):s("statsFront","Front","front"),o.rear?n("statsRear","Rear",e.stats.rear,e.params.rearTravel):s("statsRear","Rear","rear");const r=t("anStats");r.textContent=""
-;const a=e.stats.front,c=e.stats.rear,u=[["Travel used (mm)",a.position.range,c.position.range,1],["Travel used (% of travel)",a.position.range/e.params.frontTravel*100,c.position.range/e.params.rearTravel*100,0],["Mean position (mm)",a.position.mean,c.position.mean,1],["95th percentile (mm)",a.position.p95,c.position.p95,1],["Max position (mm)",a.position.max,c.position.max,1],["Compression mean (mm/s, all samples)",a.velocity.compression.mean,c.velocity.compression.mean,0],["Compression 95% (mm/s)",a.velocity.compression.p95,c.velocity.compression.p95,0],["Compression max (mm/s)",a.velocity.compression.max,c.velocity.compression.max,0],["Rebound mean (mm/s, all samples)",a.velocity.rebound.mean,c.velocity.rebound.mean,0],["Rebound 95% (mm/s)",a.velocity.rebound.p95,c.velocity.rebound.p95,0],["Rebound max (mm/s)",a.velocity.rebound.max,c.velocity.rebound.max,0],["Impacts",e.impacts.front.length,e.impacts.rear.length,0],["Packing index",e.frontPackingIndex,e.rearPackingIndex,0]]
-;r.append(i("thead",null,i("tr",null,i("th",null,""),i("th",null,"Front"+(o.front?"":" (not connected)")),i("th",null,"Rear"+(o.rear?"":" (not connected)")))));const f=i("tbody");u.forEach(([t,e,n,s])=>f.append(i("tr",null,i("td",null,t),i("td",null,o.front?l(e,s):"–"),i("td",null,o.rear?l(n,s):"–")))),r.append(f)}(e),events:e=>function(e){const n=t("anEvents");n.textContent=""
+;const Ze=["charts","laps","map","imu","stats","events","balance","advanced"];let Xe=o.get("anSub","charts");Ze.includes(Xe)||(Xe="charts");let Ye=new Set;const Qe={charts:t=>yn(t),laps:()=>br(),map:()=>Qn(),imu:t=>wn(t),stats:e=>window.ShokStats.render(e),events:e=>function(e){const n=t("anEvents");n.textContent=""
 ;const o=e.events.front.map(t=>Object.assign({loc:"Front"},t)).concat(e.events.rear.map(t=>Object.assign({loc:"Rear"},t))).sort((t,e)=>t.start_time-e.start_time);if(!o.length)return void n.append(i("tbody",null,i("tr",null,i("td",null,"No packing events detected"+(e.gouts&&e.gouts.length?" ("+e.gouts.length+" g-outs and landings were deep because of load, not packing)":"")))))
 ;n.append(i("thead",null,i("tr",null,...["#","Time","Location","Severity","Hits","Cause","Harshness","Duration","Max depth","Phases"].map((t,e)=>i("th",{class:0===e||7===e||9===e?"wide":null},t)))));const s=i("tbody");o.forEach((t,e)=>{const n=i("tr",{tabindex:0,role:"button",title:"Zoom the charts to this event",
 "aria-label":"Event "+(e+1)+", "+t.loc+" at "+l(t.start_time,2)+" s: zoom the charts to it"},i("td",{class:"wide"},e+1),i("td",null,l(t.start_time,2)+" s"),i("td",null,"Front"===t.loc?"F":"Rear"===t.loc?"R":t.loc),i("td",null,i("span",{class:"sw",style:"background:"+p("--"+Ie[t.category])}),i("span",{class:"status-lbl"},t.severity+" ("+t.category+")")),i("td",null,t.hit_count),i("td",{class:"l"
@@ -5410,6 +5420,103 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
       }
     }).observe(document.body, { childList: true, subtree: true });
   } catch (e) {}
+})();
+
+/* Analyze → Statistics: front and rear side by side, coloured by how different they are.
+   Two kinds of numbers, kept apart:
+   - Whole ride: every reading counts (position and speed over the whole ride / selection).
+   - Per hit: each compression or rebound stroke counts once (its depth and top speed), then averaged. */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === "class") e.className = v; else e.setAttribute(k, v); }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    return e;
+  }
+  const ok = (v) => typeof v === "number" && isFinite(v);
+  const fx = (v, d) => (ok(v) ? Number(v).toFixed(d) : "–");
+
+  // kind: "pct" = compare as % of travel (value given in mm), "num" = compare raw value
+  function rows(st, P) {
+    const F = st.front, R = st.rear;
+    const g = (s, f) => { try { return f(s); } catch (e) { return NaN; } };
+    const row = (label, get, unit, d, kind, xp) => ({ label, f: g(F, get), r: g(R, get), unit, d, kind, xp });
+    return [
+      { head: "Whole ride", help: "Every reading counts: where the suspension sat and how fast it moved over the whole ride (or the part you picked)." },
+      row("Max travel", (s) => s.position.max, "mm", 0, "pct"),
+      row("Dynamic sag (average position)", (s) => s.position.mean, "mm", 0, "pct"),
+      row("Usual max (95th pct)", (s) => s.position.p95, "mm", 0, "pct"),
+      row("Travel used (min to max)", (s) => s.position.range, "mm", 0, "pct", true),
+      row("Movement (SD)", (s) => s.position.std, "mm", 1, "pct", true),
+      row("Total movement", (s) => s.position.totalMovement / 1e3, "m", 1, "num", true),
+      row("Compression speed, average", (s) => s.velocity.compression.mean, "mm/s", 0, "num"),
+      row("Compression speed, 95th pct", (s) => s.velocity.compression.p95, "mm/s", 0, "num"),
+      row("Compression speed, fastest", (s) => s.velocity.compression.max, "mm/s", 0, "num", true),
+      row("Rebound speed, average", (s) => s.velocity.rebound.mean, "mm/s", 0, "num"),
+      row("Rebound speed, 95th pct", (s) => s.velocity.rebound.p95, "mm/s", 0, "num"),
+      row("Rebound speed, fastest", (s) => s.velocity.rebound.max, "mm/s", 0, "num", true),
+      { head: "Per hit", help: "Each hit counts once: every compression stroke (and every rebound) gives one depth and one top speed, and these are averaged over the hits." },
+      row("Compression hits", (s) => s.strokes.compression.count, "", 0, "num"),
+      row("Average hit depth", (s) => s.strokes.compression.depthMean, "mm", 0, "pct"),
+      row("Average hit top speed", (s) => s.strokes.compression.mean, "mm/s", 0, "num"),
+      row("Hard hits (95th pct top speed)", (s) => s.strokes.compression.p95, "mm/s", 0, "num"),
+      row("Hardest hit top speed", (s) => s.strokes.compression.max, "mm/s", 0, "num"),
+      row("Bottom-outs", (s) => s.strokes.compression.bottomOutCount, "", 0, "num"),
+      row("Rebound strokes", (s) => s.strokes.rebound.count, "", 0, "num"),
+      row("Average rebound depth", (s) => s.strokes.rebound.depthMean, "mm", 0, "pct"),
+      row("Average rebound top speed", (s) => s.strokes.rebound.mean, "mm/s", 0, "num"),
+      row("Fast rebounds (95th pct)", (s) => s.strokes.rebound.p95, "mm/s", 0, "num", true),
+      row("Fastest rebound", (s) => s.strokes.rebound.max, "mm/s", 0, "num", true),
+      row("Top-outs", (s) => s.strokes.rebound.topOutCount, "", 0, "num"),
+    ];
+  }
+
+  function cell(v, r, P, side, on) {
+    if (!on || !ok(v)) return el("td", { class: "n" }, "–");
+    const T = side === "front" ? P.frontTravel : P.rearTravel;
+    if (r.kind === "pct" && T > 0) return el("td", { class: "n" }, el("b", null, fx(v / T * 100, 0) + "%"), el("span", { class: "sub" }, fx(v, r.d) + " mm"));
+    return el("td", { class: "n" }, el("b", null, fx(v, r.d)), r.unit ? el("span", { class: "sub" }, r.unit) : null);
+  }
+  function diffCell(r, P, on) {
+    if (!on.front || !on.rear) return el("td", { class: "n" }, "–");
+    let a = r.f, b = r.r;
+    if (r.kind === "pct") { a = a / P.frontTravel * 100; b = b / P.rearTravel * 100; }
+    if (!ok(a) || !ok(b)) return el("td", { class: "n" }, "–");
+    const m = (Math.abs(a) + Math.abs(b)) / 2;
+    if (m < 1e-9) return el("td", { class: "n" }, el("span", { class: "sd sd-ok" }, "same"));
+    const d = (b - a) / m * 100, ad = Math.abs(d);
+    const cls = ad < 10 ? "sd-ok" : ad < 25 ? "sd-mid" : "sd-big";
+    const txt = ad < 0.5 ? "same" : (d > 0 ? "Rear +" : "Front +") + fx(ad, 0) + "%";
+    return el("td", { class: "n" }, el("span", { class: "sd " + cls, title: "Rear vs front: " + (d >= 0 ? "+" : "") + fx(d, 0) + "% (difference ÷ their average)" }, txt));
+  }
+
+  function render(e) {
+    const box = $("statsBoth"); if (!box) return;
+    box.textContent = "";
+    const on = e.potOn || { front: true, rear: true }, P = e.params || {};
+    const why = (s) => (e.potWhy && e.potWhy[s]) || "no data";
+    const tb = el("tbody");
+    for (const r of rows(e.stats, P)) {
+      if (r.head) {
+        tb.append(el("tr", { class: "sgh" }, el("th", { colspan: "4" }, el("span", { class: "sgk " + (r.head === "Per hit" ? "hit" : "all") }, r.head), el("span", { class: "sgd" }, r.help))));
+        continue;
+      }
+      tb.append(el("tr", { class: r.xp ? "xp" : null }, el("td", { class: "l" }, r.label), cell(r.f, r, P, "front", on.front), cell(r.r, r, P, "rear", on.rear), diffCell(r, P, on)));
+    }
+    tb.append(el("tr", { class: "sgh xp" }, el("th", { colspan: "4" }, el("span", { class: "sgk ev" }, "Events"), el("span", { class: "sgd" }, "Counted over the ride."))));
+    const ev = { kind: "num", d: 0, unit: "" };
+    tb.append(el("tr", { class: "xp" }, el("td", { class: "l" }, "Impacts"), cell(e.impacts.front.length, ev, P, "front", on.front), cell(e.impacts.rear.length, ev, P, "rear", on.rear), diffCell(Object.assign({ f: e.impacts.front.length, r: e.impacts.rear.length }, ev), P, on)));
+    tb.append(el("tr", { class: "xp" }, el("td", { class: "l" }, "Packing index"), cell(e.frontPackingIndex, ev, P, "front", on.front), cell(e.rearPackingIndex, ev, P, "rear", on.rear), diffCell(Object.assign({ f: e.frontPackingIndex, r: e.rearPackingIndex }, ev), P, on)));
+    box.append(el("thead", null, el("tr", null, el("th", { class: "l" }, ""), el("th", { class: "n" }, "Front"), el("th", { class: "n" }, "Rear"), el("th", { class: "n" }, "Difference"))), tb);
+    const note = $("statsNote"); if (note) {
+      note.textContent = "";
+      const off = ["front", "rear"].filter((s) => !on[s]);
+      if (off.length) note.append(el("div", { class: "msg warn" }, off.map((s) => (s === "front" ? "Front" : "Rear") + " sensor not connected (" + why(s) + "). Change it in Settings → Sensors.").join(" ")));
+    }
+  }
+  window.ShokStats = { render };
 })();
 </script>
 <script>
