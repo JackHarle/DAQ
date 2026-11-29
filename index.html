@@ -3074,6 +3074,8 @@ table.statsboth tr.sgh th { text-align: left; padding-top: 14px; border-bottom: 
 .sgk.hit { background: rgba(235,104,52,.14); color: var(--s2); }
 .sgk.ev { background: var(--grid); color: var(--ink2); }
 .sgd { font-size: 12px; color: var(--muted); }
+table.statsboth tr.ssub td { padding: 10px 6px 2px; font-size: 12px; font-weight: 700; color: var(--ink2); border-bottom: 0; }
+table.statsboth tr:not(.ssub):not(.sgh) td.l { padding-left: 14px; }
 .sd { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
 .sd-ok { background: rgba(12,163,12,.13); color: var(--goodText); }
 .sd-mid { background: rgba(250,178,25,.22); color: var(--ink); }
@@ -3082,14 +3084,14 @@ table.statsboth .dcol { display: none; }
 table.statsboth.showdiff .dcol { display: table-cell; }
 table.statsboth tr.lv-mid td.n:not(.dcol) { background: rgba(250,178,25,.16); }
 table.statsboth tr.lv-big td.n:not(.dcol) { background: rgba(208,59,59,.12); }
-@media (max-width: 480px) { table.statsboth { font-size: 13px; } table.statsboth th, table.statsboth td { padding: 6px 4px; } .sgd { display: block; margin-top: 3px; } }
+@media (max-width: 480px) { table.statsboth { font-size: 13px; } table.statsboth th, table.statsboth td { padding: 6px 4px; } }
 @media (max-width: 480px) { .lc-choice { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.29b</span></h1>
+    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.29d</span></h1>
     <span class="toprt"><span class="chip" id="linkChip"><span class="dot" id="linkDot"></span><span id="linkText">No logger</span></span>
     <button type="button" class="gear" id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
   </div>
@@ -3298,7 +3300,7 @@ table.statsboth tr.lv-big td.n:not(.dcol) { background: rgba(208,59,59,.12); }
         </div>
 
         <div class="subview" id="sub-stats" role="tabpanel">
-          <div class="muted" style="margin-bottom:6px">Front and rear side by side; travel is in % of each end's travel so they compare fairly. Shading marks where they differ: <span class="sd sd-mid">10–25%</span> <span class="sd sd-big">over 25%</span></div>
+          <div class="muted" style="margin-bottom:6px">Travel in % of each end's travel. Shading: <span class="sd sd-mid">10–25% apart</span> <span class="sd sd-big">over 25%</span></div>
           <label class="row" style="gap:8px;margin:0 0 6px"><input type="checkbox" id="statsDiffChk"> Show % difference</label>
           <div id="statsNote"></div>
           <div class="tbl"><table id="statsBoth" class="statsboth"></table></div>
@@ -5448,32 +5450,38 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     const F = st.front, R = st.rear;
     const g = (s, f) => { try { return f(s); } catch (e) { return NaN; } };
     const row = (label, get, unit, d, kind, xp) => ({ label, f: g(F, get), r: g(R, get), unit, d, kind, xp });
+    const sub = (t) => ({ sub: t });
     return [
-      { head: "Whole ride", help: "Every reading counts: where the suspension sat and how fast it moved over the whole ride (or the part you picked)." },
-      row("Max travel", (s) => s.position.max, "mm", 0, "pct"),
-      row("Dynamic sag (average position)", (s) => s.position.mean, "mm", 0, "pct"),
-      row("Usual max (95th pct)", (s) => s.position.p95, "mm", 0, "pct"),
-      row("Travel used (min to max)", (s) => s.position.range, "mm", 0, "pct", true),
-      row("Movement (SD)", (s) => s.position.std, "mm", 1, "pct", true),
-      row("Total movement", (s) => s.position.totalMovement / 1e3, "m", 1, "num", true),
-      row("Compression speed, average", (s) => s.velocity.compression.mean, "mm/s", 0, "num"),
-      row("Compression speed, 95th pct", (s) => s.velocity.compression.p95, "mm/s", 0, "num"),
-      row("Compression speed, fastest", (s) => s.velocity.compression.max, "mm/s", 0, "num", true),
-      row("Rebound speed, average", (s) => s.velocity.rebound.mean, "mm/s", 0, "num"),
-      row("Rebound speed, 95th pct", (s) => s.velocity.rebound.p95, "mm/s", 0, "num"),
-      row("Rebound speed, fastest", (s) => s.velocity.rebound.max, "mm/s", 0, "num", true),
-      { head: "Per hit", help: "Each hit counts once: every compression stroke (and every rebound) gives one depth and one top speed, and these are averaged over the hits." },
-      row("Compression hits", (s) => s.strokes.compression.count, "", 0, "num"),
-      row("Average hit depth", (s) => s.strokes.compression.depthMean, "mm", 0, "pct"),
-      row("Average hit top speed", (s) => s.strokes.compression.mean, "mm/s", 0, "num"),
-      row("Hard hits (95th pct top speed)", (s) => s.strokes.compression.p95, "mm/s", 0, "num"),
-      row("Hardest hit top speed", (s) => s.strokes.compression.max, "mm/s", 0, "num"),
+      { head: "Whole ride", help: "Every reading" },
+      sub("Travel"),
+      row("Max", (s) => s.position.max, "mm", 0, "pct"),
+      row("Average (sag)", (s) => s.position.mean, "mm", 0, "pct"),
+      row("95%", (s) => s.position.p95, "mm", 0, "pct"),
+      row("Range", (s) => s.position.range, "mm", 0, "pct", true),
+      row("Std dev", (s) => s.position.std, "mm", 1, "pct", true),
+      row("Distance moved", (s) => s.position.totalMovement / 1e3, "m", 1, "num", true),
+      sub("Compression speed (mm/s)"),
+      row("Average", (s) => s.velocity.compression.mean, "", 0, "num"),
+      row("95%", (s) => s.velocity.compression.p95, "", 0, "num"),
+      row("Max", (s) => s.velocity.compression.max, "", 0, "num", true),
+      sub("Rebound speed (mm/s)"),
+      row("Average", (s) => s.velocity.rebound.mean, "", 0, "num"),
+      row("95%", (s) => s.velocity.rebound.p95, "", 0, "num"),
+      row("Max", (s) => s.velocity.rebound.max, "", 0, "num", true),
+      { head: "Per hit", help: "One value per stroke · speeds in mm/s" },
+      sub("Compression"),
+      row("Count", (s) => s.strokes.compression.count, "", 0, "num"),
+      row("Depth, average", (s) => s.strokes.compression.depthMean, "mm", 0, "pct"),
+      row("Peak speed, average", (s) => s.strokes.compression.mean, "", 0, "num"),
+      row("Peak speed, 95%", (s) => s.strokes.compression.p95, "", 0, "num"),
+      row("Peak speed, max", (s) => s.strokes.compression.max, "", 0, "num"),
       row("Bottom-outs", (s) => s.strokes.compression.bottomOutCount, "", 0, "num"),
-      row("Rebound strokes", (s) => s.strokes.rebound.count, "", 0, "num"),
-      row("Average rebound depth", (s) => s.strokes.rebound.depthMean, "mm", 0, "pct"),
-      row("Average rebound top speed", (s) => s.strokes.rebound.mean, "mm/s", 0, "num"),
-      row("Fast rebounds (95th pct)", (s) => s.strokes.rebound.p95, "mm/s", 0, "num", true),
-      row("Fastest rebound", (s) => s.strokes.rebound.max, "mm/s", 0, "num", true),
+      sub("Rebound"),
+      row("Count", (s) => s.strokes.rebound.count, "", 0, "num"),
+      row("Depth, average", (s) => s.strokes.rebound.depthMean, "mm", 0, "pct"),
+      row("Peak speed, average", (s) => s.strokes.rebound.mean, "", 0, "num"),
+      row("Peak speed, 95%", (s) => s.strokes.rebound.p95, "", 0, "num", true),
+      row("Peak speed, max", (s) => s.strokes.rebound.max, "", 0, "num", true),
       row("Top-outs", (s) => s.strokes.rebound.topOutCount, "", 0, "num"),
     ];
   }
@@ -5519,14 +5527,17 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     const on = e.potOn || { front: true, rear: true }, P = e.params || {};
     const why = (s) => (e.potWhy && e.potWhy[s]) || "no data";
     const tb = el("tbody");
-    for (const r of rows(e.stats, P)) {
+    const list = rows(e.stats, P);
+    list.forEach((r, k) => { if (r.sub) { let all = true; for (let q = k + 1; q < list.length && !list[q].sub && !list[q].head; q++) if (!list[q].xp) all = false; r.xp = all; } });
+    for (const r of list) {
+      if (r.sub) { tb.append(el("tr", { class: "ssub" + (r.xp ? " xp" : "") }, el("td", { colspan: "4" }, r.sub))); continue; }
       if (r.head) {
         tb.append(el("tr", { class: "sgh" }, el("th", { colspan: "4", class: "sgcell" }, el("span", { class: "sgk " + (r.head === "Per hit" ? "hit" : "all") }, r.head), el("span", { class: "sgd" }, r.help))));
         continue;
       }
       tb.append(el("tr", { class: [r.xp ? "xp" : "", diffLevel(r, P, on)].join(" ").trim() || null }, el("td", { class: "l" }, r.label), cell(r.f, r, P, "front", on.front), cell(r.r, r, P, "rear", on.rear), diffCell(r, P, on)));
     }
-    tb.append(el("tr", { class: "sgh xp" }, el("th", { colspan: "4", class: "sgcell" }, el("span", { class: "sgk ev" }, "Events"), el("span", { class: "sgd" }, "Counted over the ride."))));
+    tb.append(el("tr", { class: "sgh xp" }, el("th", { colspan: "4", class: "sgcell" }, el("span", { class: "sgk ev" }, "Events"), el("span", { class: "sgd" }, "Counted over the ride"))));
     const ev = { kind: "num", d: 0, unit: "" };
     tb.append(el("tr", { class: "xp " + diffLevel(Object.assign({ f: e.impacts.front.length, r: e.impacts.rear.length }, ev), P, on) }, el("td", { class: "l" }, "Impacts"), cell(e.impacts.front.length, ev, P, "front", on.front), cell(e.impacts.rear.length, ev, P, "rear", on.rear), diffCell(Object.assign({ f: e.impacts.front.length, r: e.impacts.rear.length }, ev), P, on)));
     tb.append(el("tr", { class: "xp " + diffLevel(Object.assign({ f: e.frontPackingIndex, r: e.rearPackingIndex }, ev), P, on) }, el("td", { class: "l" }, "Packing index"), cell(e.frontPackingIndex, ev, P, "front", on.front), cell(e.rearPackingIndex, ev, P, "rear", on.rear), diffCell(Object.assign({ f: e.frontPackingIndex, r: e.rearPackingIndex }, ev), P, on)));
