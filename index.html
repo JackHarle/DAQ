@@ -3078,6 +3078,10 @@ table.statsboth tr.sgh th { text-align: left; padding-top: 14px; border-bottom: 
 .sd-ok { background: rgba(12,163,12,.13); color: var(--goodText); }
 .sd-mid { background: rgba(250,178,25,.22); color: var(--ink); }
 .sd-big { background: rgba(208,59,59,.15); color: var(--crit); }
+table.statsboth .dcol { display: none; }
+table.statsboth.showdiff .dcol { display: table-cell; }
+table.statsboth tr.lv-mid td.n:not(.dcol) { background: rgba(250,178,25,.16); }
+table.statsboth tr.lv-big td.n:not(.dcol) { background: rgba(208,59,59,.12); }
 @media (max-width: 480px) { table.statsboth { font-size: 13px; } table.statsboth th, table.statsboth td { padding: 6px 4px; } .sgd { display: block; margin-top: 3px; } }
 @media (max-width: 480px) { .lc-choice { grid-template-columns: 1fr; } }
 </style>
@@ -3085,7 +3089,7 @@ table.statsboth tr.sgh th { text-align: left; padding-top: 14px; border-bottom: 
 <body>
 <header>
   <div class="top">
-    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.29a</span></h1>
+    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.29b</span></h1>
     <span class="toprt"><span class="chip" id="linkChip"><span class="dot" id="linkDot"></span><span id="linkText">No logger</span></span>
     <button type="button" class="gear" id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
   </div>
@@ -3294,7 +3298,8 @@ table.statsboth tr.sgh th { text-align: left; padding-top: 14px; border-bottom: 
         </div>
 
         <div class="subview" id="sub-stats" role="tabpanel">
-          <div class="muted" style="margin-bottom:6px">Front and rear side by side. Travel numbers are in % of each end's travel so they compare fairly. The last column shows how different they are: <span class="sd sd-ok">under 10%</span> <span class="sd sd-mid">10–25%</span> <span class="sd sd-big">over 25%</span></div>
+          <div class="muted" style="margin-bottom:6px">Front and rear side by side; travel is in % of each end's travel so they compare fairly. Shading marks where they differ: <span class="sd sd-mid">10–25%</span> <span class="sd sd-big">over 25%</span></div>
+          <label class="row" style="gap:8px;margin:0 0 6px"><input type="checkbox" id="statsDiffChk"> Show % difference</label>
           <div id="statsNote"></div>
           <div class="tbl"><table id="statsBoth" class="statsboth"></table></div>
           <div class="xp muted" style="margin-top:6px">A stroke is one compression or one rebound; see Settings &rarr; Stroke analysis (Expert) for the limits. Expert mode shows extra rows.</div>
@@ -5479,37 +5484,53 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     if (r.kind === "pct" && T > 0) return el("td", { class: "n" }, el("b", null, fx(v / T * 100, 0) + "%"), el("span", { class: "sub" }, fx(v, r.d) + " mm"));
     return el("td", { class: "n" }, el("b", null, fx(v, r.d)), r.unit ? el("span", { class: "sub" }, r.unit) : null);
   }
-  function diffCell(r, P, on) {
-    if (!on.front || !on.rear) return el("td", { class: "n" }, "–");
+  function diffLevel(r, P, on) {
+    if (!on.front || !on.rear) return "";
     let a = r.f, b = r.r;
     if (r.kind === "pct") { a = a / P.frontTravel * 100; b = b / P.rearTravel * 100; }
-    if (!ok(a) || !ok(b)) return el("td", { class: "n" }, "–");
+    if (!ok(a) || !ok(b)) return "";
+    const m = (Math.abs(a) + Math.abs(b)) / 2; if (m < 1e-9) return "lv-ok";
+    const ad = Math.abs(b - a) / m * 100;
+    return ad < 10 ? "lv-ok" : ad < 25 ? "lv-mid" : "lv-big";
+  }
+  function diffCell(r, P, on) {
+    if (!on.front || !on.rear) return el("td", { class: "n dcol" }, "–");
+    let a = r.f, b = r.r;
+    if (r.kind === "pct") { a = a / P.frontTravel * 100; b = b / P.rearTravel * 100; }
+    if (!ok(a) || !ok(b)) return el("td", { class: "n dcol" }, "–");
     const m = (Math.abs(a) + Math.abs(b)) / 2;
-    if (m < 1e-9) return el("td", { class: "n" }, el("span", { class: "sd sd-ok" }, "same"));
+    if (m < 1e-9) return el("td", { class: "n dcol" }, el("span", { class: "sd sd-ok" }, "same"));
     const d = (b - a) / m * 100, ad = Math.abs(d);
     const cls = ad < 10 ? "sd-ok" : ad < 25 ? "sd-mid" : "sd-big";
     const txt = ad < 0.5 ? "same" : (d > 0 ? "Rear +" : "Front +") + fx(ad, 0) + "%";
-    return el("td", { class: "n" }, el("span", { class: "sd " + cls, title: "Rear vs front: " + (d >= 0 ? "+" : "") + fx(d, 0) + "% (difference ÷ their average)" }, txt));
+    return el("td", { class: "n dcol" }, el("span", { class: "sd " + cls, title: "Rear vs front: " + (d >= 0 ? "+" : "") + fx(d, 0) + "% (difference ÷ their average)" }, txt));
   }
 
+  const KEY = "shokiqStatsDiff";
+  const showDiff = () => { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
+  function applyDiff() { const t = $("statsBoth"), c = $("statsDiffChk"); if (t) t.classList.toggle("showdiff", showDiff()); if (c) c.checked = showDiff(); }
+  document.addEventListener("change", (ev) => {
+    if (ev.target && ev.target.id === "statsDiffChk") { try { localStorage.setItem(KEY, ev.target.checked ? "1" : "0"); } catch (e) {} applyDiff(); }
+  });
   function render(e) {
     const box = $("statsBoth"); if (!box) return;
+    applyDiff();
     box.textContent = "";
     const on = e.potOn || { front: true, rear: true }, P = e.params || {};
     const why = (s) => (e.potWhy && e.potWhy[s]) || "no data";
     const tb = el("tbody");
     for (const r of rows(e.stats, P)) {
       if (r.head) {
-        tb.append(el("tr", { class: "sgh" }, el("th", { colspan: "4" }, el("span", { class: "sgk " + (r.head === "Per hit" ? "hit" : "all") }, r.head), el("span", { class: "sgd" }, r.help))));
+        tb.append(el("tr", { class: "sgh" }, el("th", { colspan: "4", class: "sgcell" }, el("span", { class: "sgk " + (r.head === "Per hit" ? "hit" : "all") }, r.head), el("span", { class: "sgd" }, r.help))));
         continue;
       }
-      tb.append(el("tr", { class: r.xp ? "xp" : null }, el("td", { class: "l" }, r.label), cell(r.f, r, P, "front", on.front), cell(r.r, r, P, "rear", on.rear), diffCell(r, P, on)));
+      tb.append(el("tr", { class: [r.xp ? "xp" : "", diffLevel(r, P, on)].join(" ").trim() || null }, el("td", { class: "l" }, r.label), cell(r.f, r, P, "front", on.front), cell(r.r, r, P, "rear", on.rear), diffCell(r, P, on)));
     }
-    tb.append(el("tr", { class: "sgh xp" }, el("th", { colspan: "4" }, el("span", { class: "sgk ev" }, "Events"), el("span", { class: "sgd" }, "Counted over the ride."))));
+    tb.append(el("tr", { class: "sgh xp" }, el("th", { colspan: "4", class: "sgcell" }, el("span", { class: "sgk ev" }, "Events"), el("span", { class: "sgd" }, "Counted over the ride."))));
     const ev = { kind: "num", d: 0, unit: "" };
-    tb.append(el("tr", { class: "xp" }, el("td", { class: "l" }, "Impacts"), cell(e.impacts.front.length, ev, P, "front", on.front), cell(e.impacts.rear.length, ev, P, "rear", on.rear), diffCell(Object.assign({ f: e.impacts.front.length, r: e.impacts.rear.length }, ev), P, on)));
-    tb.append(el("tr", { class: "xp" }, el("td", { class: "l" }, "Packing index"), cell(e.frontPackingIndex, ev, P, "front", on.front), cell(e.rearPackingIndex, ev, P, "rear", on.rear), diffCell(Object.assign({ f: e.frontPackingIndex, r: e.rearPackingIndex }, ev), P, on)));
-    box.append(el("thead", null, el("tr", null, el("th", { class: "l" }, ""), el("th", { class: "n" }, "Front"), el("th", { class: "n" }, "Rear"), el("th", { class: "n" }, "Difference"))), tb);
+    tb.append(el("tr", { class: "xp " + diffLevel(Object.assign({ f: e.impacts.front.length, r: e.impacts.rear.length }, ev), P, on) }, el("td", { class: "l" }, "Impacts"), cell(e.impacts.front.length, ev, P, "front", on.front), cell(e.impacts.rear.length, ev, P, "rear", on.rear), diffCell(Object.assign({ f: e.impacts.front.length, r: e.impacts.rear.length }, ev), P, on)));
+    tb.append(el("tr", { class: "xp " + diffLevel(Object.assign({ f: e.frontPackingIndex, r: e.rearPackingIndex }, ev), P, on) }, el("td", { class: "l" }, "Packing index"), cell(e.frontPackingIndex, ev, P, "front", on.front), cell(e.rearPackingIndex, ev, P, "rear", on.rear), diffCell(Object.assign({ f: e.frontPackingIndex, r: e.rearPackingIndex }, ev), P, on)));
+    box.append(el("thead", null, el("tr", null, el("th", { class: "l" }, ""), el("th", { class: "n" }, "Front"), el("th", { class: "n" }, "Rear"), el("th", { class: "n dcol" }, "Difference"))), tb);
     const note = $("statsNote"); if (note) {
       note.textContent = "";
       const off = ["front", "rear"].filter((s) => !on[s]);
