@@ -6784,7 +6784,8 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     return e;
   }
   const LS = { get(k, d) { try { const v = localStorage.getItem("sa.tune." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("sa.tune." + k, JSON.stringify(v)); } catch (e) {} } };
-  const cfg = () => Object.assign({ url: "", token: "", auto: true, reviewer: "", targets: { front: {}, rear: {} } }, LS.get("cfg", {}));
+  const DEFAULT_URL = "https://shoqiq-tuning.vesselbicycles.workers.dev"; // built-in tuning service (no token needed)
+  const cfg = () => { const c = Object.assign({ url: DEFAULT_URL, token: "", auto: true, reviewer: "", targets: { front: {}, rear: {} } }, LS.get("cfg", {})); if (!c.url) c.url = DEFAULT_URL; return c; };
   const fmtDate = (iso) => { try { return new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return iso; } };
 
   /* ---------------- IndexedDB: runs (normalized, no hits), recs, queue ---------------- */
@@ -6960,7 +6961,7 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
       if (lastWithFu && lastWithFu.followUp.items.some((i) => i.next === "step_further") && (res.changes || []).some((ch) => lastWithFu.output.changes.some((x) => x.id === ch.id))) steps = (lastWithFu.steps || 1) + 1;
       const rec = makeRec(run, feel, res, meta, ctx.prevRunId, steps);
       await put("recs", rec); logRemote(rec);
-      S.msg = res.aiError ? "Advice from the rules only (the AI step failed)." : "";
+      S.msg = "";
     } catch (e) { S.msg = "Couldn’t get advice: " + e.message; if (opts && opts.auto) S.autoDone.delete(run.id); }
     S.busy = false; render();
   }
@@ -7029,7 +7030,6 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     const det = [];
     if (rec.result.details) det.push(el("div", null, rec.result.details));
     for (const f of card.allFindings || []) det.push(el("div", null, el("b", null, f.text), f.detail ? " " + f.detail : ""));
-    if (rec.result.aiError) det.push(el("div", { class: "muted" }, "AI step: " + rec.result.aiError));
     if (det.length) wrap.append(el("details", { class: "tq-det" }, el("summary", null, "Details"), det));
     return wrap;
   }
@@ -7212,7 +7212,7 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     const inp = (id, label, val, attrs) => el("div", null, el("label", { class: "f", for: id }, label), el("input", Object.assign({ id, value: val == null ? "" : val }, attrs || {})));
     box.append(el("div", { class: "grid3" },
       el("div", { style: "grid-column:span 2" }, el("label", { class: "f", for: "tqUrl" }, "Tuning service address"), el("input", { id: "tqUrl", type: "url", inputmode: "url", autocapitalize: "none", spellcheck: "false", placeholder: "https://shokiq-tuning.NAME.workers.dev", value: c.url })),
-      inp("tqToken", "Token", c.token, { type: "password", autocomplete: "off" })));
+      inp("tqToken", "Token (leave blank)", c.token, { type: "password", autocomplete: "off" })));
     box.append(el("div", { class: "row", style: "gap:12px;margin-top:8px;flex-wrap:wrap" },
       el("label", { class: "row", style: "gap:6px" }, el("input", { type: "checkbox", id: "tqAuto", checked: c.auto ? true : null }), "Check the setup after every ride"),
       el("div", { style: "width:180px" }, inp("tqReviewer", "Your name (for reviews)", c.reviewer))));
