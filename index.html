@@ -3080,18 +3080,63 @@ table.statsboth tr:not(.ssub):not(.sgh) td.l { padding-left: 14px; }
 .sd-ok { background: rgba(12,163,12,.13); color: var(--goodText); }
 .sd-mid { background: rgba(250,178,25,.22); color: var(--ink); }
 .sd-big { background: rgba(208,59,59,.15); color: var(--crit); }
+table.evlist { width: 100%; border-collapse: separate; border-spacing: 0 8px; white-space: normal; }
+table.evlist td { padding: 0 !important; border: 0 !important; text-align: left !important; white-space: normal !important; }
+.evcard { border: 1px solid var(--ring); border-radius: 10px; padding: 10px 12px; background: var(--card); cursor: pointer; }
+.evcard:active, .evcard:hover { background: var(--chip); }
+.evtop { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.evn { font-size: 12px; color: var(--muted); min-width: 16px; }
+.evt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.evloc { font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 6px; }
+.evloc.f { background: rgba(42,120,214,.13); color: var(--s1); }
+.evloc.r { background: rgba(235,104,52,.14); color: var(--s2); }
+.evsev { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink2); }
+.evsev .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.evgo { margin-left: auto; color: var(--muted); font-size: 20px; line-height: 1; }
+.evcause { margin-top: 4px; font-size: 14px; }
+.evbits { margin-top: 2px; font-size: 13px; color: var(--ink2); }
+.evwhy { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 table.statsboth .dcol { display: none; }
 table.statsboth.showdiff .dcol { display: table-cell; }
 table.statsboth tr.lv-mid td.n:not(.dcol) { background: rgba(250,178,25,.16); }
 table.statsboth tr.lv-big td.n:not(.dcol) { background: rgba(208,59,59,.12); }
 @media (max-width: 480px) { table.statsboth { font-size: 13px; } table.statsboth th, table.statsboth td { padding: 6px 4px; } }
 @media (max-width: 480px) { .lc-choice { grid-template-columns: 1fr; } }
+
+/* Setup advice + Moments (v2026.11.29g) */
+.tq-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tq-chip{border:1px solid var(--axis);background:var(--surface);color:var(--ink2);border-radius:999px;padding:6px 11px;font:600 13px system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;min-height:34px}
+.tq-chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accentInk)}
+.tq-result{margin:6px 0 8px}
+.tq-when{font-size:12px;margin-bottom:4px}
+.tq-intro{font-weight:600;margin:4px 0 8px}
+.tq-warn{font-size:13px;margin:4px 0;padding:5px 9px;border-left:3px solid var(--warn);background:var(--surface);border-radius:4px}
+.tq-since,.tq-note,.tq-also,.tq-good,.tq-bal,.tq-trade,.tq-leave{font-size:14px;margin:6px 0}
+.tq-leave{padding:5px 9px;border-left:3px solid var(--s3);background:var(--surface);border-radius:4px}
+.tq-count{font-weight:600;margin:6px 0 4px}
+.tq-change{border:1px solid var(--ring);border-radius:10px;padding:8px 11px;margin:6px 0;background:var(--surface)}
+.tq-change.linked{margin-left:16px}
+.tq-what{font-weight:700}
+.tq-why,.tq-how{font-size:14px;margin-top:3px}
+.tq-how{color:var(--ink2)}
+.tq-feel{font-size:13px;margin-top:3px;color:var(--goodText)}
+.tq-meta{font-size:12px;margin-top:2px}
+.tq-det{margin-top:4px;font-size:13px}
+.tq-det summary{font-weight:600;font-size:13px;padding:3px 0}
+.tq-det > div{margin:3px 0}
+.tq-ins{margin:3px 0 0 4px}
+.tq-off{margin:3px 0}
+.tq-form{margin-top:8px;border-top:1px solid var(--ring);padding-top:4px}
+.tq-fu{margin:4px 0 10px;padding:8px 11px;border:1px solid var(--accent);border-radius:10px;font-size:14px}
+.tq-logitem{border-top:1px solid var(--ring);padding:8px 0;font-size:14px}
+.tq-review{margin-top:8px;padding:8px;border:1px solid var(--ring);border-radius:10px;background:var(--surface)}
+.tq-plain{white-space:pre-wrap;font:13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;margin:4px 0}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.29d</span></h1>
+    <h1>ShokIQ <span class="h1sub">Analyzer</span> <span class="appver" id="appVer" title="Analyzer version">v2026.11.29g</span></h1>
     <span class="toprt"><span class="chip" id="linkChip"><span class="dot" id="linkDot"></span><span id="linkText">No logger</span></span>
     <button type="button" class="gear" id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
   </div>
@@ -3280,6 +3325,11 @@ table.statsboth tr.lv-big td.n:not(.dcol) { background: rgba(208,59,59,.12); }
         </div>
 
         <div class="subview" id="sub-imu" role="tabpanel">
+          <h3>Moments</h3>
+          <div id="momBox"></div>
+          <div id="momList" class="evlist" style="margin-top:8px"></div>
+          <div id="chMom" class="chart short"></div>
+          <div class="muted" id="momNote" style="margin-bottom:14px"></div>
           <h3>Front vs rear harshness</h3>
           <div id="harshBox"></div>
           <div id="chHarsh" class="chart short"></div>
@@ -3337,6 +3387,10 @@ table.statsboth tr.lv-big td.n:not(.dcol) { background: rgba(208,59,59,.12); }
           <div class="xp muted">Front threshold is wheel speed; rear threshold is shock speed.</div>
           <div class="xp balstats" id="balStats"></div>
           <div id="chBalance" class="chart" style="height:440px"></div>
+        </div>
+
+        <div class="subview" id="sub-advice" role="tabpanel">
+          <div id="tuneCard"><div id="tuneBody"></div></div>
         </div>
 
         <div class="xp subview" id="sub-advanced" role="tabpanel">
@@ -3846,6 +3900,11 @@ table.statsboth tr.lv-big td.n:not(.dcol) { background: rgba(208,59,59,.12); }
       </div>
     </div>
     <div class="card">
+      <h2>Setup advice</h2>
+      <div class="muted" style="margin-bottom:8px">After each ride the tuning service checks the setup, and you can tell it how the bike felt. It needs internet; at the trail your feel is saved and sent later.</div>
+      <div id="tuneSettings"></div>
+    </div>
+    <div class="card">
       <h2>Cloud &amp; notifications</h2>
       <div class="muted" id="offlineState" style="margin-bottom:6px"></div>
       <div class="muted" style="margin-bottom:8px">Your logger uploads each ride over your hotspot when you stop recording. With this set, new rides show up here by themselves.</div>
@@ -3880,6 +3939,375 @@ table.statsboth tr.lv-big td.n:not(.dcol) { background: rgba(208,59,59,.12); }
   </section>
 </main>
 
+<script>
+/* ShokIQ Moments v1: bar twists and jumps from the frame IMU. Logic: MOMENTS_LOGIC.md.
+   MOMENTS.detect(parsed, result, params) -> result.moments. ShokMoments.render(result) draws Motion → Moments. */
+(function (root) {
+  "use strict";
+  const VERSION = 1;
+  const DEF = { twTrend: 0.8, twLp: 12, twMinRate: 45, twK: 4, twMinDeg: 2.5, twMinMs: 25, twMaxMs: 250, twSwingMs: 400, twGap: 0.25,
+    twPivot: 0.7, twLeadRatio: 1.6, twPitchShare: 0.35, hitVel: 500, turnRate: 20, airG: 0.35, airMin: 0.18, airMax: 2.5,
+    buckDeg: 10, buckEarly: 20, buckFrac: 0.6, noseUpDeg: 25, assumeKmh: 25 };
+  const G = 9.80665, D2R = Math.PI / 180, R2D = 180 / Math.PI;
+  const ok = (v) => typeof v === "number" && isFinite(v);
+  const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+
+  function median(a) { const v = a.filter(ok).sort((x, y) => x - y); if (!v.length) return NaN; const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; }
+  function lowerIdx(t, x) { let lo = 0, hi = t.length; while (lo < hi) { const m = (lo + hi) >> 1; if (t[m] < x) lo = m + 1; else hi = m; } return lo; }
+
+  /* 2nd-order Butterworth low-pass, run forward and backward (zero phase), per segment. */
+  function lowpass(x, rate, fc, segs) {
+    const out = new Float64Array(x.length);
+    const K = Math.tan(Math.PI * Math.min(fc, 0.45 * rate) / rate), q = Math.SQRT2, n0 = 1 / (1 + q * K + K * K);
+    const b0 = K * K * n0, b1 = 2 * b0, b2 = b0, a1 = 2 * (K * K - 1) * n0, a2 = (1 - q * K + K * K) * n0;
+    const pass = (src, dst, i0, i1, dir) => {
+      const s = dir > 0 ? i0 : i1 - 1; let x1 = src[s], x2 = src[s], y1 = src[s], y2 = src[s];
+      for (let k = 0, i = s; k < i1 - i0; k++, i += dir) { const xi = src[i], y = b0 * xi + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = xi; y2 = y1; y1 = y; dst[i] = y; }
+    };
+    const tmp = new Float64Array(x.length);
+    for (const [i0, i1] of segs) { if (i1 - i0 < 3) { for (let i = i0; i < i1; i++) out[i] = x[i]; continue; } pass(x, tmp, i0, i1, 1); pass(tmp, out, i0, i1, -1); }
+    return out;
+  }
+
+  /* x minus its running median over win s (on ~50 Hz block means), then low-passed. Removes slow steering and turns, no ringing. */
+  function quick(x, t, rate, segs, win, lp) {
+    const n = x.length, q = new Float64Array(n), B = Math.max(1, Math.round(rate / 50));
+    for (const [i0, i1] of segs) {
+      const nb = Math.ceil((i1 - i0) / B); if (nb < 3) continue;
+      const bm = new Float64Array(nb), bt = new Float64Array(nb);
+      for (let b = 0; b < nb; b++) { const a = i0 + b * B, e = Math.min(i1, a + B); let s = 0; for (let i = a; i < e; i++) s += x[i]; bm[b] = s / (e - a); bt[b] = (t[a] + t[e - 1]) / 2; }
+      let W = Math.max(3, Math.round(win * rate / B)); if (W % 2 === 0) W++; const h = W >> 1;
+      const med = new Float64Array(nb), win_ = [];
+      const ins = (v) => { let lo = 0, hi = win_.length; while (lo < hi) { const m = (lo + hi) >> 1; if (win_[m] < v) lo = m + 1; else hi = m; } win_.splice(lo, 0, v); };
+      const del = (v) => { let lo = 0, hi = win_.length; while (lo < hi) { const m = (lo + hi) >> 1; if (win_[m] < v) lo = m + 1; else hi = m; } win_.splice(lo, 1); };
+      let L = 0, R = -1;
+      for (let b = 0; b < nb; b++) {
+        const lo = Math.max(0, b - h), hi = Math.min(nb - 1, b + h);
+        while (R < hi) ins(bm[++R]); while (L < lo) del(bm[L++]);
+        const m = win_.length >> 1; med[b] = win_.length % 2 ? win_[m] : (win_[m - 1] + win_[m]) / 2;
+      }
+      let k = 0;
+      for (let i = i0; i < i1; i++) {
+        while (k < nb - 2 && bt[k + 1] < t[i]) k++;
+        const ta = bt[k], tb = bt[Math.min(nb - 1, k + 1)], ma = med[k], mb = med[Math.min(nb - 1, k + 1)];
+        const m = tb > ta ? ma + (mb - ma) * clamp((t[i] - ta) / (tb - ta), 0, 1) : ma;
+        q[i] = x[i] - m;
+      }
+    }
+    return lowpass(q, rate, lp, segs);
+  }
+
+  function detect(parsed, res, params) {
+    const P = Object.assign({}, DEF, (params && params.moments) || {});
+    const out = { ok: false, v: VERSION, reason: null, notes: [], list: [], jumps: [], params: P };
+    const SA = root.SA;
+    if (!parsed || !res || !SA || !SA.gt) { out.reason = "Moments need the analyzer core."; return out; }
+    const cols = ["fax", "fay", "faz", "gfx", "gfy", "gfz"];
+    if (!cols.every((c) => parsed[c])) { out.reason = "Needs the frame IMU (acc_frame and gyro_frame columns). This ride has none."; return out; }
+    const ori = SA.gt(parsed, params);
+    if (!ori) { out.reason = "The frame IMU has no usable data in this ride, or its direction couldn’t be worked out."; return out; }
+    const n = res.rows, off = res.rowOffset || 0, rate = res.rate || 250, t = res.time;
+    if (n < rate * 3) { out.reason = "Too short for moments."; return out; }
+
+    /* read IMU rows, hold the last value in empty cells, convert units */
+    const kA = ori.unitA === "m/s²" ? 1 / G : 1, kG = ori.unitG === "rad/s" ? R2D : 1;
+    const raw = cols.map(() => new Float64Array(n)), last = [NaN, NaN, NaN, NaN, NaN, NaN];
+    let changed = 0;
+    for (let i = 0; i < n; i++) {
+      let ch = false;
+      for (let c = 0; c < 6; c++) { const v = +parsed[cols[c]][off + i]; if (isFinite(v)) { if (c >= 3 && v !== last[c]) ch = true; last[c] = v; } raw[c][i] = last[c]; }
+      if (ch) changed++;
+    }
+    for (let c = 0; c < 6; c++) { const a = raw[c]; let f = 0; while (f < n && !isFinite(a[f])) f++; for (let i = 0; i < f && f < n; i++) a[i] = a[f]; }
+    const up = ori.up, rt = ori.rt;
+    const yaw = new Float64Array(n), pitch = new Float64Array(n), lat = new Float64Array(n), gt = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const ax = raw[0][i] * kA, ay = raw[1][i] * kA, az = raw[2][i] * kA, gx = raw[3][i] * kG, gy = raw[4][i] * kG, gz = raw[5][i] * kG;
+      yaw[i] = gx * up[0] + gy * up[1] + gz * up[2];
+      pitch[i] = gx * rt[0] + gy * rt[1] + gz * rt[2];
+      lat[i] = (ax * rt[0] + ay * rt[1] + az * rt[2]) * G;
+      gt[i] = Math.hypot(ax, ay, az);
+    }
+    if (!(Math.max(...gt.slice(0, Math.min(n, 5000))) > 0.2)) { out.reason = "The frame IMU reads all zeros in this ride."; return out; }
+    out.imuHz = Math.round(rate * changed / n);
+    if (out.imuHz < 80) out.notes.push("The IMU only updated about " + out.imuHz + " times a second, so quick twists can be missed.");
+    out.ori = { forwardAxis: ori.forwardAxis, upAxis: ori.upAxis, how: ori.how };
+    if (ori.how === "not confirmed") out.notes.push("The IMU forward direction isn’t confirmed: front/rear and nose up/down may be swapped. Set “IMU forward” in Settings → Sensors.");
+    for (const w of ori.warn || []) if (ori.how !== "not confirmed") out.notes.push(w);
+
+    /* segments: split at time gaps */
+    const gap = Math.max(2.5 / rate, 0.02), segs = []; let s0 = 0;
+    for (let i = 1; i < n; i++) if (t[i] - t[i - 1] > gap) { segs.push([s0, i]); s0 = i; }
+    segs.push([s0, n]);
+    const segOf = new Int32Array(n); segs.forEach(([a, b], k) => { for (let i = a; i < b; i++) segOf[i] = k; });
+    const segT = (i) => [t[segs[segOf[i]][0]], t[segs[segOf[i]][1] - 1]];
+
+    /* in the air */
+    const gl = lowpass(gt, rate, 10, segs), air = new Uint8Array(n), runs = [];
+    for (const [a, b] of segs) {
+      let i = a;
+      while (i < b) {
+        if (gl[i] >= P.airG) { i++; continue; }
+        let j = i; while (j + 1 < b && gl[j + 1] < P.airG) j++;
+        const prev = runs[runs.length - 1];
+        if (prev && prev.seg === segOf[i] && t[i] - t[prev.i1] < 0.04) prev.i1 = j; else runs.push({ i0: i, i1: j, seg: segOf[i] });
+        i = j + 1;
+      }
+    }
+    const jumpRuns = [];
+    for (const r of runs) {
+      const [a, b] = segs[r.seg];
+      let i0 = r.i0, i1 = r.i1;
+      while (i0 > a && t[r.i0] - t[i0 - 1] <= 0.08 && gl[i0 - 1] < 0.6) i0--;
+      while (i1 < b - 1 && t[i1 + 1] - t[r.i1] <= 0.08 && gl[i1 + 1] < 0.6) i1++;
+      const T = t[i1] - t[i0];
+      if (T < P.airMin) continue;
+      for (let i = i0; i <= i1; i++) air[i] = 1;
+      if (T <= P.airMax && t[i0] - t[a] > 0.3 && t[b - 1] - t[i1] > 0.3) jumpRuns.push({ i0, i1, T });
+    }
+
+    /* gyro bias and turning */
+    const step = Math.max(1, Math.floor(n / 20000)), gy = [];
+    for (let i = 0; i < n; i += step) if (!air[i]) gy.push(yaw[i]);
+    const yawBias = median(gy) || 0;
+    const slow = lowpass(yaw, rate, 0.7, segs), turn = new Float64Array(n);
+    for (let i = 0; i < n; i++) turn[i] = slow[i] - yawBias;
+    let gp = []; for (let i = 0; i < n; i += step) if (!air[i] && Math.abs(turn[i]) < 15) gp.push(pitch[i]);
+    if (gp.length < 50) { gp = []; for (let i = 0; i < n; i += step) gp.push(pitch[i]); }
+    const pitchBias = median(gp) || 0;
+    out.bias = { yaw: +yawBias.toFixed(2), pitch: +pitchBias.toFixed(2) };
+
+    /* GPS speed + suspension velocity lookups */
+    const tr = res.track && res.track.ok ? res.track : null, TR = root.TRACK;
+    const kmhAt = (x) => { if (!tr || !TR) return NaN; const k = TR.indexAt(tr, x); return k >= 0 && tr.kmh ? +tr.kmh[k] : NaN; };
+    const potOn = res.potOn || { front: true, rear: true };
+    const peakIn = (arr, x0, x1, sign) => { if (!arr) return NaN; let m = -Infinity; for (let i = Math.max(0, lowerIdx(t, x0)); i < n && t[i] <= x1; i++) { const v = sign * arr[i]; if (v > m) m = v; } return m; };
+
+    /* ---------------- bar twists ---------------- */
+    const qy = quick(yaw, t, rate, segs, P.twTrend, P.twLp), qp = quick(pitch, t, rate, segs, P.twTrend, P.twLp), ql = quick(lat, t, rate, segs, P.twTrend, P.twLp);
+    // local noise floor: 0.25 s blocks, median |quick yaw| on the ground, rolling median ±8 blocks
+    const bl = Math.max(1, Math.round(0.25 * rate)), nb = Math.ceil(n / bl), bmed = new Float64Array(nb);
+    for (let b = 0; b < nb; b++) { const v = []; for (let i = b * bl; i < Math.min(n, (b + 1) * bl); i++) if (!air[i]) v.push(Math.abs(qy[i])); bmed[b] = v.length ? median(v) : NaN; }
+    const thr = new Float64Array(nb);
+    for (let b = 0; b < nb; b++) { const v = []; for (let k = Math.max(0, b - 8); k <= Math.min(nb - 1, b + 8); k++) v.push(bmed[k]); const m = median(v); thr[b] = Math.max(P.twMinRate, P.twK * 1.4826 * (ok(m) ? m : 0)); }
+    // lobes
+    const lobes = [], dt = 1 / rate;
+    for (const [a, b] of segs) {
+      let i = a;
+      while (i < b) {
+        const sg = qy[i] >= 0 ? 1 : -1; let j = i; while (j + 1 < b && (qy[j + 1] >= 0 ? 1 : -1) === sg) j++;
+        let ip = i; for (let k = i; k <= j; k++) if (Math.abs(qy[k]) > Math.abs(qy[ip])) ip = k;
+        const pk = Math.abs(qy[ip]), lim = 0.2 * pk; let c0 = ip, c1 = ip;
+        while (c0 > i && Math.abs(qy[c0 - 1]) >= lim) c0--; while (c1 < j && Math.abs(qy[c1 + 1]) >= lim) c1++;
+        let ang = 0, pang = 0, inAir = false;
+        for (let k = c0; k <= c1; k++) { ang += Math.abs(qy[k]) * dt; pang += Math.abs(qp[k]) * dt; if (air[k]) inAir = true; }
+        if (ang >= 0.3) lobes.push({ i0: i, i1: j, ip, c0, c1, sign: sg, peak: pk, angle: ang, pang, inAir, dur: (c1 - c0 + 1) * dt * 1000, seg: segOf[i] });
+        i = j + 1;
+      }
+    }
+    const used = new Uint8Array(lobes.length), twists = [];
+    const xf = clamp(((params && params.imuFromFront) || 500) / 1000, -0.5 * ((params && params.wheelbase) || 1250) / 1000, 1.5 * ((params && params.wheelbase) || 1250) / 1000);
+    const wb = ((params && params.wheelbase) || 1250) / 1000, xr = wb - xf;
+    for (let k = 0; k < lobes.length; k++) {
+      const L = lobes[k]; if (used[k]) continue;
+      const [sa, sb] = segT(L.ip);
+      if (!(L.peak >= thr[Math.floor(L.ip / bl)] && L.angle >= P.twMinDeg && L.dur >= P.twMinMs && L.dur <= P.twMaxMs && t[L.ip] - sa >= 0.5 && sb - t[L.ip] >= 0.5 && !L.inAir && L.angle >= P.twPitchShare * L.pang)) continue;
+      const big = Math.max(1.5, 0.3 * L.angle), group = [k];
+      for (let j = k - 1; j >= 0 && lobes[j].seg === L.seg; j--) {
+        const J = lobes[j]; if (J.angle < big) { if (t[L.c0] - t[J.c1] > P.twGap) break; continue; }
+        if (t[L.c0] - t[J.c1] <= P.twGap && J.sign !== L.sign && !used[j] && !J.inAir && J.dur <= P.twMaxMs) group.unshift(j);
+        break;
+      }
+      let prev = L;
+      for (let m = k + 1; m < lobes.length && lobes[m].seg === L.seg; m++) {
+        const M = lobes[m];
+        if (t[M.c0] - t[prev.c1] > P.twGap) break;
+        if (M.angle < big) continue;
+        if (M.sign !== prev.sign && !M.inAir && M.dur <= P.twSwingMs) { group.push(m); prev = M; } else break;
+      }
+      for (const g of group) used[g] = 1;
+      const gl_ = group.map((g) => lobes[g]), F = gl_[0], last = gl_[gl_.length - 1];
+      // pivot over the kick's core ± 30 ms
+      const pad = Math.round(0.03 * rate), i0 = Math.max(segs[L.seg][0] + 1, L.c0 - pad), i1 = Math.min(segs[L.seg][1] - 2, L.c1 + pad);
+      let Saa = 0, Sal = 0, Sll = 0, ef = 0, er = 0, cnt = 0;
+      for (let i = i0; i <= i1; i++) { const al = (qy[i + 1] - qy[i - 1]) * D2R * rate / 2, a = ql[i]; Saa += al * al; Sal += al * a; Sll += a * a; ef += (a - al * xf) ** 2; er += (a + al * xr) ** 2; cnt++; }
+      const jf = Math.sqrt(ef / Math.max(1, cnt)) / G, jr = Math.sqrt(er / Math.max(1, cnt)) / G;
+      const x0 = Saa > 0 ? Sal / Saa : NaN, pivot = ok(x0) ? (xf - x0) / wb : NaN, fit = Saa > 0 && Sll > 0 ? Sal * Sal / (Saa * Sll) : 0;
+      let moved;
+      if (fit >= 0.4 && ok(pivot)) moved = pivot >= P.twPivot ? "front" : pivot <= 1 - P.twPivot ? "rear" : "both";
+      else moved = jf >= P.twLeadRatio * jr ? "front" : jr >= P.twLeadRatio * jf ? "rear" : "both";
+      // context
+      const tk = t[F.ip];
+      const hit = { front: potOn.front ? peakIn(res.frontVel, tk - 0.15, tk + 0.03, 1) : NaN, rear: potOn.rear ? peakIn(res.rearVel, tk - 0.15, tk + 0.03, 1) : NaN };
+      const hitF = hit.front >= P.hitVel, hitR = hit.rear >= P.hitVel;
+      const tu = turn[Math.max(0, lowerIdx(t, tk - 0.1))], corner = Math.abs(tu) >= P.turnRate, tdir = Math.sign(tu);
+      const kmh = kmhAt(tk), v0 = kmhAt(tk - 0.7), v1 = kmhAt(tk + 0.3), braking = ok(v0) && ok(v1) && (v0 - v1) / 3.6 >= 1.5;
+      const swings = gl_.length, maxDeg = Math.max(...gl_.map((x) => x.angle)), peak = Math.max(...gl_.map((x) => x.peak));
+      const into = corner && F.sign === tdir, outof = corner && F.sign === -tdir;
+      let type, label;
+      if (swings >= 3) { type = "wobble"; label = "Wobble (" + swings + " swings)"; }
+      else if (moved === "front" && hitF) { type = "frontKnocked"; label = "Front knocked off line"; }
+      else if (moved === "front" && outof) { type = "frontSlide"; label = "Front slide"; }
+      else if (moved === "front") { type = "frontDeflection"; label = "Front deflection"; }
+      else if (moved === "rear" && hitR) { type = "rearKicked"; label = "Rear kicked sideways"; }
+      else if (moved === "rear" && into) { type = "rearSlide"; label = "Rear slide"; }
+      else if (moved === "rear" && braking) { type = "rearSkid"; label = "Rear skid"; }
+      else if (moved === "rear") { type = "rearStepOut"; label = "Rear step-out"; }
+      else if (hitF || hitR) { type = "twistOnHit"; label = "Twist on a hit"; }
+      else { type = "wholeBike"; label = "Whole-bike twist"; }
+      const dir = F.sign > 0 ? "left" : "right";
+      const why = [];
+      if (fit >= 0.4 && ok(pivot)) why.push(moved === "front" ? "The bike pivoted near the rear axle, so the front wheel moved." : moved === "rear" ? "The bike pivoted near the front axle, so the rear wheel moved." : "The bike pivoted between the wheels: both ends moved.");
+      else why.push(moved === "both" ? "Both ends jolted sideways about the same." : "The sideways jolt was " + (Math.max(jf, jr) / Math.max(1e-6, Math.min(jf, jr))).toFixed(1) + "× bigger at the " + moved + ".");
+      if (type === "frontSlide") why.push("The nose turned out of the turn: the front pushed wide.");
+      if (type === "rearSlide") why.push("The nose turned into the turn: the rear stepped out.");
+      if (hitF) why.push("Fork hit " + Math.round(hit.front) + " mm/s just before.");
+      if (hitR) why.push("Shock hit " + Math.round(hit.rear) + " mm/s just before.");
+      if (corner) why.push("In a " + (tdir > 0 ? "left" : "right") + " turn (" + Math.round(Math.abs(tu)) + "°/s).");
+      if (braking) why.push("While braking.");
+      if (swings > 1) why.push("Swung back " + (swings - 1) + (swings === 2 ? " time." : " times."));
+      if (ok(kmh)) why.push("At " + Math.round(kmh) + " km/h.");
+      twists.push({ kind: "twist", type, label, moved, t: tk, t0: t[F.c0], t1: t[last.c1], size: maxDeg < 5 ? "small" : maxDeg < 10 ? "medium" : "big",
+        score: Math.round(100 * clamp(0.65 * maxDeg / 15 + 0.25 * peak / 300 + 0.1 * (swings - 1) / 3, 0, 1)),
+        summary: swings >= 3 ? swings + " swings, up to " + maxDeg.toFixed(0) + "°" : "Nose flicked " + F.angle.toFixed(0) + "° " + dir + " in " + Math.round(F.dur) + " ms",
+        why, firstDeg: +(F.sign * F.angle).toFixed(1), maxDeg: +maxDeg.toFixed(1), peakRate: Math.round(peak), swings,
+        swingBack: swings > 1 ? +(gl_[1].angle / F.angle).toFixed(2) : null, lead: +(jf / Math.max(1e-6, jr)).toFixed(2), joltF: +jf.toFixed(2), joltR: +jr.toFixed(2),
+        pivot: ok(pivot) ? +pivot.toFixed(2) : null, fit: +fit.toFixed(2), turnRate: Math.round(tu), kmh: ok(kmh) ? Math.round(kmh) : null,
+        hits: { front: ok(hit.front) ? Math.round(hit.front) : null, rear: ok(hit.rear) ? Math.round(hit.rear) : null }, braking, pitchDeg: +L.pang.toFixed(1) });
+    }
+
+    /* ---------------- jumps ---------------- */
+    let usual = NaN;
+    if (potOn.rear && res.rearVel) { const v = []; for (let i = 0; i < n; i += step) { const x = -res.rearVel[i]; if (x > 50) v.push(x); } v.sort((a, b) => a - b); usual = v.length ? v[Math.floor(0.9 * (v.length - 1))] : NaN; }
+    const ta = [], nose = [], nStep = Math.max(1, Math.round(rate / 100)); let assumed = false;
+    for (const J of jumpRuns) {
+      const t0 = t[J.i0], t1 = t[J.i1], T = t1 - t0;
+      let kmh = kmhAt(t0); if (!(kmh > 3)) { kmh = P.assumeKmh; assumed = true; }
+      const u = kmh / 3.6, g0 = Math.atan(G * T / (2 * u)), arc = -2 * g0 * R2D, arcRate = arc / T;
+      const arcAt = (x) => (Math.atan(Math.tan(g0) - G * x / u) - g0) * R2D;
+      let th = 0, early = 0, ne = 0, fast = 0; const wE = Math.max(0.1, 0.3 * T);
+      for (let i = J.i0; i <= J.i1; i++) {
+        const pr = pitch[i] - pitchBias;
+        if (i > J.i0) th += pr * (t[i] - t[i - 1]);
+        if (t[i] - t0 <= wE) { early += pr; ne++; }
+        if (pr < arcRate) fast++;
+        if ((i - J.i0) % nStep === 0) { ta.push(t[i]); nose.push(+(th - arcAt(t[i] - t0)).toFixed(2)); }
+      }
+      ta.push(t1); nose.push(null);
+      const excess = th - arc, earlyEx = (ne ? early / ne : 0) - arcRate, share = fast / (J.i1 - J.i0 + 1);
+      const type = excess <= -P.buckDeg && earlyEx <= -P.buckEarly && share >= P.buckFrac ? "buck" : excess <= -P.buckDeg ? "noseHeavy" : excess >= P.noseUpDeg ? "noseUp" : "clean";
+      out.jumps.push({ t0, t1, air: +T.toFixed(2), type, excess: +excess.toFixed(1), rot: +th.toFixed(1), arc: +arc.toFixed(1), kmh: Math.round(kmh) });
+      if (type === "clean") continue;
+      const why = [];
+      why.push("Flight " + T.toFixed(2) + " s at " + Math.round(kmh) + " km/h" + (assumed && !(kmhAt(t0) > 3) ? " (speed assumed: no GPS)" : "") + ": a normal arc turns the bike " + Math.abs(arc).toFixed(0) + "° nose-down; it turned " + Math.abs(th).toFixed(0) + "° " + (th < 0 ? "nose-down" : "nose-up") + ".");
+      if (type === "buck") why.push("The extra forward rotation started right at the lip, so the rear kicked up.");
+      if (type === "noseHeavy") why.push("The extra rotation came later in the flight: the front was pushed down.");
+      if (type === "noseUp") why.push("The rear likely landed first.");
+      const lip = potOn.rear && res.rearVel ? peakIn(res.rearVel, t0 - 0.25, t0 + 0.02, -1) : NaN;
+      if (ok(lip) && ok(usual) && usual > 0) { const r = lip / usual; why.push("Rear rebound at the lip: " + Math.round(lip) + " mm/s (" + r.toFixed(1) + "× this ride’s usual fast rebound)." + (type === "buck" && r >= 1.3 ? " Try a little slower rear rebound." : "")); }
+      const first = (arr) => { if (!arr) return NaN; for (let i = J.i1; i < n && t[i] <= t1 + 0.3; i++) if (arr[i] > 250) return t[i]; return NaN; };
+      const lf = potOn.front ? first(res.frontVel) : NaN, lr = potOn.rear ? first(res.rearVel) : NaN;
+      if (ok(lf) && ok(lr)) { const d = Math.round((lr - lf) * 1000); why.push(Math.abs(d) < 20 ? "Landed on both wheels together." : d > 0 ? "Front wheel landed " + d + " ms first." : "Rear wheel landed " + -d + " ms first."); }
+      let ay = 0; for (let i = J.i0 + 1; i <= J.i1; i++) ay += (yaw[i] - yawBias) * (t[i] - t[i - 1]);
+      if (Math.abs(ay) >= 15) why.push("Turned " + Math.abs(ay).toFixed(0) + "° in the air (whip or scrub).");
+      const ax = Math.abs(excess);
+      out.list.push({ kind: "jump", type, label: type === "buck" ? "Buck" : type === "noseHeavy" ? "Nose-heavy jump" : "Nose-up jump", t: t0, t0, t1,
+        size: ax < 20 ? "small" : ax < 30 ? "medium" : "big", score: Math.round(100 * clamp(ax / 40, 0, 1)),
+        summary: "Nose ended " + ax.toFixed(0) + "° " + (excess < 0 ? "below" : "above") + " the flight path", why,
+        excess: +excess.toFixed(1), rot: +th.toFixed(1), arc: +arc.toFixed(1), air: +T.toFixed(2), kmh: Math.round(kmh), earlyExcess: +earlyEx.toFixed(1), share: +share.toFixed(2),
+        lipRatio: ok(lip) && ok(usual) && usual > 0 ? +(lip / usual).toFixed(2) : null });
+    }
+    if (assumed) out.notes.push("No GPS speed for some jumps: " + P.assumeKmh + " km/h assumed, so their arcs are rough.");
+    out.list = out.list.concat(twists).sort((a, b) => a.t - b.t);
+
+    /* chart series: quick yaw thinned to ~20k points (biggest per bucket), gaps in the air */
+    const bk = Math.max(1, Math.ceil(n / 20000)), st = [], sy = [];
+    for (let i = 0; i < n; i += bk) {
+      let best = -1, inAir = false;
+      for (let k = i; k < Math.min(n, i + bk); k++) { if (air[k]) { inAir = true; continue; } if (best < 0 || Math.abs(qy[k]) > Math.abs(qy[best])) best = k; }
+      if (inAir) { st.push(t[i]); sy.push(null); } else if (best >= 0) { st.push(t[best]); sy.push(+qy[best].toFixed(1)); }
+    }
+    out.series = { t: st, yaw: sy, ta, nose };
+    const tw = out.list.filter((m) => m.kind === "twist");
+    out.counts = { twists: tw.length, front: tw.filter((m) => m.moved === "front").length, rear: tw.filter((m) => m.moved === "rear").length, both: tw.filter((m) => m.moved === "both").length,
+      jumps: out.jumps.length, bucks: out.jumps.filter((j) => j.type === "buck").length, clean: out.jumps.filter((j) => j.type === "clean").length };
+    out.ok = true;
+    return out;
+  }
+
+  root.MOMENTS = { VERSION, DEFAULTS: DEF, detect };
+
+  /* ---------------- Motion → Moments (UI) ---------------- */
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+    for (const c of kids.flat()) if (c != null && c !== false && c !== "") e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    return e;
+  }
+  const clock = (s) => { if (!(s >= 0)) return "–"; const m = Math.floor(s / 60); return m + ":" + (s - m * 60).toFixed(1).padStart(4, "0"); };
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const tile = (v, l, s) => el("div", { class: "tile" }, el("div", { class: "v" }, v), el("div", { class: "l" }, l), s ? el("div", { class: "s" }, s) : null);
+
+  function zoomTo(m) {
+    const A = root.SA_APP && root.SA_APP.chart; if (!A) return;
+    A.zoom({ "xaxis.range": [m.t0 - 1.5, m.t1 + 1.5], "xaxis.autorange": false });
+    A.showZoomReset(true);
+    const c = document.getElementById("chMom"); if (c) c.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function render(res) {
+    const box = document.getElementById("momBox"), list = document.getElementById("momList"), ch = document.getElementById("chMom"), note = document.getElementById("momNote");
+    if (!box) return;
+    box.textContent = ""; list.textContent = ""; note.textContent = "";
+    const M = res && res.moments;
+    const A = root.SA_APP && root.SA_APP.chart;
+    if (!M || !M.ok) {
+      box.append(el("div", { class: "muted" }, (M && M.reason) || "No moments for this ride."));
+      ch.classList.add("hidden"); if (window.Plotly) try { Plotly.purge(ch); } catch (e) {}
+      return;
+    }
+    const c = M.counts;
+    box.append(el("div", { class: "tiles" },
+      tile(String(c.twists), "Bar twists", c.twists ? "front " + c.front + " · rear " + c.rear + " · both " + c.both : "none found"),
+      tile(c.jumps ? c.bucks + " of " + c.jumps : "–", "Bucks", c.jumps ? "jumps where the rear kicked up" : "no jumps found"),
+      tile(c.jumps ? c.clean + " of " + c.jumps : "–", "Clean jumps", c.jumps ? "followed the normal arc" : "")));
+    for (const w of M.notes) box.append(el("div", { class: "msg warn", style: "margin:8px 0 0" }, w));
+    if (!M.list.length) list.append(el("div", { class: "muted", style: "margin:8px 0" }, "Nothing stood out: no bar twists, and every jump followed its arc."));
+    M.list.forEach((m, i) => {
+      const loc = m.kind === "jump" ? "Jump" : m.moved === "front" ? "Front" : m.moved === "rear" ? "Rear" : "Both";
+      const card = el("div", { class: "evcard", role: "button", tabindex: "0", "aria-label": m.label + " at " + clock(m.t) + ": zoom the charts to it" },
+        el("div", { class: "evtop" }, el("span", { class: "evn" }, String(i + 1)), el("span", { class: "evt" }, clock(m.t)),
+          el("span", { class: "evloc " + (loc === "Front" ? "f" : loc === "Rear" ? "r" : "") }, loc),
+          el("span", { class: "evsev" }, el("span", { class: "sw", style: "background:" + css(m.kind === "jump" ? "--crit" : "--s4") }), m.label + " · " + m.size),
+          el("span", { class: "evgo" }, "›")),
+        el("div", { class: "evcause" }, m.summary), el("div", { class: "evwhy" }, m.why.join(" ")));
+      const go = () => zoomTo(m);
+      card.addEventListener("click", go);
+      card.addEventListener("keydown", (k) => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); go(); } });
+      list.append(card);
+    });
+    note.textContent = "Quick yaw is the sharp part of the bike’s turning (steering and corners removed). Purple bands are bar twists, red are bucks or nose-heavy jumps, grey is in the air. The nose line shows how far the bike rotated away from a normal jump arc. Frame IMU only, so these are first guesses until tuned on real rides.";
+    if (!A || !window.Plotly) return;
+    ch.classList.remove("hidden");
+    const L = A.layout("Quick yaw (°/s)");
+    L.uirevision = A.rev(res) + "mom";
+    const r = A.range(); if (r) L.xaxis.range = r;
+    L.margin = Object.assign({}, L.margin, { r: 54 });
+    L.yaxis2 = { title: { text: "Nose vs arc (°)", standoff: 6 }, overlaying: "y", side: "right", showgrid: false, zeroline: true, zerolinecolor: css("--axis") };
+    L.legend = { orientation: "h", y: 1.12, x: 0 };
+    L.shapes = [];
+    for (const j of M.jumps) L.shapes.push({ type: "rect", xref: "x", yref: "paper", x0: j.t0, x1: j.t1, y0: 0, y1: 1, fillcolor: css("--muted"), opacity: 0.18, line: { width: 0 }, layer: "below" });
+    for (const m of M.list) L.shapes.push({ type: "rect", xref: "x", yref: "paper", x0: m.t0 - 0.05, x1: m.t1 + 0.05, y0: 0, y1: 1, fillcolor: css(m.kind === "jump" ? "--crit" : "--s4"), opacity: 0.28, line: { width: 0 }, layer: "below" });
+    const yawTr = A.trace("Quick yaw", M.series.t, M.series.yaw, css("--ink2"));
+    yawTr.connectgaps = false;
+    const noseTr = Object.assign(A.trace("Nose vs arc", M.series.ta, M.series.nose, css("--crit")), { yaxis: "y2", connectgaps: false, type: "scatter" });
+    Plotly.react(ch, [yawTr, noseTr], L, A.cfg);
+    A.sync("chMom");
+  }
+  root.ShokMoments = { render };
+})(typeof window !== "undefined" ? window : this);
+
+</script>
 <script>
 try{window.plotlyReady=new Promise(function(t){var e=[];"http:"===location.protocol&&e.push("plotly-2.27.0.min.js"),e.push("https://cdn.plot.ly/plotly-2.27.0.min.js","https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly.min.js"),function n(o){if(window.Plotly)return t(!0);if(o>=e.length)return function(){var t=function(t){
 return(t="string"==typeof t?document.getElementById(t):t)&&(t.on||(t.on=function(){}),t.innerHTML='<div style="padding:40px 10px;text-align:center;color:var(--muted)">Chart unavailable - the charting library could not load (no internet?).</div>'),Promise.resolve(t)};window.Plotly={react:t,newPlot:t,relayout:function(){return Promise.resolve()},restyle:function(){return Promise.resolve()},
@@ -4850,21 +5278,16 @@ note:r.length?"":"No downhill runs found (no riding at speed), so the whole reco
 note:ce(r.length,"downhill run")+" joined (standing, climbs and lifts cut out). Pick one run or the whole recording under Which part."}}const l="desc"===i?r[0]:r[+i.slice(3)]||r[0];return{parsed:n,p:Object.assign(o,{trimStart:l.t0,trimEnd:l.t1,fixedZero:a}),note:("desc"===i?"Downhill run only":Ue(l,r.indexOf(l),e))+" (standing and climbing cut out)."}}):(qe(e,null),t("anPart").value="whole",
 t("trimBox").classList.remove("hidden"),Promise.resolve(s()))}(e,n)).then(t=>{const e=Je(t.parsed,t.p,t.note);return e&&t.sub&&on(t.sub),e}).catch(t=>(console.error(t),f("anMsg",t.message,"err"),null))}function Je(n,s,a){const c=performance.now(),u=SA.analyze(n,s);u.name=n.name;!u.potOn||u.potOn.front&&u.potOn.rear||u.potOn.front;const h=u.zero&&u.zero.warn||[];if(h.length&&h.join(" "),
 u.rows<10)return f("anMsg","Not enough data after trimming ("+u.rows+" rows).","err"),null;Object.defineProperty(u,"_parsed",{value:n,enumerable:!1});try{u.track=TRACK.build(n,u)}catch(e){console.warn(e),u.track={ok:!1,reason:"The GPS track could not be read ("+e.message+")."}}try{u.imu={frame:CMP.re(n,["fax","fay","faz"],u.rate,20),bar:CMP.re(n,["bax","bay","baz"],u.rate,20)}}catch(e){u.imu=null}
-try{u.harsh=SA.Mt(n,u,s)}catch(e){console.warn(e),u.harsh=null}try{SA.packingHarshness(u,u.harsh)}catch(e){console.warn(e)}w=u,t("anRate").textContent=Math.round(u.rate)+" Hz"+(x.rateOverride>0?" (override)":""),t("trimEnd").placeholder=l(n.time[n.rows-1]-n.time[0],1),an(u),function(e,n){const s=t("anSwap");if(!s)return;s.textContent="",s.classList.add("hidden")
+try{u.harsh=SA.Mt(n,u,s)}catch(e){console.warn(e),u.harsh=null}try{u.moments=window.MOMENTS?MOMENTS.detect(n,u,s):null}catch(e){console.warn(e),u.moments=null}u._combined=!!(De&&De.parts),u._rideId=+t("anRide").value||null,u._part=t("anPart").value;try{SA.packingHarshness(u,u.harsh)}catch(e){console.warn(e)}w=u,t("anRate").textContent=Math.round(u.rate)+" Hz"+(x.rateOverride>0?" (override)":""),t("trimEnd").placeholder=l(n.time[n.rows-1]-n.time[0],1),an(u),function(e,n){const s=t("anSwap");if(!s)return;s.textContent="",s.classList.add("hidden")
 ;const r=e.hitOrder,a="swapSeen:"+(n&&n.name||"");if(!r||"swapped"!==r.verdict||o.get(a,!1))return;const l=t("p_swapPots");s.classList.remove("hidden"),s.append(i("div",{class:"msg warn"
 },i("b",null,"Front and rear look swapped. "),"On "+r.rear+" of "+(r.front+r.rear)+" rough stretches the rear moved before the front. The front wheel always meets a bump first, so the plugs are probably the other way round.",i("div",{class:"row",style:"margin-top:8px"},i("button",{class:"btn small primary",onclick:()=>{l&&(l.checked=!l.checked,l.dispatchEvent(new Event("change",{bubbles:!0})),
 x.autoReprocess||setTimeout($e,0)),s.classList.add("hidden")}},"Swap front and rear"),i("button",{class:"btn small",onclick:()=>{o.set(a,!0),s.classList.add("hidden")}},"They are right"))))}(u,n),function(e,n,o,s){const a=t("anMsg");a.textContent="",a.className="notices";const l=[]
 ;for(const t of["front","rear"])e.potOn&&!e.potOn[t]&&l.push([("front"===t?"Front":"Rear")+" sensor not connected","setup"]);for(const t of n){let e
 ;(e=/^(\w+) sensor hits its end-stop at full extension \((\d+)%/.exec(t))?l.push([e[1]+" sensor out of range at full extension ("+e[2]+"% of the ride): sag is approximate","setup"]):(e=/^(\w+) sensor hits its end-stop when compressed \((\d+)%/.exec(t))?l.push([e[1]+" sensor out of range when compressed ("+e[2]+"% of the ride)","setup"]):(e=/^(\w+) sensor direction looks reversed/.exec(t))?l.push([e[1]+" sensor may be mounted the other way round","flip"+e[1]]):l.push([t.split(/\. /)[0].replace(/\.$/,""),"setup"])
 }for(const[r,c]of l){const e="setup"===c?i("button",{type:"button",class:"btn small",onclick:()=>{N("setup")}},"Settings"):i("button",{type:"button",class:"btn small",onclick:()=>{const e=t("p_invert"+c.slice(4));e&&(e.checked=!e.checked,e.dispatchEvent(new Event("change",{bubbles:!0})),x.autoReprocess||setTimeout($e,0))}},"Flip it");a.append(i("div",{class:"notice"},i("span",null,r),e))}
-r()||a.append(i("div",{class:"muted",style:"font-size:13px"},[o,"Done in "+(s/1e3).toFixed(1)+" s."].filter(Boolean).join(" ")))}(u,h,a,performance.now()-c);const d=t("procLogText");return d&&(d.textContent="Analyzed "+u.rows.toLocaleString()+" rows in "+Math.round(performance.now()-c)+" ms.\n"+d.textContent),u}function Ke(t){return t=Math.max(0,Math.round(t)),
+r()||a.append(i("div",{class:"muted",style:"font-size:13px"},[o,"Done in "+(s/1e3).toFixed(1)+" s."].filter(Boolean).join(" ")))}(u,h,a,performance.now()-c);try{window.ShokTune&&ShokTune.onAnalyzed(u)}catch(e){console.warn(e)}const d=t("procLogText");return d&&(d.textContent="Analyzed "+u.rows.toLocaleString()+" rows in "+Math.round(performance.now()-c)+" ms.\n"+d.textContent),u}function Ke(t){return t=Math.max(0,Math.round(t)),
 Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}t("btnAnalyze").addEventListener("click",()=>$e()),t("anRide").addEventListener("change",()=>{et(),De=null,t("trimStart").value=0,t("trimEnd").value="",t("anPart").value="desc",t("anPart").dataset.ride="",$e()}),t("anPart").addEventListener("change",()=>{De=null,t("trimBox").classList.toggle("hidden","whole"!==t("anPart").value),$e()})
-;const Ze=["charts","laps","map","imu","stats","events","balance","advanced"];let Xe=o.get("anSub","charts");Ze.includes(Xe)||(Xe="charts");let Ye=new Set;const Qe={charts:t=>yn(t),laps:()=>br(),map:()=>Qn(),imu:t=>wn(t),stats:e=>window.ShokStats.render(e),events:e=>function(e){const n=t("anEvents");n.textContent=""
-;const o=e.events.front.map(t=>Object.assign({loc:"Front"},t)).concat(e.events.rear.map(t=>Object.assign({loc:"Rear"},t))).sort((t,e)=>t.start_time-e.start_time);if(!o.length)return void n.append(i("tbody",null,i("tr",null,i("td",null,"No packing events detected"+(e.gouts&&e.gouts.length?" ("+e.gouts.length+" g-outs and landings were deep because of load, not packing)":"")))))
-;n.append(i("thead",null,i("tr",null,...["#","Time","Location","Severity","Hits","Cause","Harshness","Duration","Max depth","Phases"].map((t,e)=>i("th",{class:0===e||7===e||9===e?"wide":null},t)))));const s=i("tbody");o.forEach((t,e)=>{const n=i("tr",{tabindex:0,role:"button",title:"Zoom the charts to this event",
-"aria-label":"Event "+(e+1)+", "+t.loc+" at "+l(t.start_time,2)+" s: zoom the charts to it"},i("td",{class:"wide"},e+1),i("td",null,l(t.start_time,2)+" s"),i("td",null,"Front"===t.loc?"F":"Rear"===t.loc?"R":t.loc),i("td",null,i("span",{class:"sw",style:"background:"+p("--"+Ie[t.category])}),i("span",{class:"status-lbl"},t.severity+" ("+t.category+")")),i("td",null,t.hit_count),i("td",{class:"l"
-},t.cause||"–"),i("td",null,isFinite(t.harsh_ratio)?l(t.harsh_ratio,1)+"×":"–"),i("td",{class:"wide"},l(t.duration,2)+" s"),i("td",null,l(t.max_depth,1)+" mm"),i("td",{class:"l wide"},t.phases_present.join(", ")));n.addEventListener("click",()=>bn(t)),n.addEventListener("keydown",e=>{"Enter"!==e.key&&" "!==e.key||(e.preventDefault(),bn(t))}),s.append(n),t.why&&t.why.length&&s.append(i("tr",{
-class:"why"},i("td",{colspan:10,class:"l muted"},t.why.join(" "))))}),n.append(s),e.gouts&&e.gouts.length&&n.append(i("caption",{style:"caption-side:bottom;text-align:left;padding-top:6px",class:"muted"},e.gouts.length+" g-outs and landings were deep because of load, not packing, and are not listed. Harshness: during the zone vs the 2 s before."))}(e),balance:t=>kn(t),advanced:e=>function(e){
+;const Ze=["map","laps","charts","imu","stats","events","balance","advice","advanced"];let Xe=o.get("anSub","map");Ze.includes(Xe)||(Xe="charts");let Ye=new Set;const Qe={charts:t=>yn(t),laps:()=>br(),map:()=>Qn(),advice:()=>{},imu:t=>{wn(t);try{window.ShokMoments&&ShokMoments.render(t)}catch(e){console.warn(e)}},stats:e=>window.ShokStats.render(e),events:e=>window.ShokEvents.render(e,bn,Ie),balance:t=>kn(t),advanced:e=>function(e){
 const n=p("--s1"),o=p("--s2"),s=(t,e,n,o,s)=>{const r=n/20,a=new Array(20).fill(0);let i=0;for(const u of e)isFinite(u)&&(a[Math.max(0,Math.min(19,Math.floor(u/r)))]++,i++);const l=a.map((t,e)=>(e+.5)*r),c=ke("% of time","Position (mm)");c.xaxis.range=[0,n],c.xaxis.showspikes=!1,c.hovermode="closest",c.bargap=.08,c.showlegend=!1,Plotly.react(t,[{type:"bar",name:s,x:l,y:a.map(t=>i?t/i*100:0),
 marker:{color:o},customdata:a.map((t,e)=>[Math.round(l[e]/n*100),t]),hovertemplate:"%{x:.0f} mm (%{customdata[0]}% travel)<br>%{y:.1f}% of time · %{customdata[1]} samples<extra></extra>"}],c,be)},r=e.potOn||{front:!0,rear:!0},a=(e,n)=>{const o=t(e);Plotly.purge(o),o.textContent="",o.append(i("div",{class:"empty"},n+" pot not connected"))}
 ;r.front?(t("chHistF").firstChild&&!t("chHistF").data&&(t("chHistF").textContent=""),s("chHistF",e.front,e.params.frontTravel,n,"Front")):a("chHistF","Front"),r.rear?(t("chHistR").firstChild&&!t("chHistR").data&&(t("chHistR").textContent=""),s("chHistR",e.rear,e.params.rearTravel,o,"Rear")):a("chHistR","Rear");const l=e.potOn||{front:!0,rear:!0}
@@ -4872,8 +5295,7 @@ marker:{color:o},customdata:a.map((t,e)=>[Math.round(l[e]/n*100),t]),hovertempla
 ;l.firstChild&&!l.data&&(l.textContent="");let f=Infinity,h=-Infinity,d=0;for(const t of u)for(const e of t[1])e<f&&(f=e),e>h&&(h=e),d++;const m=Math.min(24,Math.max(6,Math.ceil(d/8))),y=(h-f)/m||1,g=ke("Strokes",a);g.margin={t:26,r:10,b:40,l:46},g.xaxis.showspikes=!1,g.hovermode="closest",g.barmode="overlay",g.bargap=.04,g.legend={orientation:"h",x:0,y:1.16,font:{color:p("--ink")}},
 Plotly.react(l,u.map(([t,e,n])=>({type:"histogram",name:t,x:e,opacity:u.length>1?.55:.9,marker:{color:n},xbins:{start:f,end:h+.001*y,size:y},hovertemplate:"%{x}<br>%{y} strokes<extra>"+t+"</extra>"})),g,be)},f=e.strokes;u("hCD",f.front.compression.map(t=>t.depth),f.rear.compression.map(t=>t.depth),"Stroke depth (mm)"),
 u("hCV",f.front.compression.map(t=>t.maxVelocity),f.rear.compression.map(t=>t.maxVelocity),"Max velocity (mm/s)"),u("hRD",f.front.rebound.map(t=>t.depth),f.rear.rebound.map(t=>t.depth),"Stroke depth (mm)"),u("hRV",f.front.rebound.map(t=>t.maxVelocity),f.rear.rebound.map(t=>t.maxVelocity),"Max velocity (mm/s)")}(e)},tn=e=>{w&&Ye.has(e)&&(Ye.delete(e),Qe[e](w)),A(t("sub-"+e))};let en=null
-;const nn=()=>{const e=+t("anRide").value,n=e?cr(e):null;return!(!n||n.laps&&n.laps.length)};function on(t){en||(en=sn({nav:"anTabs",prefix:"sub-",attr:"sub",store:"anOpen",show:t=>on(t),opened:tn,isOn:t=>"laps"!==t||"trails"!==tr()&&!nn(),groups:[{label:"Charts",panels:["charts"]},{label:"Motion",panels:["imu"]},{label:"Map",panels:["map","laps"]},{label:"Stats",panels:["stats","balance"]},{
-label:"Packing",panels:["events"]},{label:"Details",panels:["advanced"],xp:!0}],titles:{charts:"Position and speed",imu:"Motion (IMU)",map:"Map",laps:"Laps",stats:"Statistics",events:"Packing",balance:"Front and rear balance",advanced:"Details"}})),Xe=t,o.set("anSub",t),en.apply(t).forEach(tn);const e=en.bar(t);e&&en.current().panels[0]!==t&&"analyze"===S&&T(e)}function sn(e){
+;const nn=()=>{const e=+t("anRide").value,n=e?cr(e):null;return!(!n||n.laps&&n.laps.length)};function on(t){en||(en=sn({nav:"anTabs",prefix:"sub-",attr:"sub",store:"anOpen",show:t=>on(t),opened:tn,isOn:t=>"laps"!==t||"trails"!==tr()&&!nn(),groups:[{label:"Map",panels:["map","laps"]},{label:"Charts",panels:["charts"]},{label:"Motion",panels:["imu"]},{label:"Stats",panels:["stats","balance"]},{label:"Packing",panels:["events"]},{label:"Setup",panels:["advice"]},{label:"Details",panels:["advanced"],xp:!0}],titles:{advice:"Setup advice",charts:"Position and speed",imu:"Motion (IMU)",map:"Map",laps:"Laps",stats:"Statistics",events:"Packing",balance:"Front and rear balance",advanced:"Details"}})),Xe=t,o.set("anSub",t),en.apply(t).forEach(tn);const e=en.bar(t);e&&en.current().panels[0]!==t&&"analyze"===S&&T(e)}function sn(e){
 const n=t(e.nav),s=e.groups.flatMap(t=>t.panels),r=new Set(o.get(e.store+"Shut",[])),a=new Set(s.filter(t=>!r.has(t))),l=()=>o.set(e.store+"Shut",s.filter(t=>!a.has(t))),c=n=>t(e.prefix+n),u={},f=t=>e.groups.find(e=>e.panels.includes(t))||e.groups[0],h=t=>!e.isOn||e.isOn(t);n.textContent="";for(const t of e.groups)t.btn=i("button",{type:"button",role:"tab",class:t.xp?"xp":null},t.label),
 t.btn.dataset[e.attr]=t.panels[0],t.btn.addEventListener("click",()=>e.show(t.panels.find(t=>h(t)&&a.has(t))||t.panels.find(h))),n.append(t.btn);for(const t of e.groups)if(t.panels.length>1)for(const n of t.panels){const t=i("button",{type:"button",class:"sechead","aria-expanded":"false"},i("span",null,e.titles[n]||n),i("span",{class:"chev","aria-hidden":"true"}));t.addEventListener("click",()=>{
 a.has(n)?a.delete(n):a.add(n),l(),p(n,!0),a.has(n)&&e.opened(n)}),c(n).before(t),u[n]=t}let d=null;function p(t,n){const o=f(t);d=o,n||a.has(t)||(a.add(t),l());for(const r of e.groups){const t=r===o;r.btn.classList.toggle("on",t),r.btn.setAttribute("aria-selected",t?"true":"false")}const s=[];for(const r of e.groups)for(const t of r.panels){
@@ -4887,9 +5309,9 @@ t("filterStatus")&&(t("filterStatus").textContent=function(t){const e=t?t.params
 ;const s=[l(n.distance/1e3,2)+" km","top speed "+l(n.maxKmh,0)+" km/h","GPS "+l(n.gpsHz,1)+" fix/s"];(n.tStart>e.time[0]+1||n.tEnd<e.time[e.rows-1]-1)&&s.push("GPS covers "+l(n.tStart,0)+"–"+l(n.tEnd,0)+" s"),n.gaps&&s.push(n.gaps+" GPS dropout"+(1===n.gaps?"":"s")+" (gaps in the line)"),
 "positions"===n.speedUnit?s.push("speed worked out from position (no speed column)"):n.speedUnit&&"km/h"!==n.speedUnit&&s.push(/^positions/.test(n.speedUnit)?"speed worked out from position: "+n.speedUnit.replace(/^positions \(|\)$/g,""):"speed column read as "+n.speedUnit+" and converted to km/h"),t("mapNote").textContent=s.join(" · ");const r=t("mapScrub");r.min=e.time[0],r.max=e.time[e.rows-1],
 r.step=.1,r.value=null!=In?In:e.time[0];const a=Yn(e).length;t("mapEventsLbl").textContent="Packing events ("+a+")",t("mapEvents").disabled=!a,null!=In?ao(In,TRACK.indexAt(n,In)):(t("mapInfo").textContent="",t("mapInfo").append(i("div",{class:"muted"},"Tap a spot on the track to see speed, travel and shaft speed there.")))}(e),yn(e),Ye=new Set(Ze.filter(t=>"charts"!==t)),on(Xe)}
-const ln=["chPos","chVel","chPosHarsh","chImu","chHarsh"];let cn=!1;function un(n,o){try{n["xaxis.range"]||null!=n["xaxis.range[0]"]?hn(!0):n["xaxis.autorange"]&&hn(!1)}catch(e){}const s=ln.map(e=>t(e)).filter(t=>t!==o&&t.data&&t.layout);return cn=!0,Promise.all(s.map(t=>Plotly.relayout(t,n))).catch(()=>{}).then(()=>{cn=!1})}function fn(e){const n=t(e);n.on&&!n.__zoom&&(n.__zoom=!0,
+const ln=["chPos","chVel","chPosHarsh","chImu","chHarsh","chMom"];let cn=!1;function un(n,o){try{n["xaxis.range"]||null!=n["xaxis.range[0]"]?hn(!0):n["xaxis.autorange"]&&hn(!1)}catch(e){}const s=ln.map(e=>t(e)).filter(t=>t!==o&&t.data&&t.layout);return cn=!0,Promise.all(s.map(t=>Plotly.relayout(t,n))).catch(()=>{}).then(()=>{cn=!1})}function fn(e){const n=t(e);n.on&&!n.__zoom&&(n.__zoom=!0,
 n.on("plotly_relayout",t=>{if(cn||!t)return;const e=null!=t["xaxis.range[0]"]?[t["xaxis.range[0]"],t["xaxis.range[1]"]]:t["xaxis.range"]?t["xaxis.range"]:null;e?(un({"xaxis.range":e},n),hn(!0)):t["xaxis.autorange"]&&(un({"xaxis.autorange":!0},n),hn(!1))}))}const hn=e=>["btnResetZoom","btnResetZoom2"].forEach(n=>{const o=t(n);o&&o.classList.toggle("hidden",!e)});function dn(){un({
-"xaxis.autorange":!0,"yaxis.autorange":!0}),hn(!1)}function pn(t){return t.name+":"+t.rows+":"+t.time[0]}function mn(){const e=t("chPos").layout;return e&&e.xaxis&&!1===e.xaxis.autorange&&e.xaxis.range?e.xaxis.range.slice():null}function yn(e){const n=p("--s1"),o=p("--s2"),s=ke("Position (mm)");s.shapes=Ee(e.events),s.uirevision=pn(e);const r=e.params.rearTravel*e.params.sagPercent/100
+"xaxis.autorange":!0,"yaxis.autorange":!0}),hn(!1)}function pn(t){return t.name+":"+t.rows+":"+t.time[0]}function mn(){const e=t("chPos").layout;return e&&e.xaxis&&!1===e.xaxis.autorange&&e.xaxis.range?e.xaxis.range.slice():null}function yn(e){const n=p("--s1"),o=p("--s2"),s=ke("Position (mm)");window.ShokStats&&window.ShokStats.posAxis(s,e);s.shapes=Ee(e.events),s.uirevision=pn(e);const r=e.params.rearTravel*e.params.sagPercent/100
 ;s.shapes.push({type:"line",xref:"paper",x0:0,x1:1,y0:r,y1:r,line:{color:p("--muted"),width:1,dash:"dash"}}),s.annotations=[{xref:"paper",x:1,y:r,xanchor:"right",yanchor:"bottom",text:"rear sag",showarrow:!1,font:{size:11,color:p("--muted")}}],s.shapes.push(oo());const a=e.potOn||{front:!0,rear:!0},l=[a.rear?Re("Rear",e.time,e.rear,o):null,a.front?Re("Front",e.time,e.front,n):null].filter(Boolean)
 ;if(x.showRawData){const t=(t,n,o)=>Object.assign(Re(t,e.time,n,o),{line:{color:o,width:.6},opacity:.35});a.front&&l.push(t("Front raw",e.frontRaw,n)),a.rear&&l.push(t("Rear raw",e.rearRaw,o))}a.rear||(s.shapes=s.shapes.filter(t=>!("paper"===t.xref&&t.y0===r&&t.y1===r)),s.annotations=[]),Plotly.react("chPos",l,s,be);const c=ke("Velocity (mm/s)");c.uirevision=pn(e),c.shapes=[{type:"line",
 xref:"paper",x0:0,x1:1,y0:0,y1:0,line:{color:p("--muted"),width:1,dash:"dot"}},oo()],Plotly.react("chVel",[a.rear?Re("Rear",e.time,e.rearVel,o):null,a.front?Re("Front",e.time,e.frontVel,n):null].filter(Boolean),c,be);const u=t("chPosHarsh"),f=t("posHarshNote"),h=e.harsh;if(h&&h.fine){u.classList.remove("hidden");const t=ke("Harshness (g/s)");t.uirevision=pn(e)+"ph",
@@ -5400,7 +5822,7 @@ l.addEventListener("keydown",t=>{"Enter"!==t.key&&" "!==t.key||(t.preventDefault
 class:"muted"},"Pick a ride that goes round the same loop at least twice, each lap 15 s or longer."));if(e.track)return void o.append(i("p",null,"This ride is already on the loop ",i("b",null,e.track),"."),i("button",{type:"button",class:"btn primary",onclick:()=>Ta(e.trackId)},"Open "+e.track))
 ;o.append(i("p",null,i("b",null,ce(e.laps.length,"lap")+" found"),e.best?" · best "+dr(e.best.time):"")),o.append(Fr(t,e,()=>s(t))),o.append(i("div",{id:"chLoopMap",class:"chart",style:"height:280px"})),Sr(t,e,e.laps.find(t=>e.best&&t.n===e.best.n)||e.laps[0],"chLoopMap");const r=i("input",{type:"text",placeholder:"Loop name",value:"Loop "+(or().length+1),style:"flex:1 1 140px;min-width:0",
 "aria-label":"Loop name"});o.append(i("div",{class:"row",style:"gap:8px;flex-wrap:nowrap;margin-top:10px"},r,i("button",{type:"button",class:"btn primary",onclick:()=>{Nr(t,r.value,!0).then(t=>{t&&Ta(t.made)})}},"Save loop")))})};n.addEventListener("change",()=>{n.value?s(+n.value):o.textContent=""})})}catch(e){}
-document.querySelectorAll('nav.tabs button[data-view="trails"]').forEach(e=>e.addEventListener("click",()=>{t("trLoop")&&!t("trLoop").classList.contains("hidden")||Aa()})),Tr(),Pr(),Aa(),window.SA_APP={getParsed:xt,rides:()=>m,rideWhen:q,newestFirst:$,bikeOf:J,bikes:()=>j(),params:t=>null!=t?K(t):x,boxShown:at,boxName:ot,rideHost:nt,el:i,fmt:l,fmtDur:u,fmtWhen:Rt,fmtBytes:c,msg:f,cssVar:p,LS:o,
+document.querySelectorAll('nav.tabs button[data-view="trails"]').forEach(e=>e.addEventListener("click",()=>{t("trLoop")&&!t("trLoop").classList.contains("hidden")||Aa()})),Tr(),Pr(),Aa(),window.SA_APP={chart:{layout:ke,trace:Re,cfg:be,sync:fn,range:mn,rev:pn,zoom:un,showZoomReset:hn},getParsed:xt,rides:()=>m,rideWhen:q,newestFirst:$,bikeOf:J,bikes:()=>j(),params:t=>null!=t?K(t):x,boxShown:at,boxName:ot,rideHost:nt,el:i,fmt:l,fmtDur:u,fmtWhen:Rt,fmtBytes:c,msg:f,cssVar:p,LS:o,
 showView:N,plural:ce,cloud:{on:()=>Gt(),fetch:(t,e)=>Dt(t,e)},onTrails:()=>{clearTimeout(window.__selT),window.__selT=setTimeout(()=>{try{ht()}catch(e){}},500);try{const e=t("anPart"),n=+e.dataset.ride||e.dataset.ride;Ve&&n&&Ve.forEach((t,o)=>{const s=e.querySelector('option[value="run'+o+'"]');s&&(s.textContent=Ue(t,o,m.some(t=>t.id===n)?n:+n))})}catch(e){}
 "compare"===S&&(clearTimeout(window.__pickT),window.__pickT=setTimeout(()=>{try{ia()}catch(e){console.warn(e)}},300))},bikeSync:{out(){const t={},e=o.get("bikesGone",{});for(const o of j())o.updated&&(t[o.id]=Object.assign({},o));for(const o in e)t[o]={id:o,deleted:!0,updated:e[o]};const n=W(),s=o.get("rideBikeAt",{}),r={};for(const o in s)r[o]={bike:n[o]||null,updated:s[o]};return{bikes:t,
 rideBikes:r}},merge(t,e){const n=j().slice(),s=o.get("bikesGone",{}),r=W(),a=o.get("rideBikeAt",{});let i=!1;for(const l in t||{}){const e=t[l];if(!e||!e.updated)continue;const a=n.findIndex(t=>t.id===l),c=a>=0?n[a]:null;if((e.updated||0)<=(c?c.updated||0:s[l]||0))continue;if(e.deleted){if(a>=0&&n.length>1){n.splice(a,1),s[l]=e.updated;for(const t in r)r[t]===l&&delete r[t];i=!0}continue}const u={
@@ -5457,7 +5879,6 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
       row("Max", (s) => s.position.max, "mm", 0, "pct"),
       row("Average (sag)", (s) => s.position.mean, "mm", 0, "pct"),
       row("95%", (s) => s.position.p95, "mm", 0, "pct"),
-      row("Range", (s) => s.position.range, "mm", 0, "pct", true),
       row("Std dev", (s) => s.position.std, "mm", 1, "pct", true),
       row("Distance moved", (s) => s.position.totalMovement / 1e3, "m", 1, "num", true),
       sub("Compression speed (mm/s)"),
@@ -5508,12 +5929,32 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     if (!ok(a) || !ok(b)) return el("td", { class: "n dcol" }, "–");
     const m = (Math.abs(a) + Math.abs(b)) / 2;
     if (m < 1e-9) return el("td", { class: "n dcol" }, el("span", { class: "sd sd-ok" }, "same"));
+    if (a === 0 || b === 0) { const dd = b - a; return el("td", { class: "n dcol" }, el("span", { class: "sd sd-big", title: "One side is 0, so a % difference means nothing: raw difference shown" }, (dd > 0 ? "Rear +" : "Front +") + fx(Math.abs(dd), r.d || 0))); }
     const d = (b - a) / m * 100, ad = Math.abs(d);
     const cls = ad < 10 ? "sd-ok" : ad < 25 ? "sd-mid" : "sd-big";
     const txt = ad < 0.5 ? "same" : (d > 0 ? "Rear +" : "Front +") + fx(ad, 0) + "%";
     return el("td", { class: "n dcol" }, el("span", { class: "sd " + cls, title: "Rear vs front: " + (d >= 0 ? "+" : "") + fx(d, 0) + "% (difference ÷ their average)" }, txt));
   }
 
+  // How far a position trace goes below 0. Small dips are sensor noise; big ones mean the zero (top-out) is off.
+  function belowZero(e) {
+    const on = e.potOn || { front: true, rear: true }, P = e.params || {}, out = {};
+    for (const side of ["front", "rear"]) {
+      const st = e.stats && e.stats[side] && e.stats[side].position;
+      if (!on[side] || !st || !ok(st.min)) continue;
+      const T = side === "front" ? P.frontTravel : P.rearTravel;
+      const lim = Math.max(3, 0.02 * (T || 150));
+      out[side] = { min: st.min, bad: st.min < -lim };
+    }
+    return out;
+  }
+  // Position chart: hide noise dips below 0; keep the axis free when the zero looks wrong so it can be seen.
+  function posAxis(layout, e) {
+    try {
+      const bz = belowZero(e);
+      if (!Object.values(bz).some((b) => b.bad)) layout.yaxis = Object.assign({}, layout.yaxis || {}, { rangemode: "nonnegative" });
+    } catch (err) {}
+  }
   const KEY = "shokiqStatsDiff";
   const showDiff = () => { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
   function applyDiff() { const t = $("statsBoth"), c = $("statsDiffChk"); if (t) t.classList.toggle("showdiff", showDiff()); if (c) c.checked = showDiff(); }
@@ -5546,9 +5987,61 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
       note.textContent = "";
       const off = ["front", "rear"].filter((s) => !on[s]);
       if (off.length) note.append(el("div", { class: "msg warn" }, off.map((s) => (s === "front" ? "Front" : "Rear") + " sensor not connected (" + why(s) + "). Change it in Settings → Sensors.").join(" ")));
+      const bz = belowZero(e);
+      for (const side of ["front", "rear"]) if (bz[side] && bz[side].bad) note.append(el("div", { class: "msg warn" },
+        "⚠ " + (side === "front" ? "Front" : "Rear") + " reads down to " + fx(bz[side].min, 0) + " mm, below fully extended. Its zero looks off, so travel numbers are out by about " + fx(-bz[side].min, 0) + " mm. Turn on Auto-zero (Settings → Smoothing)" + (side === "rear" ? " or re-measure the rear linkage." : ".")));
     }
   }
-  window.ShokStats = { render };
+  window.ShokStats = { render, posAxis };
+})();
+
+/* Analyze → Events: one compact, tappable card per packing event (readable on a phone). */
+(function () {
+  "use strict";
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v); }
+    for (const c of kids.flat()) if (c != null && c !== false && c !== "") e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    return e;
+  }
+  const fx = (v, d) => (typeof v === "number" && isFinite(v) ? Number(v).toFixed(d) : "–");
+  const clock = (s) => { if (!(s >= 0)) return "–"; const m = Math.floor(s / 60); return m + ":" + (s - m * 60).toFixed(1).padStart(4, "0"); };
+  function render(e, zoom, catColor) {
+    const tbl = document.getElementById("anEvents"); if (!tbl) return;
+    tbl.textContent = ""; tbl.classList.add("evlist");
+    const list = e.events.front.map((t) => Object.assign({ loc: "Front" }, t)).concat(e.events.rear.map((t) => Object.assign({ loc: "Rear" }, t))).sort((a, b) => a.start_time - b.start_time);
+    const tb = el("tbody");
+    if (!list.length) {
+      tb.append(el("tr", null, el("td", { class: "muted" }, "No packing events found." + (e.gouts && e.gouts.length ? " " + e.gouts.length + " g-outs and landings were deep from load, not packing." : ""))));
+      tbl.append(tb); return;
+    }
+    const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    list.forEach((t, i) => {
+      const bits = [
+        t.hit_count ? t.hit_count + (t.hit_count === 1 ? " hit" : " hits") : "",
+        isFinite(t.max_depth) ? fx(t.max_depth, 0) + " mm deep" : "",
+        isFinite(t.duration) ? fx(t.duration, 1) + " s long" : "",
+        isFinite(t.harsh_ratio) ? fx(t.harsh_ratio, 1) + "× harsher" : "",
+      ].filter(Boolean).join(" · ");
+      const card = el("div", { class: "evcard", role: "button", tabindex: "0", "aria-label": "Event " + (i + 1) + ", " + t.loc + " at " + clock(t.start_time) + ": zoom the charts to it" },
+        el("div", { class: "evtop" },
+          el("span", { class: "evn" }, String(i + 1)),
+          el("span", { class: "evt" }, clock(t.start_time)),
+          el("span", { class: "evloc " + (t.loc === "Front" ? "f" : "r") }, t.loc),
+          el("span", { class: "evsev" }, el("span", { class: "sw", style: "background:" + css("--" + ((catColor || {})[t.category] || "pk2")) }), t.category + (isFinite(t.severity) ? " " + fx(t.severity, 0) : "")),
+          el("span", { class: "evgo" }, "›")),
+        t.cause ? el("div", { class: "evcause" }, t.cause) : null,
+        bits ? el("div", { class: "evbits" }, bits) : null,
+        t.why && t.why.length ? el("div", { class: "evwhy" }, t.why.join(" ")) : null);
+      const go = () => zoom && zoom(t);
+      card.addEventListener("click", go);
+      card.addEventListener("keydown", (k) => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); go(); } });
+      tb.append(el("tr", null, el("td", null, card)));
+    });
+    tbl.append(tb);
+    if (e.gouts && e.gouts.length) tbl.append(el("caption", { class: "muted", style: "caption-side:bottom;text-align:left;padding-top:6px" }, e.gouts.length + " g-outs and landings were deep from load, not packing, and aren’t listed. “Harsher” compares the event with the 2 s before it."));
+  }
+  window.ShokEvents = { render };
 })();
 </script>
 <script>
@@ -6261,5 +6754,509 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
 })();
 </script>
 
+<script>
+/* ShokIQ setup advice (client). The rules and wording run in the tuning Worker; this file only
+   normalizes the analyzed run, sends it, shows the Worker's card, and keeps the history and reviews.
+   Worker: POST /recommend, /followup, /log; GET /log. See TUNING_ENGINE_HANDOFF.md. */
+(function () {
+  "use strict";
+  const ENGINE_VERSION = "2026.11.29"; // engine version the records were made with (Worker side)
+  const CHIP_LABELS = {
+    front_tucks: "Front tucks / washes out", front_vague: "Front vague / no feedback", front_low: "Front low / diving",
+    front_harsh: "Front harsh", front_kicks: "Front kicks / bouncy", rear_harsh: "Rear harsh", rear_kicks: "Rear kicks / bucks",
+    rear_wallowy: "Rear wallowy / sits low", rear_grip: "No rear grip", nervous_speed: "Nervous at speed",
+    bottoms_harsh: "Bottoms harshly", dead_pump: "Hard to pump / dead", arm_pump: "Arm pump / hand fatigue", both_harsh: "Both ends harsh",
+  };
+  const WHY_CHIPS = { better: ["more grip", "calmer on rocks", "sits higher", "less tiring", "more confident", "faster"], worse: ["harsher", "too soft / wallowy", "kicks", "less grip", "problem moved to the other end"] };
+  const REVIEW_TAGS = ["right call", "right cause, wrong adjuster", "right idea, too much", "right idea, too little", "wrong direction", "wrong end", "missed the real cause", "bad data", "trail, not setup", "technique, not setup"];
+  const ADJ = { air: "Air (spring)", tokens: "Volume spacers", LSR: "Low-speed rebound", HSR: "High-speed rebound", LSC: "Low-speed compression", HSC: "High-speed compression", tire: "Tire pressure" };
+  const NEXT = { step_further: "One more step", keep: "Keep it", keep_watch: "Keep it, check next run", next_cause: "Try the next cause", revert_next_cause: "Revert, try the next cause", revert: "Revert" };
+  const TUNE_NAMES = { forkPsi: "Fork psi", forkTokens: "Fork tokens", forkHSC: "Fork HSC", forkLSC: "Fork LSC", forkHSR: "Fork HSR", forkLSR: "Fork LSR", shockPsi: "Shock psi", shockTokens: "Shock tokens", shockHSC: "Shock HSC", shockLSC: "Shock LSC", shockHSR: "Shock HSR", shockLSR: "Shock LSR", tyreF: "Front tire", tyreR: "Rear tire" };
+
+  const $ = (id) => document.getElementById(id);
+  const ok = (v) => typeof v === "number" && isFinite(v);
+  const r1 = (v) => (ok(v) ? Math.round(v * 10) / 10 : v);
+  const APP = () => window.SA_APP;
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "value") e.value = v; else e.setAttribute(k, v === true ? "" : v); }
+    for (const c of kids.flat()) if (c != null && c !== false && c !== "") e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    return e;
+  }
+  const LS = { get(k, d) { try { const v = localStorage.getItem("sa.tune." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("sa.tune." + k, JSON.stringify(v)); } catch (e) {} } };
+  const cfg = () => Object.assign({ url: "", token: "", auto: true, reviewer: "", targets: { front: {}, rear: {} } }, LS.get("cfg", {}));
+  const fmtDate = (iso) => { try { return new Date(iso).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return iso; } };
+
+  /* ---------------- IndexedDB: runs (normalized, no hits), recs, queue ---------------- */
+  let dbP = null;
+  function db() {
+    if (!dbP) dbP = new Promise((res, rej) => { const o = indexedDB.open("sa-tuning", 1); o.onupgradeneeded = () => { const d = o.result; if (!d.objectStoreNames.contains("runs")) d.createObjectStore("runs", { keyPath: "runId" }); if (!d.objectStoreNames.contains("recs")) d.createObjectStore("recs", { keyPath: "id" }); if (!d.objectStoreNames.contains("queue")) d.createObjectStore("queue", { keyPath: "id" }); }; o.onsuccess = () => res(o.result); o.onerror = () => rej(o.error); });
+    return dbP;
+  }
+  const tx = (store, mode, fn) => db().then((d) => new Promise((res, rej) => { const t = d.transaction(store, mode), s = t.objectStore(store); const r = fn(s); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }));
+  const all = (store) => tx(store, "readonly", (s) => s.getAll()).then((v) => v || []);
+  const put = (store, v) => tx(store, "readwrite", (s) => s.put(v));
+  const del = (store, k) => tx(store, "readwrite", (s) => s.delete(k));
+
+  /* ---------------- Worker calls ---------------- */
+  async function call(path, body, method) {
+    const c = cfg(); if (!c.url) throw new Error("Set the tuning service address in Settings → Setup advice.");
+    const r = await fetch(c.url.replace(/\/+$/, "") + path, { method: method || "POST", headers: Object.assign({ "X-ShokIQ-Token": c.token || "" }, body ? { "Content-Type": "application/json" } : {}), body: body ? JSON.stringify(body) : undefined });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || (j && j.error && !Array.isArray(j))) throw new Error((j && j.error) || "HTTP " + r.status);
+    return j;
+  }
+  const logRemote = (rec) => { if (!cfg().url) return; const { result, ...slim } = rec; call("/log", { record: slim }).catch(() => {}); };
+
+  /* ---------------- ride meta: ride, bike, trail, tune ---------------- */
+  function bikeProfile(id) { return (LS.get("bikes", {}) || {})[id] || {}; }
+  function rideMeta(u) {
+    const A = APP(), rides = A ? A.rides() : [], ride = rides.find((r) => r.id === u._rideId) || null;
+    const when = ride ? Number(A.rideWhen(ride)) || 0 : 0;
+    let bike = null; try { bike = ride ? A.bikeOf(ride).bike : null; } catch (e) {}
+    const w0 = u.time[0], w1 = u.time[u.rows - 1];
+    let trail = null;
+    try {
+      const S = window.SegUI;
+      if (S && ride) { let best = 0; for (const s of S.segList()) for (const ef of S.effortsOf(s.id)) { if (ef.rideKey !== ride.key) continue; const ov = Math.min(w1, ef.t1) - Math.max(w0, ef.t0); if (ov > best && ov >= 0.6 * (w1 - w0) && ov >= 0.5 * (ef.t1 - ef.t0)) { best = ov; trail = { id: s.id, name: s.name }; } } }
+    } catch (e) {}
+    let tune = null;
+    try {
+      const st = window.SegUI && window.SegUI._state ? window.SegUI._state() : null, sets = (st && st.setups) || {};
+      const own = ride && sets[ride.key] && !sets[ride.key].deleted ? sets[ride.key] : null;
+      let src = own;
+      if (!src && ride) { let bw = -Infinity; for (const r of rides) { const s = sets[r.key]; if (!s || s.deleted || r.key === ride.key) continue; const wr = Number(A.rideWhen(r)) || 0; const sb = s.bike != null ? s.bike : (() => { try { return A.bikeOf(r).bike.id; } catch (e) { return null; } })(); if (wr < when && wr > bw && (!bike || sb === bike.id)) { bw = wr; src = s; } } }
+      if (src && src.fields) { tune = {}; for (const k in TUNE_NAMES) { const v = src.fields[k]; if (v != null && v !== "") tune[k] = isFinite(parseFloat(v)) ? parseFloat(v) : v; } if (!Object.keys(tune).length) tune = null; }
+    } catch (e) {}
+    return { ride, rideKey: ride ? ride.key : String(u.name), rideName: ride ? ride.name : u.name, when, bike, trail, tune, w0, w1, runId: (ride ? ride.key : u.name) + "@" + Math.round(w0) + "-" + Math.round(w1) };
+  }
+
+  /* ---------------- normalizer: analyzer result -> engine Run ---------------- */
+  function toTuningRun(u, meta) {
+    const A0 = window.SA, C = window.CMP, P = Object.assign({}, A0 && A0.DEFAULTS, u.params || {});
+    const warn = (u.zero && u.zero.warn) || [], dataWarnings = [];
+    const prof = meta.bike ? bikeProfile(meta.bike.id) : {};
+    const ends = {};
+    for (const end of ["front", "rear"]) {
+      const on = !!(u.potOn ? u.potOn[end] : true), T = end === "front" ? P.frontTravel : P.rearTravel, st = u.stats && u.stats[end];
+      if (!on || !st) { ends[end] = { on: false }; continue; }
+      const pos = st.position, sc = st.strokes.compression, sr = st.strokes.rebound, pct = (v) => (ok(v) ? r1(v / T * 100) : null);
+      const Cap = end === "front" ? "Front" : "Rear";
+      for (const w of warn) { if (new RegExp("^" + Cap + " sensor direction looks reversed").test(w)) dataWarnings.push("sensor_reversed_" + end); }
+      let oor = null; for (const w of warn) { const m = new RegExp("^" + Cap + " sensor hits its end-stop at full extension \\((\\d+)%").exec(w); if (m) oor = +m[1]; }
+      const depths = ((u.strokes && u.strokes[end] && u.strokes[end].compression) || []).map((s) => s.depth).filter(ok).sort((a, b) => a - b);
+      const arr = u[end]; let topN = 0; const topLim = 0.02 * T; for (let i = 0; i < arr.length; i++) if (arr[i] <= topLim) topN++;
+      const exp = u.expected && u.expected[end];
+      let hits = [];
+      try {
+        if (C && C.qt && C.$t) hits = C.qt(u.time, u[end], u[end + "Vel"], P).map((h) => { const m = C.$t(u, end, h.i0, h.ip, h.i1, T, P);
+          return { t: r1(u.time[h.ip]), peakPct: r1(m.peakPct), compVelPeak: Math.round(m.compVelPeak), compVelMean: Math.round(m.compVelMean), rebVelPeak: Math.round(m.rebVelPeak), velRatio: r1(m.velRatio * 10) / 10, timeRatio: r1(m.timeRatio * 10) / 10, rebPhases: m.rebPhases, returnPct: r1(m.returnPct), posSd: r1(m.posSd), expectedPct: exp && ok(exp[h.ip]) ? r1(exp[h.ip] / T * 100) : undefined }; });
+      } catch (e) { console.warn("tuning hits", e); }
+      let packedS = 0; try { packedS = A0.packedSeconds({ front: end === "front" ? u.events.front : [], rear: end === "rear" ? u.events.rear : [] }); } catch (e) {}
+      ends[end] = { on: true, sag: pct(pos.mean), maxPct: pct(pos.max), p95Pct: pct(pos.p95), rangePct: pct(pos.max - Math.min(0, pos.min)), outOfRangePct: oor,
+        bottomOuts: sc.bottomOutCount, topOuts: sr.topOutCount, topOutTimePct: r1(topN / arr.length * 100),
+        comp: { mean: Math.round(sc.mean), p95: Math.round(sc.p95), max: Math.round(sc.max), count: sc.count, depthMean: pct(sc.depthMean), depthP90: depths.length ? pct(depths[Math.floor(0.9 * (depths.length - 1))]) : null },
+        reb: { mean: Math.round(sr.mean), p95: Math.round(sr.p95), max: Math.round(sr.max), count: sr.count },
+        packingIndex: end === "front" ? u.frontPackingIndex : u.rearPackingIndex, timePackedPct: u.runTime > 0 ? r1(packedS / u.runTime * 100) : 0,
+        packingEvents: (u.events[end] || []).map((e) => ({ t0: r1(e.start_time), t1: r1(e.end_time), cause: /rebound slow/i.test(e.cause || "") ? "rebound_slow" : "hits_too_close", hits: e.hit_count })),
+        hist: (st.histogram || []).map(r1), hits };
+    }
+    if (!P.rearA && !P.rearC && !P.rearD) dataWarnings.push("linkage_uncalibrated");
+    const h = u.harsh;
+    const imu = h && h.front ? { on: true, front: { rms: Math.round(h.front.rms), p95: Math.round(h.front.p95), perMin: Math.round(h.front.perMin) }, rear: { rms: Math.round(h.rear.rms), p95: Math.round(h.rear.p95), perMin: Math.round(h.rear.perMin) }, share: Math.round(h.share) } : null;
+    /* braking sections from GPS: speed falling ≥ 1.5 m/s² for ≥ 1 s */
+    const sections = [];
+    const tr = u.track;
+    if (tr && tr.ok && tr.kmh && tr.t) {
+      const lag = Math.max(1, Math.round(1 / (tr.dt || 0.1))); let s0 = null;
+      for (let i = 0; i + lag < tr.n; i++) { const d = (tr.kmh[i] - tr.kmh[i + lag]) / 3.6 / (tr.t[i + lag] - tr.t[i]); const on = d >= 1.5 && isFinite(d);
+        if (on && s0 == null) s0 = tr.t[i]; if (!on && s0 != null) { if (tr.t[i + lag] - s0 >= 1) sections.push({ id: "brake" + sections.length, t0: r1(s0), t1: r1(tr.t[i + lag]), kind: "braking" }); s0 = null; } }
+    }
+    const tags = LS.get("tags", {});
+    const trailId = meta.trail ? meta.trail.id : null;
+    return { id: meta.runId, trailId, trailTag: trailId ? tags[trailId] || null : null, durationS: Math.round(u.runTime), speedUnits: "wheel",
+      bike: { leverageRatio: ok(+prof.lev) && +prof.lev > 0 ? +prof.lev : r1(P.rearTravel / (P.shockStroke || 75)), hscType: { front: prof.hscF || null, rear: prof.hscR || null }, kneeSpeed: { front: ok(+prof.kneeF) && +prof.kneeF > 0 ? +prof.kneeF : null, rear: ok(+prof.kneeR) && +prof.kneeR > 0 ? +prof.kneeR : null } },
+      tune: meta.tune, tirePsiNormal: ok(+prof.tyreF) || ok(+prof.tyreR) ? { front: +prof.tyreF || null, rear: +prof.tyreR || null } : null,
+      dataWarnings, imu, sections, ends };
+  }
+  const noHits = (run) => { const r = JSON.parse(JSON.stringify(run)); for (const e of ["front", "rear"]) if (r.ends[e]) delete r.ends[e].hits; return r; };
+  function engineCfg() {
+    const t = cfg().targets || {}, out = {};
+    for (const e of ["front", "rear"]) { const x = t[e] || {}, o = {}; if (ok(+x.sagTarget) && x.sagTarget !== "") o.sagTarget = +x.sagTarget; if (ok(+x.sagTol) && x.sagTol !== "") o.sagTol = +x.sagTol;
+      if (x.rebLo !== "" && x.rebHi !== "" && ok(+x.rebLo) && ok(+x.rebHi) && +x.rebHi > +x.rebLo) o.rebP95Window = [+x.rebLo, +x.rebHi]; if (Object.keys(o).length) out[e] = o; }
+    return out;
+  }
+
+  /* ---------------- records ---------------- */
+  function snapshot(run) { const ends = {}; for (const e of ["front", "rear"]) { const x = run.ends[e]; if (x) { const { hits, ...rest } = x; ends[e] = Object.assign(rest, { hitsCount: (hits || []).length }); } } return Object.assign({}, run, { ends }); }
+  function cardToText(card) {
+    if (!card) return "";
+    const L = []; if (card.intro) L.push(card.intro); (card.warnings || []).forEach((w) => L.push("⚠ " + w));
+    if (card.sinceIntro) { L.push(card.sinceIntro); card.sinceLast.forEach((s) => L.push("  " + s)); }
+    if (card.countLine) L.push(card.countLine);
+    (card.changes || []).forEach((c, i) => { L.push((c.linked ? "  +" : i + 1 + ".") + " " + c.text); if (c.why) L.push("   " + c.why); if (c.confidence) L.push("   " + c.confidence); if (c.feelFor) L.push("   " + c.feelFor); if (c.how) L.push("   How it helps: " + c.how); (c.details || []).forEach((d) => L.push("   Numbers: " + d)); });
+    ["couplings", "conflicts", "leaveAlone"].forEach((k) => (card[k] || []).forEach((s) => L.push(s)));
+    (card.tradeoffs || []).forEach((s) => L.push("Trade-off: " + s));
+    if (card.alsoIntro) { L.push(card.alsoIntro); card.alsoConsider.forEach((s) => L.push("  " + s)); }
+    if (card.goodIntro) { L.push(card.goodIntro); card.good.forEach((s) => L.push("  " + s)); }
+    if (card.balance) { L.push(card.balance.intro + " " + card.balance.overall); (card.balance.insights || []).forEach((t) => L.push("  → " + t.text)); }
+    if (card.outro) L.push(card.outro);
+    return L.join("\n");
+  }
+  function makeRec(run, feel, result, meta, prevRunId, steps) {
+    return { id: "rec_" + run.id + "_" + Date.now().toString(36), createdAt: new Date().toISOString(), engineVersion: ENGINE_VERSION,
+      runId: run.id, trailId: run.trailId, prevRunId: prevRunId || null, feel: feel || null, input: snapshot(run),
+      output: { mode: result.mode || (result.blocked ? "blocked" : "health_check"), summary: result.summary || null, message: result.message || null,
+        changes: (result.changes || []).map((c) => ({ id: c.id, end: c.end, adjuster: c.adjuster, dir: c.dir, cause: c.cause, text: c.text, why: c.why, confidence: c.confidence, linkedTo: c.linkedTo || null, linked: !!c.linked, flags: c.flags || [] })),
+        flags: (result.flags || []).filter((f) => !f.info).map((f) => ({ id: f.id, end: f.end, cause: f.cause, sev: f.sev, text: f.text })),
+        couplings: (result.couplings || []).map((c) => c.text), alsoConsider: result.alsoConsider || [], tradeoffs: result.tradeoffs || [],
+        warnings: (result.gates && result.gates.warn) || [], card: cardToText(result.card) },
+      review: null, followUp: null, reverted: false, steps: steps || 1,
+      ride: { name: meta.rideName, when: meta.when, trail: meta.trail ? meta.trail.name : null, bike: meta.bike ? meta.bike.name : null },
+      result };
+  }
+  function recordsToCsv(records) {
+    const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const rows = [["date", "run", "ride", "trail", "feel", "mode", "recommendation", "confidence", "flags", "verdict", "tags", "rebuttal", "would do", "follow-up"]];
+    for (const r of records) rows.push([r.createdAt.slice(0, 10), r.runId, r.ride && r.ride.name, (r.ride && r.ride.trail) || r.trailId, ((r.feel && r.feel.chips) || []).join(" "), r.output.mode,
+      r.output.changes.map((c) => c.text).join(" + ") || r.output.message, r.output.changes.map((c) => c.confidence).join("/"), r.output.flags.map((f) => f.id).join(" "),
+      r.review && r.review.verdict, r.review && (r.review.tags || []).join("; "), r.review && r.review.rebuttal,
+      r.review && (r.review.wouldDo || []).map((w) => w.end + " " + w.adjuster + " " + (w.dir > 0 ? "more" : "less")).join("; "),
+      r.followUp && r.followUp.answer && r.followUp.answer.overall]);
+    return rows.map((r) => r.map(esc).join(",")).join("\n");
+  }
+  function download(name, text, type) { const a = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+
+  /* ---------------- state ---------------- */
+  const S = { u: null, run: null, meta: null, busy: false, msg: "", autoDone: new Set(), review: null };
+
+  async function context(run) {
+    const runs = await all("runs"), recs = (await all("recs")).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    const me = runs.find((r) => r.runId === run.id), when = me ? me.when : 0;
+    const pastRuns = run.trailId ? runs.filter((r) => r.trailId === run.trailId && r.runId !== run.id).sort((a, b) => b.when - a.when).slice(0, 20).map((r) => r.run) : [];
+    const before = runs.filter((r) => r.runId !== run.id && (!me || r.rideKey !== me.rideKey) && r.when <= when && (!me || !me.bikeId || r.bikeId === me.bikeId)).sort((a, b) => b.when - a.when || b.w0 - a.w0);
+    const history = recs.filter((r) => r.runId !== run.id).map((r) => ({ runId: r.runId, feel: r.feel, changes: r.output.changes, answer: r.followUp && r.followUp.answer ? r.followUp.answer.overall : null, reverted: !!r.reverted, steps: r.steps || 1 }));
+    return { runs, recs, pastRuns, prevRun: before[0] ? before[0].run : null, prevRunId: before[0] ? before[0].runId : null, history };
+  }
+
+  async function recommend(feel, opts) {
+    const run = S.run, meta = S.meta; if (!run) return;
+    const c = cfg();
+    if (!c.url) { S.msg = "Set the tuning service address in Settings → Setup advice to get advice."; render(); return; }
+    const ctx = await context(run);
+    // steps: one more step on the same change after a "step further" follow-up
+    const lastWithFu = ctx.recs.filter((r) => r.followUp && r.followUp.items).pop();
+    const body = { run, feel: feel || null, pastRuns: ctx.pastRuns, prevRun: ctx.prevRun, history: ctx.history, cfg: engineCfg(), rotorState: LS.get("rotor", null) };
+    if (!navigator.onLine) {
+      await put("queue", { id: "q_" + Date.now(), runId: run.id, body, meta: { rideName: meta.rideName, when: meta.when, trail: meta.trail, bike: meta.bike }, prevRunId: ctx.prevRunId, at: new Date().toISOString() });
+      S.msg = feel ? "Saved. You’re offline, so the advice comes when you’re back online." : "Offline: the setup check runs when you’re back online.";
+      render(); return;
+    }
+    S.busy = true; S.msg = feel ? "Asking for advice…" : "Checking the setup…"; render();
+    try {
+      const res = await call("/recommend", body);
+      if (res.rotorState) LS.set("rotor", res.rotorState);
+      let steps = 1;
+      if (lastWithFu && lastWithFu.followUp.items.some((i) => i.next === "step_further") && (res.changes || []).some((ch) => lastWithFu.output.changes.some((x) => x.id === ch.id))) steps = (lastWithFu.steps || 1) + 1;
+      const rec = makeRec(run, feel, res, meta, ctx.prevRunId, steps);
+      await put("recs", rec); logRemote(rec);
+      S.msg = res.aiError ? "Advice from the rules only (the AI step failed)." : "";
+    } catch (e) { S.msg = "Couldn’t get advice: " + e.message; if (opts && opts.auto) S.autoDone.delete(run.id); }
+    S.busy = false; render();
+  }
+
+  async function flushQueue() {
+    if (!navigator.onLine || !cfg().url) return;
+    for (const q of await all("queue")) {
+      try { const res = await call("/recommend", q.body); if (res.rotorState) LS.set("rotor", res.rotorState);
+        const rec = makeRec(q.body.run, q.body.feel, res, q.meta, q.prevRunId, 1); await put("recs", rec); logRemote(rec); await del("queue", q.id);
+      } catch (e) { break; }
+    }
+    if (S.run) render();
+  }
+  window.addEventListener("online", () => flushQueue());
+
+  /* ---------------- after each analysis ---------------- */
+  async function onAnalyzed(u) {
+    S.u = u; S.review = null; S.msg = "";
+    const box = $("tuneCard"); if (!box) return;
+    if (u._combined) { S.run = null; box.classList.remove("hidden"); $("tuneBody").textContent = ""; $("tuneBody").append(el("div", { class: "muted" }, "Setup advice works on one ride at a time. Pick a single ride or trail run.")); return; }
+    try { S.meta = rideMeta(u); S.run = toTuningRun(u, S.meta); } catch (e) { console.warn("tuning normalize", e); S.run = null; return; }
+    try { await put("runs", { runId: S.run.id, rideKey: S.meta.rideKey, trailId: S.run.trailId, bikeId: S.meta.bike ? S.meta.bike.id : null, when: S.meta.when, w0: S.meta.w0, run: noHits(S.run) }); } catch (e) { console.warn(e); }
+    await render();
+    flushQueue();
+    const recs = await all("recs");
+    if (cfg().url && cfg().auto && !recs.some((r) => r.runId === S.run.id) && !S.autoDone.has(S.run.id)) { S.autoDone.add(S.run.id); recommend(null, { auto: true }); }
+  }
+
+  /* ---------------- rendering ---------------- */
+  const seg = (opts, value, onPick, label) => el("div", { class: "seg", role: "group", "aria-label": label || "" }, opts.map(([v, t]) => el("button", { type: "button", "aria-pressed": String(v === value), onclick: () => onPick(v) }, t)));
+  const chip = (label, on, onTap) => el("button", { type: "button", class: "tq-chip", "aria-pressed": String(!!on), onclick: onTap }, label);
+
+  function renderCard(rec) {
+    const card = rec.result && rec.result.card, wrap = el("div", { class: "tq-result" });
+    wrap.append(el("div", { class: "muted tq-when" }, (rec.output.mode === "feel" ? "Your feel" : rec.output.mode === "blocked" ? "Setup check" : "Setup check") + " · " + fmtDate(rec.createdAt) + (rec.feel && rec.feel.chips && rec.feel.chips.length ? " · " + rec.feel.chips.map((c) => CHIP_LABELS[c] || c).join(", ") : "")));
+    if (!card) { // record from another device without the card: plain text
+      wrap.append(el("pre", { class: "tq-plain" }, rec.output.card || rec.output.changes.map((c) => c.text).join("\n") || rec.output.message || "")); return wrap;
+    }
+    if (card.intro) wrap.append(el("p", { class: "tq-intro" }, card.intro));
+    for (const w of card.warnings || []) wrap.append(el("div", { class: "tq-warn" }, w));
+    if (card.sinceIntro && card.sinceLast.length) wrap.append(el("div", { class: "tq-since" }, el("b", null, card.sinceIntro + " "), card.sinceLast.join(" ")));
+    if (card.countLine) wrap.append(el("div", { class: "tq-count" }, card.countLine));
+    const ol = el("div", { class: "tq-changes" });
+    (card.changes || []).forEach((c) => {
+      const box = el("div", { class: "tq-change" + (c.linked ? " linked" : "") },
+        el("div", { class: "tq-what" }, c.linked ? el("span", { class: "pill" }, "linked") : null, " ", c.text),
+        c.why ? el("div", { class: "tq-why" }, c.why) : null,
+        el("div", { class: "tq-meta" }, c.confidence ? el("span", { class: "muted" }, c.confidence) : null),
+        c.feelFor ? el("div", { class: "tq-feel" }, c.feelFor) : null,
+        c.how ? el("div", { class: "tq-how" }, c.how) : null);
+      if ((c.details && c.details.length) || (c.learn && c.learn.length)) box.append(el("details", { class: "tq-det" }, el("summary", null, "Why? (numbers)"), (c.details || []).map((d) => el("div", null, d)), (c.learn || []).map((l) => el("div", { class: "muted" }, el("b", null, l.term + ": "), l.text))));
+      ol.append(box);
+    });
+    wrap.append(ol);
+    for (const k of ["couplings", "conflicts"]) for (const s of card[k] || []) wrap.append(el("div", { class: "tq-note" }, s));
+    for (const s of card.leaveAlone || []) wrap.append(el("div", { class: "tq-leave" }, s));
+    for (const s of card.tradeoffs || []) wrap.append(el("div", { class: "tq-trade" }, el("b", null, "Trade-off: "), s));
+    if (card.alsoIntro && card.alsoConsider.length) wrap.append(el("div", { class: "tq-also" }, el("b", null, card.alsoIntro + " "), card.alsoConsider.join(" · ")));
+    if (card.goodIntro && card.good.length) wrap.append(el("div", { class: "tq-good" }, el("b", null, card.goodIntro + " "), card.good.join(" ")));
+    if (card.balance) {
+      const b = card.balance;
+      wrap.append(el("div", { class: "tq-bal" }, el("b", null, b.intro + " "), b.overall, (b.insights || []).map((i) => el("div", { class: "tq-ins" }, "→ " + i.text))));
+      if (b.lines && b.lines.length) wrap.append(el("details", { class: "tq-det" }, el("summary", null, "Balance"), b.lines.map((l) => el("div", { class: l.off ? "tq-off" : "muted" }, (l.off ? "• " : "· ") + l.text, l.off && l.meaning ? el("div", { class: "muted", style: "margin-left:14px" }, l.meaning) : null))));
+    }
+    if (card.outro) wrap.append(el("div", { class: "muted", style: "margin-top:6px" }, card.outro));
+    const det = [];
+    if (rec.result.details) det.push(el("div", null, rec.result.details));
+    for (const f of card.allFindings || []) det.push(el("div", null, el("b", null, f.text), f.detail ? " " + f.detail : ""));
+    if (rec.result.aiError) det.push(el("div", { class: "muted" }, "AI step: " + rec.result.aiError));
+    if (det.length) wrap.append(el("details", { class: "tq-det" }, el("summary", null, "Details"), det));
+    return wrap;
+  }
+
+  function feelForm(lastFeel) {
+    const st = { chips: new Set(), sagFeel: null, useZoom: false, text: "" };
+    const f = el("details", { class: "tq-form", id: "tqFeel" }, el("summary", null, "How did it feel?"));
+    const chips = el("div", { class: "tq-chips" });
+    const draw = () => { chips.textContent = ""; for (const k in CHIP_LABELS) chips.append(chip(CHIP_LABELS[k], st.chips.has(k), () => { st.chips.has(k) ? st.chips.delete(k) : st.chips.add(k); draw(); })); };
+    draw();
+    const sagBox = el("div", { class: "row", style: "gap:8px;margin-top:8px;align-items:center" }); const drawSag = () => { sagBox.textContent = ""; sagBox.append(el("span", { class: "muted" }, "Around sag it felt"), seg([[null, "–"], ["soft", "Soft"], ["supportive", "Supportive"]], st.sagFeel, (v) => { st.sagFeel = v; drawSag(); }, "Around sag")); }; drawSag();
+    const zoom = el("label", { class: "row", style: "gap:6px;margin-top:8px" }, el("input", { type: "checkbox", onchange: (e) => (st.useZoom = e.target.checked) }), "It was in the part zoomed on the charts");
+    const txt = el("input", { type: "text", placeholder: "Anything else? (optional)", style: "margin-top:8px", oninput: (e) => (st.text = e.target.value) });
+    const go = el("button", { type: "button", class: "btn primary", style: "margin-top:8px", onclick: () => {
+      const feel = { chips: [...st.chips] }; if (st.sagFeel) feel.sagFeel = st.sagFeel; if (st.text.trim()) feel.text = st.text.trim().slice(0, 400);
+      if (st.useZoom) { const r = APP() && APP().chart && APP().chart.range(); if (r) { feel.t0 = r1(r[0]); feel.t1 = r1(r[1]); } }
+      if (!feel.chips.length && !feel.text) { S.msg = "Tap at least one feel, or write a note."; render(); return; }
+      recommend(feel);
+    } }, "Get advice");
+    f.append(el("div", { class: "muted", style: "margin:2px 0 6px" }, "Tap what you felt. Optional: zoom the charts to where it happened."), chips, sagBox, zoom, txt, go);
+    return f;
+  }
+
+  function followUpBox(prev, prevRun) {
+    const main = prev.output.changes.filter((c) => !c.linked);
+    const endsSet = [...new Set(main.map((c) => c.end))];
+    const st = { overall: null, perEnd: {}, why: new Set() };
+    const box = el("div", { class: "tq-fu" });
+    const draw = () => {
+      box.textContent = "";
+      box.append(el("b", null, "Last change (" + fmtDate(prev.createdAt) + "): "), prev.output.changes.map((c) => c.text).join(" + "),
+        el("div", { style: "margin:6px 0 4px" }, "How did it feel on this run?"));
+      const opts = [["better", "Better"], ["same", "Same"], ["worse", "Worse"]];
+      if (endsSet.length > 1) for (const e of endsSet) box.append(el("div", { class: "row", style: "gap:8px;align-items:center;margin:4px 0" }, el("span", { style: "min-width:44px" }, e === "front" ? "Fork" : "Shock"), seg(opts, st.perEnd[e], (v) => { st.perEnd[e] = v; st.overall = Object.values(st.perEnd).includes("worse") ? "worse" : Object.values(st.perEnd).includes("better") ? "better" : "same"; draw(); }, e)));
+      else box.append(seg(opts, st.overall, (v) => { st.overall = v; draw(); }, "How it felt"));
+      if (st.overall) { const cs = el("div", { class: "tq-chips", style: "margin-top:6px" }); for (const w of st.overall === "worse" ? WHY_CHIPS.worse : st.overall === "better" ? WHY_CHIPS.better : []) cs.append(chip(w, st.why.has(w), () => { st.why.has(w) ? st.why.delete(w) : st.why.add(w); draw(); })); box.append(cs); }
+      box.append(el("div", { class: "row", style: "gap:8px;margin-top:8px" },
+        el("button", { type: "button", class: "btn primary small", disabled: !st.overall || S.busy ? true : null, onclick: () => sendFollowUp(prev, prevRun, st) }, "Send"),
+        el("button", { type: "button", class: "btn small", onclick: async () => { prev.followUp = { skipped: true, at: new Date().toISOString() }; await put("recs", prev); logRemote(prev); render(); } }, "Skip")));
+    };
+    draw();
+    return box;
+  }
+
+  async function sendFollowUp(prev, prevRun, st) {
+    const answer = { overall: st.overall, why: [...st.why] };
+    if (Object.keys(st.perEnd).length) answer.perEnd = Object.assign({}, st.perEnd);
+    if (st.why.has("problem moved to the other end")) answer.otherEndWorse = true;
+    S.busy = true; S.msg = "Checking the change against the data…"; render();
+    try {
+      const ctx = await context(S.run);
+      const items = await call("/followup", { prev: { run: prevRun || prev.input, result: { changes: prev.output.changes }, steps: prev.steps || 1 }, newRun: S.run, answer, pastRuns: ctx.pastRuns, cfg: engineCfg() });
+      prev.followUp = { answer, items, at: new Date().toISOString(), onRunId: S.run.id };
+      await put("recs", prev); logRemote(prev); S.msg = "";
+    } catch (e) { S.msg = "Couldn’t send: " + e.message; }
+    S.busy = false; render();
+  }
+
+  function followUpResult(prev, prevRun) {
+    const fu = prev.followUp, box = el("div", { class: "tq-fu" });
+    box.append(el("b", null, "Last change: " + fu.answer.overall + ". "));
+    for (const it of fu.items || []) {
+      const ch = prev.output.changes.find((c) => c.id === it.change);
+      box.append(el("div", { style: "margin:4px 0" }, el("b", null, (ch ? ch.text : it.change) + ": "), NEXT[it.next] || it.next, ". ", el("span", { class: "muted" }, it.why + " (" + it.comparedTo + ")")));
+    }
+    if ((fu.items || []).some((i) => /^revert/.test(i.next)) && !prev.reverted) {
+      const was = (prevRun && prevRun.tune) || prev.input.tune || {}, now = (S.run && S.run.tune) || {};
+      const back = Object.keys(TUNE_NAMES).filter((k) => was[k] != null && now[k] != null && was[k] !== now[k]).map((k) => TUNE_NAMES[k] + " " + now[k] + " → " + was[k]);
+      box.append(el("div", { style: "margin-top:6px" }, back.length ? "Set back: " + back.join(", ") + "." : "Set the changed adjuster back to where it was."),
+        el("button", { type: "button", class: "btn small", style: "margin-top:6px", onclick: async () => { prev.reverted = true; await put("recs", prev); logRemote(prev); render(); } }, "I’ve reverted it"));
+    } else if (prev.reverted) box.append(el("div", { class: "muted" }, "Reverted. It won’t be suggested again for a while."));
+    return box;
+  }
+
+  async function render() {
+    const card = $("tuneCard"), body = $("tuneBody"); if (!card || !body) return;
+    card.classList.remove("hidden");
+    if (!S.run) return;
+    const recs = (await all("recs")).sort((a, b) => a.createdAt.localeCompare(b.createdAt)), runs = await all("runs");
+    const queued = (await all("queue")).filter((q) => q.runId === S.run.id);
+    body.textContent = "";
+    const c = cfg();
+    // trail line + tag
+    const trailLine = el("div", { class: "row", style: "gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap" });
+    if (S.meta.trail) {
+      const tags = LS.get("tags", {}), cur = tags[S.meta.trail.id] || null;
+      trailLine.append(el("span", { class: "muted" }, "Trail: " + S.meta.trail.name + " · type"), seg([[null, "–"], ["technical", "Technical"], ["enduro", "Enduro"], ["dh", "DH"]], cur, (v) => { const t = LS.get("tags", {}); if (v) t[S.meta.trail.id] = v; else delete t[S.meta.trail.id]; LS.set("tags", t); S.run.trailTag = v; render(); }, "Trail type"));
+    } else trailLine.append(el("span", { class: "muted" }, "Not matched to a trail, so it’s compared with your targets only."));
+    body.append(trailLine);
+    if (!S.run.tune) body.append(el("div", { class: "muted", style: "margin-bottom:6px" }, "No tune logged for this ride. Log it under Trails (tune) so changes can be tracked."));
+    // follow-up on the last recommendation from an earlier run
+    const me = runs.find((r) => r.runId === S.run.id);
+    const earlier = recs.filter((r) => r.runId !== S.run.id && r.output.changes.some((x) => !x.linked) && (!me || !runs.find((q) => q.runId === r.runId) || runs.find((q) => q.runId === r.runId).when <= me.when)).pop();
+    if (earlier) {
+      const pr = runs.find((q) => q.runId === earlier.runId);
+      if (!earlier.followUp) body.append(followUpBox(earlier, pr && pr.run));
+      else if (earlier.followUp.onRunId === S.run.id && earlier.followUp.items) body.append(followUpResult(earlier, pr && pr.run));
+    }
+    const mine = recs.filter((r) => r.runId === S.run.id);
+    if (!c.url) body.append(el("div", { class: "msg warn" }, "Setup advice needs the tuning service. Add its address and token in Settings → Setup advice.", " ", el("button", { type: "button", class: "btn small", onclick: () => APP() && APP().showView("setup") }, "Settings")));
+    if (S.msg) body.append(el("div", { class: "msg" + (S.busy ? " busy" : "") }, S.msg));
+    if (queued.length) body.append(el("div", { class: "muted" }, queued.length + " request" + (queued.length > 1 ? "s" : "") + " waiting for a connection."));
+    const latest = mine[mine.length - 1];
+    if (latest) {
+      body.append(renderCard(latest));
+      body.append(el("div", { class: "row", style: "gap:8px;margin-top:6px" }, el("button", { type: "button", class: "btn small", onclick: () => { S.review = latest.id; openLog(); } }, latest.review ? "Edit review" : "Review this advice"),
+        mine.length > 1 ? el("span", { class: "muted" }, mine.length + " answers for this run in the log") : null));
+    } else if (c.url && !S.busy && !queued.length) body.append(el("button", { type: "button", class: "btn small", onclick: () => recommend(null) }, "Check the setup"));
+    body.append(feelForm());
+    body.append(await logPanel(recs));
+  }
+
+  /* ---------------- advice log + review ---------------- */
+  function openLog() { const d = $("tqLog"); if (d) d.open = true; render().then(() => { const f = $("tqReview"); if (f) f.scrollIntoView({ behavior: "smooth", block: "center" }); }); }
+  async function logPanel(recsAsc) {
+    const recs = recsAsc.slice().reverse();
+    const d = el("details", { class: "tq-form", id: "tqLog" }, el("summary", null, "Advice log (" + recs.length + ")"));
+    d.open = !!S.review || !!(window.__tqLogOpen);
+    d.addEventListener("toggle", () => (window.__tqLogOpen = d.open));
+    d.append(el("div", { class: "row", style: "gap:8px;margin:4px 0 8px;flex-wrap:wrap" },
+      el("button", { type: "button", class: "btn small", onclick: () => download("shokiq_advice_" + new Date().toISOString().slice(0, 10) + ".csv", recordsToCsv(recs), "text/csv") }, "Export CSV"),
+      el("button", { type: "button", class: "btn small", onclick: () => download("shokiq_advice_" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(recs.map(({ result, ...r }) => r), null, 1), "application/json") }, "Export JSON"),
+      el("button", { type: "button", class: "btn small", onclick: syncFromCloud }, "Get from cloud")));
+    if (!recs.length) d.append(el("div", { class: "muted" }, "No advice yet."));
+    for (const r of recs.slice(0, 60)) {
+      const item = el("div", { class: "tq-logitem" },
+        el("div", null, el("b", null, fmtDate(r.createdAt)), " · ", (r.ride && r.ride.name) || r.runId, r.ride && r.ride.trail ? " · " + r.ride.trail : "", " · ", r.output.mode === "feel" ? "feel: " + ((r.feel && r.feel.chips) || []).map((c) => CHIP_LABELS[c] || c).join(", ") : "setup check"),
+        el("div", null, r.output.changes.length ? r.output.changes.map((c) => c.text + (c.confidence ? " [" + c.confidence + "]" : "")).join(" + ") : r.output.message || "No change"),
+        r.output.flags.length ? el("div", { class: "muted" }, "Flags: " + r.output.flags.map((f) => f.id).join(", ")) : null,
+        el("div", { class: "row", style: "gap:8px;margin-top:4px;align-items:center" },
+          r.review ? el("span", { class: "pill" }, r.review.verdict) : null, r.followUp && r.followUp.answer ? el("span", { class: "pill" }, "after: " + r.followUp.answer.overall) : null,
+          el("button", { type: "button", class: "btn small", onclick: () => { S.review = S.review === r.id ? null : r.id; render(); } }, S.review === r.id ? "Close" : r.review ? "Edit review" : "Review")));
+      if (S.review === r.id) item.append(reviewForm(r));
+      d.append(item);
+    }
+    return d;
+  }
+  function reviewForm(rec) {
+    const old = rec.review || {};
+    const st = { verdict: old.verdict || null, perChange: Object.assign({}, old.perChange), flags: Object.assign({}, old.flags), tags: new Set(old.tags || []), rebuttal: old.rebuttal || "", wouldDo: (old.wouldDo || []).map((w) => Object.assign({}, w)) };
+    const f = el("div", { class: "tq-review", id: "tqReview" });
+    const V = [["agree", "Agree"], ["partly", "Partly"], ["disagree", "Disagree"]];
+    const draw = () => {
+      f.textContent = "";
+      if (rec.output.card) f.append(el("details", null, el("summary", null, "What it said"), el("pre", { class: "tq-plain" }, rec.output.card)));
+      f.append(el("div", { class: "row", style: "gap:8px;align-items:center;margin:6px 0" }, el("b", null, "Overall"), seg(V, st.verdict, (v) => { st.verdict = v; draw(); }, "Verdict")));
+      for (const c of rec.output.changes) f.append(el("div", { class: "row", style: "gap:8px;align-items:center;margin:4px 0;flex-wrap:wrap" }, el("span", { style: "flex:1 1 180px" }, c.text), seg(V, st.perChange[c.id], (v) => { st.perChange[c.id] = v; draw(); }, c.text)));
+      const tags = el("div", { class: "tq-chips", style: "margin:6px 0" }); for (const t of REVIEW_TAGS) tags.append(chip(t, st.tags.has(t), () => { st.tags.has(t) ? st.tags.delete(t) : st.tags.add(t); draw(); })); f.append(tags);
+      f.append(el("textarea", { rows: "3", placeholder: "Why it’s right or wrong, what it missed", style: "width:100%", oninput: (e) => (st.rebuttal = e.target.value) }, st.rebuttal));
+      f.append(el("div", { style: "margin-top:6px" }, el("b", null, "What I’d do instead")));
+      st.wouldDo.forEach((w, i) => f.append(el("div", { class: "row", style: "gap:6px;margin:4px 0;flex-wrap:wrap" },
+        el("select", { onchange: (e) => (w.end = e.target.value) }, ["front", "rear"].map((x) => el("option", { value: x, selected: w.end === x ? true : null }, x === "front" ? "Fork" : "Shock"))),
+        el("select", { onchange: (e) => (w.adjuster = e.target.value) }, Object.keys(ADJ).map((x) => el("option", { value: x, selected: w.adjuster === x ? true : null }, ADJ[x]))),
+        el("select", { onchange: (e) => (w.dir = +e.target.value) }, [[1, "More / slower"], [-1, "Less / faster"]].map(([v, t]) => el("option", { value: v, selected: w.dir === v ? true : null }, t))),
+        el("button", { type: "button", class: "btn small", onclick: () => { st.wouldDo.splice(i, 1); draw(); } }, "Remove"))));
+      f.append(el("button", { type: "button", class: "btn small", onclick: () => { st.wouldDo.push({ end: "front", adjuster: "LSR", dir: 1 }); draw(); } }, "Add"));
+      if (rec.output.flags.length) f.append(el("details", { style: "margin-top:6px" }, el("summary", null, "Judge each finding (optional)"), rec.output.flags.map((fl) => el("div", { class: "row", style: "gap:8px;align-items:center;margin:4px 0;flex-wrap:wrap" }, el("span", { style: "flex:1 1 180px" }, fl.text), seg([["agree", "Agree"], ["disagree", "Disagree"]], st.flags[fl.id], (v) => { st.flags[fl.id] = v; draw(); }, fl.id)))));
+      f.append(el("div", { class: "row", style: "gap:8px;margin-top:8px" }, el("button", { type: "button", class: "btn primary small", disabled: st.verdict ? null : true, onclick: async () => {
+        rec.review = { verdict: st.verdict, perChange: st.perChange, flags: st.flags, tags: [...st.tags], rebuttal: st.rebuttal.trim(), wouldDo: st.wouldDo, reviewer: cfg().reviewer || "", at: new Date().toISOString() };
+        await put("recs", rec); logRemote(rec); S.review = null; render();
+      } }, "Save review")));
+    };
+    draw();
+    return f;
+  }
+  async function syncFromCloud() {
+    try {
+      const list = await call("/log", null, "GET"); const mine = new Map((await all("recs")).map((r) => [r.id, r]));
+      const stamp = (r) => [r.review && r.review.at, r.followUp && r.followUp.at, r.createdAt].filter(Boolean).sort().pop();
+      let n = 0; for (const r of list || []) { const m = mine.get(r.id); if (!m || stamp(r) > stamp(m)) { await put("recs", Object.assign({}, m || {}, r, { result: m && m.result })); n++; } }
+      S.msg = n ? n + " advice records updated from the cloud." : "Already up to date.";
+    } catch (e) { S.msg = "Couldn’t get the log: " + e.message; }
+    render();
+  }
+
+  /* ---------------- Settings → Setup advice ---------------- */
+  function renderSettings() {
+    const box = $("tuneSettings"); if (!box) return;
+    const c = cfg(); box.textContent = "";
+    const inp = (id, label, val, attrs) => el("div", null, el("label", { class: "f", for: id }, label), el("input", Object.assign({ id, value: val == null ? "" : val }, attrs || {})));
+    box.append(el("div", { class: "grid3" },
+      el("div", { style: "grid-column:span 2" }, el("label", { class: "f", for: "tqUrl" }, "Tuning service address"), el("input", { id: "tqUrl", type: "url", inputmode: "url", autocapitalize: "none", spellcheck: "false", placeholder: "https://shokiq-tuning.NAME.workers.dev", value: c.url })),
+      inp("tqToken", "Token", c.token, { type: "password", autocomplete: "off" })));
+    box.append(el("div", { class: "row", style: "gap:12px;margin-top:8px;flex-wrap:wrap" },
+      el("label", { class: "row", style: "gap:6px" }, el("input", { type: "checkbox", id: "tqAuto", checked: c.auto ? true : null }), "Check the setup after every ride"),
+      el("div", { style: "width:180px" }, inp("tqReviewer", "Your name (for reviews)", c.reviewer))));
+    const t = c.targets || {};
+    const tgt = (e) => { const x = t[e] || {}; const p = e === "front" ? "F" : "R"; return el("div", { class: "grid2" },
+      inp("tqSag" + p, (e === "front" ? "Fork" : "Shock") + " sag target (%)", x.sagTarget, { type: "number", placeholder: "27", min: "10", max: "45" }),
+      inp("tqTol" + p, "± (%)", x.sagTol, { type: "number", placeholder: "3", min: "1", max: "10" }),
+      inp("tqRebLo" + p, "Fast rebound window from (mm/s)", x.rebLo, { type: "number", placeholder: "1000" }),
+      inp("tqRebHi" + p, "to (mm/s)", x.rebHi, { type: "number", placeholder: "1400" })); };
+    box.append(el("h3", null, "Targets"), el("div", { class: "muted" }, "Blank = default. Fork and shock have their own goals. Speeds are at the wheel."), tgt("front"), tgt("rear"));
+    const A = APP(), bikes = A ? A.bikes() : [];
+    const pick = el("select", { id: "tqBike", onchange: () => drawBike() }, bikes.map((b) => el("option", { value: b.id }, b.name)));
+    const bb = el("div");
+    const drawBike = () => {
+      bb.textContent = ""; const id = pick.value, p = bikeProfile(id), b = bikes.find((x) => x.id === id) || {}, bp = b.p || {};
+      const sel = (sid, label, v) => el("div", null, el("label", { class: "f", for: sid }, label), el("select", { id: sid }, [["", "Not sure"], ["knee", "Moves the knee"], ["slope", "Changes the slope"]].map(([x, tx]) => el("option", { value: x, selected: (v || "") === x ? true : null }, tx))));
+      bb.append(el("div", { class: "grid2" },
+        inp("tqLev", "Leverage ratio at sag", p.lev, { type: "number", step: "0.01", placeholder: String(Math.round(((bp.rearTravel || 210) / (bp.shockStroke || 75)) * 100) / 100) }),
+        el("div"),
+        sel("tqHscF", "Fork HSC knob", p.hscF), sel("tqHscR", "Shock HSC knob", p.hscR),
+        inp("tqKneeF", "Fork knee speed (mm/s, if known)", p.kneeF, { type: "number" }), inp("tqKneeR", "Shock knee speed (mm/s at the wheel)", p.kneeR, { type: "number" }),
+        inp("tqTyreF", "Usual front tire (psi)", p.tyreF, { type: "number", step: "0.5" }), inp("tqTyreR", "Usual rear tire (psi)", p.tyreR, { type: "number", step: "0.5" })));
+    };
+    box.append(el("h3", null, "Bike"), el("div", { style: "max-width:260px" }, pick), bb); drawBike();
+    const msg = el("div", { class: "msg", role: "status" });
+    box.append(el("div", { class: "row", style: "gap:8px;margin-top:10px" },
+      el("button", { type: "button", class: "btn primary", onclick: async () => {
+        const v = (id) => ($(id) ? $(id).value.trim() : "");
+        const nc = { url: v("tqUrl"), token: v("tqToken"), auto: $("tqAuto").checked, reviewer: v("tqReviewer"), targets: {} };
+        for (const [e, p] of [["front", "F"], ["rear", "R"]]) nc.targets[e] = { sagTarget: v("tqSag" + p), sagTol: v("tqTol" + p), rebLo: v("tqRebLo" + p), rebHi: v("tqRebHi" + p) };
+        LS.set("cfg", nc);
+        const all_ = LS.get("bikes", {}); all_[pick.value] = { lev: v("tqLev"), hscF: v("tqHscF"), hscR: v("tqHscR"), kneeF: v("tqKneeF"), kneeR: v("tqKneeR"), tyreF: v("tqTyreF"), tyreR: v("tqTyreR") }; LS.set("bikes", all_);
+        msg.className = "msg busy"; msg.textContent = "Saved. Checking the service…";
+        if (!nc.url) { msg.className = "msg"; msg.textContent = "Saved (no service address yet)."; return; }
+        try { const r = await call("/log", null, "GET"); msg.className = "msg ok"; msg.textContent = Array.isArray(r) ? "Connected. " + r.length + " advice records in the cloud log." : "Connected (no cloud log set up: advice works, but reviews stay on this device)."; flushQueue(); }
+        catch (e) { msg.className = "msg err"; msg.textContent = /no RECS/.test(e.message) ? "Connected (no cloud log set up: advice works, but reviews stay on this device)." : "Saved, but the service didn’t answer: " + e.message; }
+      } }, "Save & check")), msg);
+  }
+
+  function init() { renderSettings(); flushQueue(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else setTimeout(init, 0);
+  window.ShokTune = { onAnalyzed, toTuningRun, rideMeta, renderSettings, cardToText, recordsToCsv, _state: S };
+})();
+
+</script>
 </body>
 </html>
