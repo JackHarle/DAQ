@@ -3130,6 +3130,9 @@ table.statsboth tr.lv-big td.n:not(.dcol) { background: rgba(208,59,59,.12); }
 .tq-fu{margin:4px 0 10px;padding:8px 11px;border:1px solid var(--accent);border-radius:10px;font-size:14px}
 .tq-logitem{border-top:1px solid var(--ring);padding:8px 0;font-size:14px}
 .tq-review{margin-top:8px;padding:8px;border:1px solid var(--ring);border-radius:10px;background:var(--surface)}
+.tq-plan{margin:6px 0 4px;padding:7px 10px;border-left:3px solid var(--accent);background:var(--surface);border-radius:4px;font-size:14px}
+.tq-fixes{margin-top:3px;color:var(--ink2)}
+.tq-then{font-size:14px;margin:8px 0 2px}
 .tq-plain{white-space:pre-wrap;font:13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;margin:4px 0}
 </style>
 </head>
@@ -6760,12 +6763,12 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
    Worker: POST /recommend, /followup, /log; GET /log. See TUNING_ENGINE_HANDOFF.md. */
 (function () {
   "use strict";
-  const ENGINE_VERSION = "2026.11.29"; // engine version the records were made with (Worker side)
+  const ENGINE_VERSION = "2026.11.30"; // engine version the records were made with (Worker side)
   const CHIP_LABELS = {
     front_tucks: "Front tucks / washes out", front_vague: "Front vague / no feedback", front_low: "Front low / diving",
     front_harsh: "Front harsh", front_kicks: "Front kicks / bouncy", rear_harsh: "Rear harsh", rear_kicks: "Rear kicks / bucks",
     rear_wallowy: "Rear wallowy / sits low", rear_grip: "No rear grip", nervous_speed: "Nervous at speed",
-    bottoms_harsh: "Bottoms harshly", dead_pump: "Hard to pump / dead", arm_pump: "Arm pump / hand fatigue", both_harsh: "Both ends harsh",
+    bottoms_harsh: "Bottoms harshly", landings_heavy: "Hard to hold up on landings", dead_pump: "Hard to pump / dead", arm_pump: "Arm pump / hand fatigue", both_harsh: "Both ends harsh",
   };
   const WHY_CHIPS = { better: ["more grip", "calmer on rocks", "sits higher", "less tiring", "more confident", "faster"], worse: ["harsher", "too soft / wallowy", "kicks", "less grip", "problem moved to the other end"] };
   const REVIEW_TAGS = ["right call", "right cause, wrong adjuster", "right idea, too much", "right idea, too little", "wrong direction", "wrong end", "missed the real cause", "bad data", "trail, not setup", "technique, not setup"];
@@ -6832,6 +6835,14 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     return { ride, rideKey: ride ? ride.key : String(u.name), rideName: ride ? ride.name : u.name, when, bike, trail, tune, w0, w1, runId: (ride ? ride.key : u.name) + "@" + Math.round(w0) + "-" + Math.round(w1) };
   }
 
+  /* Leverage ratio at sag from the bike's linkage curve (wheel mm per shock mm). Straight line = travel ÷ stroke. */
+  function levAtSag(p) {
+    const SA = window.SA, P = Object.assign({}, SA && SA.DEFAULTS, p || {});
+    try { if (SA && SA.nt && SA.ot && (P.rearA || P.rearC || P.rearD)) { const sh = SA.nt(P.rearTravel * P.sagPercent / 100, P), l = SA.ot(sh, P); if (ok(l) && l > 0.5 && l < 6) return { v: Math.round(l * 100) / 100, from: "your linkage curve at " + P.sagPercent + "% sag" }; } } catch (e) {}
+    const v = P.rearTravel / (P.shockStroke || 75);
+    return { v: Math.round(v * 100) / 100, from: "rear travel ÷ shock stroke (no linkage curve yet)" };
+  }
+
   /* ---------------- normalizer: analyzer result -> engine Run ---------------- */
   function toTuningRun(u, meta) {
     const A0 = window.SA, C = window.CMP, P = Object.assign({}, A0 && A0.DEFAULTS, u.params || {});
@@ -6873,10 +6884,14 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
       for (let i = 0; i + lag < tr.n; i++) { const d = (tr.kmh[i] - tr.kmh[i + lag]) / 3.6 / (tr.t[i + lag] - tr.t[i]); const on = d >= 1.5 && isFinite(d);
         if (on && s0 == null) s0 = tr.t[i]; if (!on && s0 != null) { if (tr.t[i + lag] - s0 >= 1) sections.push({ id: "brake" + sections.length, t0: r1(s0), t1: r1(tr.t[i + lag]), kind: "braking" }); s0 = null; } }
     }
+    try { for (const j of (u.moments && u.moments.ok && u.moments.jumps) || []) sections.push({ id: "jump" + sections.length, t0: r1(j.t0), t1: r1(j.t1), kind: "jump", air: j.air }); } catch (e) {}
     const tags = LS.get("tags", {});
     const trailId = meta.trail ? meta.trail.id : null;
-    return { id: meta.runId, trailId, trailTag: trailId ? tags[trailId] || null : null, durationS: Math.round(u.runTime), speedUnits: "wheel",
-      bike: { leverageRatio: ok(+prof.lev) && +prof.lev > 0 ? +prof.lev : r1(P.rearTravel / (P.shockStroke || 75)), hscType: { front: prof.hscF || null, rear: prof.hscR || null }, kneeSpeed: { front: ok(+prof.kneeF) && +prof.kneeF > 0 ? +prof.kneeF : null, rear: ok(+prof.kneeR) && +prof.kneeR > 0 ? +prof.kneeR : null } },
+    const rc = cfg().rider || {}, steep = LS.get("steep", {}), tbo = LS.get("trailBO", {});
+    const rider = {}; for (const k of ["goal", "bars", "skill"]) if (rc[k]) rider[k] = rc[k];
+    return { id: meta.runId, when: meta.when ? Math.round(meta.when + (meta.w0 || 0) * 1000) : null, trailId, trailTag: trailId ? tags[trailId] || null : null, rider: Object.keys(rider).length ? rider : null,
+      trailSteep: trailId ? steep[trailId] || null : null, trailBottomOuts: trailId ? tbo[trailId] || null : null, durationS: Math.round(u.runTime), speedUnits: "wheel",
+      bike: { spring: { front: prof.springF || "air", rear: prof.springR || "air" }, hbo: { front: prof.hboF === "yes", rear: prof.hboR === "yes" }, leverageRatio: ok(+prof.lev) && +prof.lev > 0 ? +prof.lev : levAtSag(P).v, hscType: { front: prof.hscF || null, rear: prof.hscR || null }, kneeSpeed: { front: ok(+prof.kneeF) && +prof.kneeF > 0 ? +prof.kneeF : null, rear: ok(+prof.kneeR) && +prof.kneeR > 0 ? +prof.kneeR : null } },
       tune: meta.tune, tirePsiNormal: ok(+prof.tyreF) || ok(+prof.tyreR) ? { front: +prof.tyreF || null, rear: +prof.tyreR || null } : null,
       dataWarnings, imu, sections, ends };
   }
@@ -6894,13 +6909,17 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     if (!card) return "";
     const L = []; if (card.intro) L.push(card.intro); (card.warnings || []).forEach((w) => L.push("⚠ " + w));
     if (card.sinceIntro) { L.push(card.sinceIntro); card.sinceLast.forEach((s) => L.push("  " + s)); }
+    if (card.plan && card.plan.intro) { L.push(card.plan.intro); if (card.plan.alsoFixes && card.plan.alsoFixes.length) L.push("Should also fix: " + card.plan.alsoFixes.join(" ")); }
     if (card.countLine) L.push(card.countLine);
-    (card.changes || []).forEach((c, i) => { L.push((c.linked ? "  +" : i + 1 + ".") + " " + c.text); if (c.why) L.push("   " + c.why); if (c.confidence) L.push("   " + c.confidence); if (c.feelFor) L.push("   " + c.feelFor); if (c.how) L.push("   How it helps: " + c.how); (c.details || []).forEach((d) => L.push("   Numbers: " + d)); });
-    ["couplings", "conflicts", "leaveAlone"].forEach((k) => (card[k] || []).forEach((s) => L.push(s)));
+    (card.changes || []).forEach((c, i) => { L.push((c.linked ? "  +" : i + 1 + ".") + " " + c.text); if (c.why) L.push("   " + c.why); if (c.feelFor) L.push("   " + c.feelFor); if (c.how) L.push("   How it helps: " + c.how); (c.details || []).forEach((d) => L.push("   Numbers: " + d)); });
+    ["couplings", "conflicts", "leaveAlone", "notes"].forEach((k) => (card[k] || []).forEach((s) => L.push(s)));
     (card.tradeoffs || []).forEach((s) => L.push("Trade-off: " + s));
     if (card.alsoIntro) { L.push(card.alsoIntro); card.alsoConsider.forEach((s) => L.push("  " + s)); }
     if (card.goodIntro) { L.push(card.goodIntro); card.good.forEach((s) => L.push("  " + s)); }
     if (card.balance) { L.push(card.balance.intro + " " + card.balance.overall); (card.balance.insights || []).forEach((t) => L.push("  → " + t.text)); }
+    if (card.plan && card.plan.then) L.push("Then: " + card.plan.then);
+    if (card.teach && card.teach.length) { L.push(card.teachIntro || "Good to know:"); card.teach.forEach((t) => L.push("  " + t)); }
+    if (card.checks && card.checks.length) L.push((card.checksIntro || "Check first:") + " " + card.checks.join(" "));
     if (card.outro) L.push(card.outro);
     return L.join("\n");
   }
@@ -6937,7 +6956,8 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     const pastRuns = run.trailId ? runs.filter((r) => r.trailId === run.trailId && r.runId !== run.id).sort((a, b) => b.when - a.when).slice(0, 20).map((r) => r.run) : [];
     const before = runs.filter((r) => r.runId !== run.id && (!me || r.rideKey !== me.rideKey) && r.when <= when && (!me || !me.bikeId || r.bikeId === me.bikeId)).sort((a, b) => b.when - a.when || b.w0 - a.w0);
     const history = recs.filter((r) => r.runId !== run.id).map((r) => ({ runId: r.runId, feel: r.feel, changes: r.output.changes, answer: r.followUp && r.followUp.answer ? r.followUp.answer.overall : null, reverted: !!r.reverted, steps: r.steps || 1 }));
-    return { runs, recs, pastRuns, prevRun: before[0] ? before[0].run : null, prevRunId: before[0] ? before[0].runId : null, history };
+    const bikeRuns = runs.filter((r) => r.runId !== run.id && (!me || !me.bikeId || r.bikeId === me.bikeId) && (!me || r.rideKey !== me.rideKey));
+    return { runs, recs, pastRuns, firstRide: bikeRuns.length === 0, prevRun: before[0] ? before[0].run : null, prevRunId: before[0] ? before[0].runId : null, history };
   }
 
   async function recommend(feel, opts) {
@@ -6947,7 +6967,8 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     const ctx = await context(run);
     // steps: one more step on the same change after a "step further" follow-up
     const lastWithFu = ctx.recs.filter((r) => r.followUp && r.followUp.items).pop();
-    const body = { run, feel: feel || null, pastRuns: ctx.pastRuns, prevRun: ctx.prevRun, history: ctx.history, cfg: engineCfg(), rotorState: LS.get("rotor", null) };
+    if (ctx.firstRide) run.firstRide = true; else delete run.firstRide;
+    const body = { run, feel: feel || null, pastRuns: ctx.pastRuns.length ? ctx.pastRuns : undefined, prevRun: ctx.prevRun, history: ctx.history, cfg: engineCfg(), rotorState: LS.get("rotor", null) };
     if (!navigator.onLine) {
       await put("queue", { id: "q_" + Date.now(), runId: run.id, body, meta: { rideName: meta.rideName, when: meta.when, trail: meta.trail, bike: meta.bike }, prevRunId: ctx.prevRunId, at: new Date().toISOString() });
       S.msg = feel ? "Saved. You’re offline, so the advice comes when you’re back online." : "Offline: the setup check runs when you’re back online.";
@@ -7003,14 +7024,15 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     if (card.intro) wrap.append(el("p", { class: "tq-intro" }, card.intro));
     for (const w of card.warnings || []) wrap.append(el("div", { class: "tq-warn" }, w));
     if (card.sinceIntro && card.sinceLast.length) wrap.append(el("div", { class: "tq-since" }, el("b", null, card.sinceIntro + " "), card.sinceLast.join(" ")));
+    const plan = card.plan;
+    if (plan && plan.intro) wrap.append(el("div", { class: "tq-plan" }, el("b", null, plan.intro), plan.alsoFixes && plan.alsoFixes.length ? el("div", { class: "tq-fixes" }, "Should also fix: " + plan.alsoFixes.join(" ")) : null));
     if (card.countLine) wrap.append(el("div", { class: "tq-count" }, card.countLine));
     const ol = el("div", { class: "tq-changes" });
     (card.changes || []).forEach((c) => {
       const box = el("div", { class: "tq-change" + (c.linked ? " linked" : "") },
         el("div", { class: "tq-what" }, c.linked ? el("span", { class: "pill" }, "linked") : null, " ", c.text),
         c.why ? el("div", { class: "tq-why" }, c.why) : null,
-        el("div", { class: "tq-meta" }, c.confidence ? el("span", { class: "muted" }, c.confidence) : null),
-        c.feelFor ? el("div", { class: "tq-feel" }, c.feelFor) : null,
+                c.feelFor ? el("div", { class: "tq-feel" }, c.feelFor) : null,
         c.how ? el("div", { class: "tq-how" }, c.how) : null);
       if ((c.details && c.details.length) || (c.learn && c.learn.length)) box.append(el("details", { class: "tq-det" }, el("summary", null, "Why? (numbers)"), (c.details || []).map((d) => el("div", null, d)), (c.learn || []).map((l) => el("div", { class: "muted" }, el("b", null, l.term + ": "), l.text))));
       ol.append(box);
@@ -7018,6 +7040,7 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     wrap.append(ol);
     for (const k of ["couplings", "conflicts"]) for (const s of card[k] || []) wrap.append(el("div", { class: "tq-note" }, s));
     for (const s of card.leaveAlone || []) wrap.append(el("div", { class: "tq-leave" }, s));
+    for (const s of card.notes || []) wrap.append(el("div", { class: "tq-note" }, s));
     for (const s of card.tradeoffs || []) wrap.append(el("div", { class: "tq-trade" }, el("b", null, "Trade-off: "), s));
     if (card.alsoIntro && card.alsoConsider.length) wrap.append(el("div", { class: "tq-also" }, el("b", null, card.alsoIntro + " "), card.alsoConsider.join(" · ")));
     if (card.goodIntro && card.good.length) wrap.append(el("div", { class: "tq-good" }, el("b", null, card.goodIntro + " "), card.good.join(" ")));
@@ -7026,6 +7049,9 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
       wrap.append(el("div", { class: "tq-bal" }, el("b", null, b.intro + " "), b.overall, (b.insights || []).map((i) => el("div", { class: "tq-ins" }, "→ " + i.text))));
       if (b.lines && b.lines.length) wrap.append(el("details", { class: "tq-det" }, el("summary", null, "Balance"), b.lines.map((l) => el("div", { class: l.off ? "tq-off" : "muted" }, (l.off ? "• " : "· ") + l.text, l.off && l.meaning ? el("div", { class: "muted", style: "margin-left:14px" }, l.meaning) : null))));
     }
+    if (plan && plan.then) wrap.append(el("div", { class: "tq-then" }, el("b", null, "Then: "), plan.then));
+    if (card.teach && card.teach.length) wrap.append(el("div", { class: "tq-good" }, el("b", null, (card.teachIntro || "Good to know:") + " "), card.teach.map((t) => el("div", { style: "margin:3px 0" }, t))));
+    if (card.checks && card.checks.length) wrap.append(el("div", { class: "tq-note" }, el("b", null, (card.checksIntro || "Check first:") + " "), card.checks.join(" ")));
     if (card.outro) wrap.append(el("div", { class: "muted", style: "margin-top:6px" }, card.outro));
     const det = [];
     if (rec.result.details) det.push(el("div", null, rec.result.details));
@@ -7117,6 +7143,9 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     if (S.meta.trail) {
       const tags = LS.get("tags", {}), cur = tags[S.meta.trail.id] || null;
       trailLine.append(el("span", { class: "muted" }, "Trail: " + S.meta.trail.name + " · type"), seg([[null, "–"], ["technical", "Technical"], ["enduro", "Enduro"], ["dh", "DH"]], cur, (v) => { const t = LS.get("tags", {}); if (v) t[S.meta.trail.id] = v; else delete t[S.meta.trail.id]; LS.set("tags", t); S.run.trailTag = v; render(); }, "Trail type"));
+      const setMap = (key, field, v) => { const m = LS.get(key, {}); if (v) m[S.meta.trail.id] = v; else delete m[S.meta.trail.id]; LS.set(key, m); S.run[field] = v || null; render(); };
+      trailLine.append(el("span", { class: "muted" }, "Steepness"), seg([[null, "–"], ["flat", "Flat"], ["mixed", "Mixed"], ["steep", "Steep"]], LS.get("steep", {})[S.meta.trail.id] || null, (v) => setMap("steep", "trailSteep", v), "Steepness"),
+        el("span", { class: "muted" }, "Bottom-outs here"), seg([[null, "–"], ["expected", "Expected"], ["rare", "Rare"]], LS.get("trailBO", {})[S.meta.trail.id] || null, (v) => setMap("trailBO", "trailBottomOuts", v), "Bottom-outs on this trail"));
     } else trailLine.append(el("span", { class: "muted" }, "Not matched to a trail, so it’s compared with your targets only."));
     body.append(trailLine);
     if (!S.run.tune) body.append(el("div", { class: "muted", style: "margin-bottom:6px" }, "No tune logged for this ride. Log it under Trails (tune) so changes can be tracked."));
@@ -7157,7 +7186,7 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     for (const r of recs.slice(0, 60)) {
       const item = el("div", { class: "tq-logitem" },
         el("div", null, el("b", null, fmtDate(r.createdAt)), " · ", (r.ride && r.ride.name) || r.runId, r.ride && r.ride.trail ? " · " + r.ride.trail : "", " · ", r.output.mode === "feel" ? "feel: " + ((r.feel && r.feel.chips) || []).map((c) => CHIP_LABELS[c] || c).join(", ") : "setup check"),
-        el("div", null, r.output.changes.length ? r.output.changes.map((c) => c.text + (c.confidence ? " [" + c.confidence + "]" : "")).join(" + ") : r.output.message || "No change"),
+        el("div", null, r.output.changes.length ? r.output.changes.map((c) => c.text).join(" + ") : r.output.message || "No change"),
         r.output.flags.length ? el("div", { class: "muted" }, "Flags: " + r.output.flags.map((f) => f.id).join(", ")) : null,
         el("div", { class: "row", style: "gap:8px;margin-top:4px;align-items:center" },
           r.review ? el("span", { class: "pill" }, r.review.verdict) : null, r.followUp && r.followUp.answer ? el("span", { class: "pill" }, "after: " + r.followUp.answer.overall) : null,
@@ -7216,6 +7245,12 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     box.append(el("div", { class: "row", style: "gap:12px;margin-top:8px;flex-wrap:wrap" },
       el("label", { class: "row", style: "gap:6px" }, el("input", { type: "checkbox", id: "tqAuto", checked: c.auto ? true : null }), "Check the setup after every ride"),
       el("div", { style: "width:180px" }, inp("tqReviewer", "Your name (for reviews)", c.reviewer))));
+    const rid = c.rider || {};
+    const rsel = (id, label, v, opts) => el("div", null, el("label", { class: "f", for: id }, label), el("select", { id }, opts.map(([x, tx]) => el("option", { value: x, selected: (v || "") === x ? true : null }, tx))));
+    box.append(el("h3", null, "You"), el("div", { class: "muted" }, "The advice uses these to choose between changes that all fix the problem."), el("div", { class: "grid3" },
+      rsel("tqGoal", "Ride feel you want", rid.goal, [["", "Not set"], ["comfort", "Comfort, plush and grippy"], ["balanced", "Balanced"], ["support", "Support, poppy and firm"]]),
+      rsel("tqBars", "Front height", rid.bars, [["", "Not set"], ["keep", "Keep the balance as is"], ["higher", "Ride higher up front"]]),
+      rsel("tqSkill", "Skill / pace", rid.skill, [["", "Not set"], ["newer", "Newer rider"], ["intermediate", "Intermediate"], ["advanced", "Advanced"], ["racer", "Racer"]])));
     const t = c.targets || {};
     const tgt = (e) => { const x = t[e] || {}; const p = e === "front" ? "F" : "R"; return el("div", { class: "grid2" },
       inp("tqSag" + p, (e === "front" ? "Fork" : "Shock") + " sag target (%)", x.sagTarget, { type: "number", placeholder: "27", min: "10", max: "45" }),
@@ -7228,23 +7263,26 @@ try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; 
     const bb = el("div");
     const drawBike = () => {
       bb.textContent = ""; const id = pick.value, p = bikeProfile(id), b = bikes.find((x) => x.id === id) || {}, bp = b.p || {};
+      const pick2 = (sid, label, v, opts) => el("div", null, el("label", { class: "f", for: sid }, label), el("select", { id: sid }, opts.map(([x, tx]) => el("option", { value: x, selected: (v || opts[0][0]) === x ? true : null }, tx))));
       const sel = (sid, label, v) => el("div", null, el("label", { class: "f", for: sid }, label), el("select", { id: sid }, [["", "Not sure"], ["knee", "Moves the knee"], ["slope", "Changes the slope"]].map(([x, tx]) => el("option", { value: x, selected: (v || "") === x ? true : null }, tx))));
       bb.append(el("div", { class: "grid2" },
-        inp("tqLev", "Leverage ratio at sag", p.lev, { type: "number", step: "0.01", placeholder: String(Math.round(((bp.rearTravel || 210) / (bp.shockStroke || 75)) * 100) / 100) }),
-        el("div"),
+        inp("tqLev", "Leverage ratio at sag (blank = automatic)", p.lev, { type: "number", step: "0.01", placeholder: String(levAtSag(bp).v) }),
+        el("div", { class: "muted", style: "align-self:end;font-size:13px" }, "Automatic: " + levAtSag(bp).v + ", from " + levAtSag(bp).from + ". Rear speeds are already at the wheel, so this doesn’t change the advice now."),
         sel("tqHscF", "Fork HSC knob", p.hscF), sel("tqHscR", "Shock HSC knob", p.hscR),
         inp("tqKneeF", "Fork knee speed (mm/s, if known)", p.kneeF, { type: "number" }), inp("tqKneeR", "Shock knee speed (mm/s at the wheel)", p.kneeR, { type: "number" }),
-        inp("tqTyreF", "Usual front tire (psi)", p.tyreF, { type: "number", step: "0.5" }), inp("tqTyreR", "Usual rear tire (psi)", p.tyreR, { type: "number", step: "0.5" })));
+        inp("tqTyreF", "Usual front tire (psi)", p.tyreF, { type: "number", step: "0.5" }), inp("tqTyreR", "Usual rear tire (psi)", p.tyreR, { type: "number", step: "0.5" }),
+        pick2("tqSpringF", "Fork spring", p.springF, [["air", "Air"], ["coil", "Coil"]]), pick2("tqSpringR", "Shock spring", p.springR, [["air", "Air"], ["coil", "Coil"]]),
+        pick2("tqHboF", "Fork bottom-out adjuster (HBO)", p.hboF, [["", "No"], ["yes", "Yes"]]), pick2("tqHboR", "Shock bottom-out adjuster (HBO)", p.hboR, [["", "No"], ["yes", "Yes"]])));
     };
     box.append(el("h3", null, "Bike"), el("div", { style: "max-width:260px" }, pick), bb); drawBike();
     const msg = el("div", { class: "msg", role: "status" });
     box.append(el("div", { class: "row", style: "gap:8px;margin-top:10px" },
       el("button", { type: "button", class: "btn primary", onclick: async () => {
         const v = (id) => ($(id) ? $(id).value.trim() : "");
-        const nc = { url: v("tqUrl"), token: v("tqToken"), auto: $("tqAuto").checked, reviewer: v("tqReviewer"), targets: {} };
+        const nc = { url: v("tqUrl"), token: v("tqToken"), auto: $("tqAuto").checked, reviewer: v("tqReviewer"), targets: {}, rider: { goal: v("tqGoal"), bars: v("tqBars"), skill: v("tqSkill") } };
         for (const [e, p] of [["front", "F"], ["rear", "R"]]) nc.targets[e] = { sagTarget: v("tqSag" + p), sagTol: v("tqTol" + p), rebLo: v("tqRebLo" + p), rebHi: v("tqRebHi" + p) };
         LS.set("cfg", nc);
-        const all_ = LS.get("bikes", {}); all_[pick.value] = { lev: v("tqLev"), hscF: v("tqHscF"), hscR: v("tqHscR"), kneeF: v("tqKneeF"), kneeR: v("tqKneeR"), tyreF: v("tqTyreF"), tyreR: v("tqTyreR") }; LS.set("bikes", all_);
+        const all_ = LS.get("bikes", {}); all_[pick.value] = { lev: v("tqLev"), hscF: v("tqHscF"), hscR: v("tqHscR"), kneeF: v("tqKneeF"), kneeR: v("tqKneeR"), tyreF: v("tqTyreF"), tyreR: v("tqTyreR"), springF: v("tqSpringF"), springR: v("tqSpringR"), hboF: v("tqHboF"), hboR: v("tqHboR") }; LS.set("bikes", all_);
         msg.className = "msg busy"; msg.textContent = "Saved. Checking the service…";
         if (!nc.url) { msg.className = "msg"; msg.textContent = "Saved (no service address yet)."; return; }
         try { const r = await call("/log", null, "GET"); msg.className = "msg ok"; msg.textContent = Array.isArray(r) ? "Connected. " + r.length + " advice records in the cloud log." : "Connected (no cloud log set up: advice works, but reviews stay on this device)."; flushQueue(); }
