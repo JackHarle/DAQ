@@ -6221,31 +6221,24 @@ details.plainmore[open] > summary:after {
   padding: 0;
   font: var(--t-subhead);
 }
-.anfilt .anfchips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 var(--sp-2);
+.anfilt .anfx .chev {
+  transition: transform var(--dur) var(--ease);
+  transform: rotate(45deg);
 }
-.anfilt .anfchip {
-  min-height: 36px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--chip);
-  color: var(--ink);
+.anfilt .anfx.open .chev {
+  transform: rotate(135deg);
+}
+.anfilt .anfx.open .v {
+  color: var(--accent);
+}
+.anfilt .irow {
+  min-height: 44px;
+}
+.anfilt .anfopt {
+  min-height: var(--tap-min);
+  padding-left: calc(var(--sp-4) + var(--sp-4));
   font: var(--t-subhead);
-  cursor: pointer;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  text-align: left;
 }
-.anfilt .anfchip[aria-pressed=true] {
-  background: var(--accent);
-  color: var(--accentInk);
-  font-weight: 600;
-}
-.anfilt .anfchips + .ilist,
 .anfilt .anfsum + .ilist {
   margin-top: var(--sp-2);
 }
@@ -6426,6 +6419,74 @@ details.plainmore[open] > summary:after {
 }
 #momList li.advwhy details.more > .ilist > li > .irow {
   padding-left: 0;
+}
+/* v2026.12.07d advice card: same grouped-list look as Settings / Pick a ride */
+:is(.advres,#balAdv) .igroup > .ilist,
+:is(.advres,#balAdv) > .ilist,
+.advres details.advdet > .igroup > .ilist,
+.advres details.advdet > .ilist {
+  margin-bottom: var(--sp-4);
+}
+:is(.advres,#balAdv) .igroup > .ilist + .ifoot {
+  margin: calc(-1 * var(--sp-4) + 2px) 0 var(--sp-4);
+  white-space: normal;
+}
+:is(.advres,#balAdv) .irow.advmain .t {
+  font: var(--t-headline);
+}
+:is(.advres,#balAdv) .irow.advmain .s {
+  margin-top: 2px;
+}
+.advres .irow.advch > .ic {
+  width: 48px;
+  height: 22px;
+  background: none;
+  border-radius: 0;
+  place-items: center start;
+  align-self: flex-start;
+  color: inherit;
+}
+.advres .irow.advch > .ic > .tag,
+.advrvt > .tag.advend {
+  margin: 0;
+}
+.advrvt > .tag.advend {
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+.irow.advclamp .s {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ilist > li:has(+ li.advwhy details[open]) .irow.advclamp .s {
+  white-space: pre-line;
+  overflow: visible;
+}
+.advres .ilist > li.advwhy {
+  margin-top: -10px;
+  padding: 0 var(--sp-4) 2px calc(var(--sp-4) + 48px + var(--sp-3));
+}
+.advres .ilist > li.advwhy > details.more > summary {
+  min-height: 32px;
+}
+.advres .ilist > li.advwhy > details.more[open] > summary {
+  min-height: 28px;
+  margin-bottom: 2px;
+}
+:is(.advres,#balAdv) > details.advdet > summary {
+  padding: 0 var(--sp-4);
+  min-height: 40px;
+  margin-top: calc(-1 * var(--sp-2));
+}
+:is(.advres,#balAdv) > details.advdet[open] > summary {
+  margin-bottom: var(--sp-1);
+}
+.advres > details.advdet:last-child[open] {
+  margin-bottom: var(--sp-2);
+}
+.advrvt {
+  display: block;
 }
 </style>
 </head>
@@ -7087,7 +7148,7 @@ details.plainmore[open] > summary:after {
     <div id="advSet" class="setgrp" style="scroll-margin-top:110px"></div>
     <div class="ihead">About</div>
     <ul class="ilist">
-      <li><div class="irow static"><span class="tx"><span class="t">Version</span></span><span class="v" id="appVer">v2026.12.07b</span></div></li>
+      <li><div class="irow static"><span class="tx"><span class="t">Version</span></span><span class="v" id="appVer">v2026.12.07d</span></div></li>
       <li><div class="irow static wrap"><span class="tx"><span class="t">Offline</span><span class="s" id="offlineState"></span></span></div></li>
     </ul>
     </div>
@@ -8614,9 +8675,9 @@ c=setTimeout(()=>{f=!0,Se(t)},550)}),["pointerup","pointerleave","pointercancel"
 p&&n.append(i("div",{class:"ifoot libshort"},Rn(p,"short recording")+" (under 20 s) hidden")),be()}{const e=t("rideSort"),n=t("hideShort");e.value=o.get("rideSort","new"),n.checked=o.get("hideShort",!0),e.addEventListener("change",()=>{o.set("rideSort",e.value),Ae()}),n.addEventListener("change",()=>{o.set("hideShort",n.checked),Ae()})}function Fe(e){t("offlineBar").classList.toggle("hidden",!e)}
 function Ne(){const e=t("anRide"),n=e.value,o=Pe(),r=Be();e.textContent="",e.append(i("option",{value:""},g.length?"Choose a ride…":"No rides yet")),se(e,g);for(const t of e.options){const e=t.value&&t.value!==n&&g.find(e=>String(e.id)===t.value);e&&!Re(e,o,r)&&(t.hidden=!0)}n&&g.some(t=>String(t.id)===n)&&(e.value=n)}t("bikeFilter").addEventListener("change",t=>{
 o.set("bikeFilter",t.target.value),Ae(),Ce()}),t("boxFilter").addEventListener("change",t=>{o.set("boxFilter",t.target.value),Xt().then(()=>Ce()),Nn(),t.target.value&&"-"!==t.target.value&&sn()&&cn(!1)}),t("stGetNew").addEventListener("click",()=>{P("setup"),t("btnGetNew").click(),R(t("loggerCard"))}),t("stCloud").addEventListener("click",()=>{h("stMsg","Checking for uploaded rides…","busy"),
-cn(!0).then(()=>{const e=t("cloudLine");h("stMsg",e.textContent||(sn()?"No rides uploaded yet.":"Cloud isn’t set up: see Settings."),/err/.test(e.className)?"err":"")})}),window.addEventListener("offline",()=>Fe(!0)),window.addEventListener("online",()=>{Fe(!1),cn(!1),Nn()}),navigator.onLine||Fe(!0);const Pe=()=>Object.assign({trail:"",bike:"",box:"",short:!0},o.get("anFilt",{}));function Te(t){
-o.set("anFilt",Object.assign(Pe(),t))}function Be(){const t=new Map;if(!go())return t;const e=window.SegUI;for(const n of e.segList()){if(n.kind&&"trail"!==n.kind)continue;const o=new Map;for(const t of e.effortsOf(n.id))o.set(t.rideKey,!!o.get(t.rideKey)||!bo(t));o.size&&t.set(n.id,{name:n.name,m:o})}return t}function Re(t,e,n){if(e.short&&null!=t.duration&&t.duration<20&&!pe(t))return!1
-;if(e.bike&&H(e.bike)&&et(t).bike.id!==e.bike)return!1;if(e.box&&("-"===e.box?Wt(t):Wt(t)!==e.box))return!1;const r=o.get("anFullOnly",!0),s=e.trail&&n.get(e.trail);if(s){const e=s.m.get(t.key);return null!=e&&(!r||e)}if(r){let e=!1;for(const o of n.values()){const n=o.m.get(t.key);if(n)return!0;null!=n&&(e=!0)}return!e}return!0}function Ce(){const e=(t,e)=>{const n=null!=e?String(e):t.value
+cn(!0).then(()=>{const e=t("cloudLine");h("stMsg",e.textContent||(sn()?"No rides uploaded yet.":"Cloud isn’t set up: see Settings."),/err/.test(e.className)?"err":"")})}),window.addEventListener("offline",()=>Fe(!0)),window.addEventListener("online",()=>{Fe(!1),cn(!1),Nn()}),navigator.onLine||Fe(!0);const Pe=()=>Object.assign({area:"",trail:"",bike:"",box:"",short:!0},o.get("anFilt",{}));function Te(t){
+o.set("anFilt",Object.assign(Pe(),t))}function Be(){const t=new Map;if(!go())return t;const e=window.SegUI;for(const n of e.segList()){if(n.kind&&"trail"!==n.kind)continue;const o=new Map;for(const t of e.effortsOf(n.id))o.set(t.rideKey,!!o.get(t.rideKey)||!bo(t));o.size&&t.set(n.id,{name:n.name,m:o})}if(e.areas)try{for(const n of e.areas())for(const o of n.segs){const e=t.get(o.id);e&&(e.area=n.id,e.areaName=n.name)}}catch(n){console.warn(n)}return t}function Re(t,e,n){if(e.short&&null!=t.duration&&t.duration<20&&!pe(t))return!1
+;if(e.bike&&H(e.bike)&&et(t).bike.id!==e.bike)return!1;if(e.box&&("-"===e.box?Wt(t):Wt(t)!==e.box))return!1;const r=o.get("anFullOnly",!0),s=e.trail&&n.get(e.trail);if(s){const e=s.m.get(t.key);return null!=e&&(!r||e)}if(e.area){let o=!1;for(const s of n.values())if(s.area===e.area){o=!0;const e=s.m.get(t.key);if(null!=e&&(!r||e))return!0}if(o)return!1}if(r){let e=!1;for(const o of n.values()){const n=o.m.get(t.key);if(n)return!0;null!=n&&(e=!0)}return!e}return!0}function Ce(){const e=(t,e)=>{const n=null!=e?String(e):t.value
 ;t.textContent="",t.append(i("option",{value:""},g.length?"Choose a ride…":"No rides yet"));const o="cmpA"===t.id||"cmpB"===t.id;for(const r of g){if(!Jt(r)&&String(r.id)!==n)continue;const e=o?dl(r):void 0;null===e&&String(r.id)!==n||t.append(i("option",{value:r.id},(o?Zt(r).replace(/\bdata_(\d+)\b/i,"#$1"):Zt(r))+(null!=e?" · best "+(e>=60?zi(e):e.toFixed(2)+" s"):"")))}
 n&&g.some(t=>String(t.id)===n)&&(t.value=n)};Ne(),e(t("cmpA"),b),e(t("cmpB"),w)}t("cmpA").addEventListener("change",t=>{us(!1),b=t.target.value?+t.target.value:null,o.set("selA",b),Oe(),Ae(),ls()}),t("cmpB").addEventListener("change",t=>{w=t.target.value?+t.target.value:null,o.set("selB",w),Oe(),Ae(),ls()});let Ee=null;function Oe(){Ee&&(Ee=null,t("cmpWinNote").classList.add("hidden"))}
 function Le(){const e=t("cmpWinNote");Ee?(e.textContent="",e.classList.remove("hidden"),Ee.lap?e.append(i("b",null,Ee.label)," — each ride cut to its lap. ",i("button",{class:"btn small",onclick:()=>{Oe(),fs()}
@@ -8735,13 +8796,13 @@ const t=po.window,e=e=>Math.min(e.t1,t[1])-Math.max(e.t0,t[0]);let n=To.findInde
 }else t.dataset.main?e.append(r(n,t.dataset.main,t.dataset.nm||null,i,t.textContent,t.dataset.tm)):"desc"===n&&a<2||e.append(r(n,t.textContent,null,i))}t("anFullOnly").closest("label").classList.toggle("hidden",!(To&&To.some(t=>vo(t,o)))&&c),u&&e.append(i("span",{class:"muted anhid"},Rn(u,"partial run")+" hidden")),
 t("btnAnalyze").classList.toggle("hidden","whole"!==n.value&&!!x.autoReprocess||!t("anSagHead").classList.contains("hidden")),Fo()}function Ao(t){const e=t&&Y(t);return e?Qt(e):""}function Fo(){const e=t("anRideT"),n=t("anRideS");if(!e)return;const o=+t("anRide").value,r=g.find(t=>t.id===o);if(!r)return e.textContent=g.length?"Choose a ride":"No rides yet",void(n.textContent="")
 ;const s=t("anParts").querySelector(".anpart.on"),a=t=>{const e=s&&s.querySelector(t);return e?e.textContent:""},i=po&&po.parts;if(e.textContent="",i)e.textContent=po.label||"Several runs";else{const t=re(r),n=t.querySelector(".boxlbl");!s||"whole"===s.dataset.v&&pe(r)||t.insertBefore(document.createTextNode(" · "+a("b")),n),e.append(t)}
-const l=t("anPart").value,c=a(".tm")||("whole"===l&&r.duration?Oo(r.duration):"");n.textContent=[i?null:Ao(r),a(".nm")||null,c||null].filter(Boolean).join(" · ")}let No=!1;t("anRideRow").addEventListener("click",function(){const e=t("anRide"),n=e.value,r=g.find(t=>String(t.id)===n);let s=null;const a=t=>{s.close(),String(t.id)!==e.value&&(e.value=t.id,e.dispatchEvent(new Event("change")))
+const l=t("anPart").value,c=a(".tm")||("whole"===l&&r.duration?Oo(r.duration):"");n.textContent=[i?null:Ao(r),a(".nm")||null,c||null].filter(Boolean).join(" · ")}let No=!1,anfO="";t("anRideRow").addEventListener("click",function(){anfO="";const e=t("anRide"),n=e.value,r=g.find(t=>String(t.id)===n);let s=null;const a=t=>{s.close(),String(t.id)!==e.value&&(e.value=t.id,e.dispatchEvent(new Event("change")))
 },c=i("div"),u=()=>{c.textContent="";const e=[...t("anParts").querySelectorAll(".anpart")];if(!e.length||!r)return;const n=e.map(t=>{const e=e=>{const n=t.querySelector(e);return n?n.textContent:null},n="whole"===t.dataset.v&&r.duration?Oo(r.duration):e(".tm");return l.row({t:e("b"),s:e(".nm"),v:n,check:!0,checked:t.classList.contains("on"),onclick:()=>{s.close(),
 t.classList.contains("on")||t.click()}})}),o=t("anParts").querySelector(".anhid");c.append(l.list(n,{head:oe(r)+" · "+Ao(r),foot:o?o.textContent:null})),c.append(l.list([l.row({t:"Setup",s:vt(kt(r)),cls:"wrap",onclick:()=>{s.close(),setTimeout(()=>Bt(r),220)}})]))};u();const f=i("div"),h=()=>{f.textContent=""
-;const e=Pe(),s=Be(),c=o.get("anFullOnly",!0),d=g.filter(t=>Re(t,e,s)),p=d.concat(r&&!d.includes(r)?[r]:[]),m=t=>{Te(t),Ne(),h()},b=(t,e,n,o)=>i("div",{class:"anfchips",role:"group","aria-label":t},...e.map(([t,e])=>i("button",{type:"button",class:"anfchip","aria-pressed":String(t===n),onclick:()=>{t!==n&&m({[o]:t})}},e))),w=[...s.entries()].sort((t,e)=>t[1].name.localeCompare(e[1].name,void 0,{
-numeric:!0})),y=e.trail&&s.has(e.trail)?e.trail:"",M=w.length&&(w.length>1||y||g.some(t=>!w[0][1].m.has(t.key))),k=D(),v=e.bike&&H(e.bike)?e.bike:"",S=[...new Set(g.map(Wt))].sort((t,e)=>(t?0:1)-(e?0:1)||t.localeCompare(e)),x=e.box&&("-"===e.box?S.includes(""):S.includes(e.box))?e.box:"",A=[y?s.get(y).name:null,v?H(v).name:null,x?"-"===x?"Opened files":qt(x):null].filter(Boolean),F=i("div",{
-class:"anfsum"},i("span",null,A.concat(Rn(d.length,"ride")).join(" · ")),A.length?l.btn("Clear",{kind:"plain",onclick:()=>m({trail:"",bike:"",box:""})}):null),N=i("div",{class:"anfilt"},F);M&&N.append(b("Trail",[["","All trails"]].concat(w.map(([t,e])=>[t,e.name])),y,"trail")),k.length>1&&N.append(b("Bike",[["","All bikes"]].concat(k.map(t=>[t.id,t.name])),v,"bike")),
-S.length>1&&N.append(b("Box",[["","All boxes"]].concat(S.map(t=>[t||"-",t?qt(t):"Opened files"])),x,"box"));const P=[];P.push(l.row({t:"Hide under 20 s",sw:{checked:e.short,onchange:t=>m({short:!!t})}})),!s.size&&c||P.push(l.row({t:"Full runs only",sw:{checked:c,onchange:e=>{const n=t("anFullOnly");n.checked=!!e,n.dispatchEvent(new Event("change")),u(),Ne(),h()}}})),N.append(l.list(P)),
+;const e=Pe(),s=Be(),c=o.get("anFullOnly",!0),d=g.filter(t=>Re(t,e,s)),p=d.concat(r&&!d.includes(r)?[r]:[]),m=t=>{Te(t),Ne(),h()},b=(t,e,n,o,r)=>{const s=anfO===o,a=(e.find(t=>t[0]===n)||e[0])[1],c=l.row({t:t,v:a,cls:"anfx"+(s?" open":""),onclick:()=>{anfO=s?"":o,h()}});c.firstChild.setAttribute("aria-expanded",String(s));const u=[c];if(s)for(const[t,a,i]of e)u.push(l.row({t:a,s:i||null,check:!0,checked:t===n,cls:"anfopt",onclick:()=>{anfO="",t!==n?m(r?r(t):{[o]:t}):h()}}));return u},anfA=go()&&window.SegUI.areas?window.SegUI.areas().map(t=>({id:t.id,name:t.name,n:t.segs.filter(t=>s.has(t.id)).length})).filter(t=>t.n):[],anfZ=e.area&&anfA.some(t=>t.id===e.area)?e.area:"",w=[...s.entries()].filter(([,t])=>!anfZ||t.area===anfZ).sort((t,e)=>t[1].name.localeCompare(e[1].name,void 0,{
+numeric:!0})),y=e.trail&&w.some(([t])=>t===e.trail)?e.trail:"",M=w.length&&(w.length>1||y||g.some(t=>!w[0][1].m.has(t.key))),k=D(),v=e.bike&&H(e.bike)?e.bike:"",S=[...new Set(g.map(Wt))].sort((t,e)=>(t?0:1)-(e?0:1)||t.localeCompare(e)),x=e.box&&("-"===e.box?S.includes(""):S.includes(e.box))?e.box:"",A=[anfZ&&!y?anfA.find(t=>t.id===anfZ).name:null,y?s.get(y).name:null,v?H(v).name:null,x?"-"===x?"Opened files":qt(x):null].filter(Boolean),F=i("div",{
+class:"anfsum"},i("span",null,A.concat(Rn(d.length,"ride")).join(" · ")),A.length?l.btn("Clear",{kind:"plain",onclick:()=>{anfO="",m({area:"",trail:"",bike:"",box:""})}}):null),N=i("div",{class:"anfilt"},F),P=[];(anfA.length>1||anfZ)&&P.push(...b("Area",[["","All areas"]].concat(anfA.map(t=>[t.id,t.name])),anfZ,"area",t=>({area:t,trail:t&&e.trail&&s.has(e.trail)&&s.get(e.trail).area!==t?"":e.trail}))),M&&P.push(...b("Trail",[["","All trails"]].concat(w.map(([t,e])=>[t,e.name,!anfZ&&anfA.length>1?e.areaName:null])),y,"trail")),k.length>1&&P.push(...b("Bike",[["","All bikes"]].concat(k.map(t=>[t.id,t.name])),v,"bike")),
+S.length>1&&P.push(...b("Box",[["","All boxes"]].concat(S.map(t=>[t||"-",t?qt(t):"Opened files"])),x,"box"));P.push(l.row({t:"Hide under 20 s",sw:{checked:e.short,onchange:t=>m({short:!!t})}})),!s.size&&c||P.push(l.row({t:"Full runs only",sw:{checked:c,onchange:e=>{const n=t("anFullOnly");n.checked=!!e,n.dispatchEvent(new Event("change")),u(),Ne(),h()}}})),N.append(l.list(P)),
 f.append(N),d.length||f.append(l.list([{t:"No rides match",static:!0,muted:!0}])),p.length&&f.append(ae(p,{checked:t=>String(t.id)===n,onPick:a,all:No,onAll:()=>{No=!0}}));const T=e.short?g.filter(t=>t!==r&&null!=t.duration&&t.duration<20&&!pe(t)&&Re(t,Object.assign({},e,{short:!1}),s)).length:0;T&&f.append(i("div",{class:"ifoot"},Rn(T,"short recording")+" (under 20 s) hidden"))};h(),s=l.sheet({
 title:"Pick a ride",body:[c,f]})}),window.MutationObserver&&new MutationObserver(()=>Fo()).observe(t("anRide"),{childList:!0});let Po=null,To=null;function Bo(n,o){To=o||null;const r=t("anPart"),s=r.value||"desc";r.textContent="",r.append(i("option",{value:"whole"},"Whole ride")),r.append(i("option",{value:"desc"},o&&o.length>1?"All "+o.length+" runs":"Downhill run")),
 (o||[]).forEach((t,e)=>r.append(i("option",{value:"run"+e},ko(t,e,n))));const a="trails"!==Fi()?Li(n):null;if(a&&a.laps&&a.laps.length){const t=i("optgroup",{label:a.track?"Laps · "+a.track:"Laps"}),e=(t,e)=>{const n=a.best&&a.best.n===e.n&&a.laps.length>1?"Best":e.flag?e.flag[0].toUpperCase()+e.flag.slice(1):"",o=i("option",{value:t},["Lap "+e.n,n,zi(e.time)].filter(Boolean).join(" · "))
@@ -9173,7 +9234,7 @@ function Da(t,e){const{B:n,map:o}={B:t.B,map:t.map},r=[],s=[],a=Math.max(1,Math.
 const{A:a,B:i}=n,l=o.side,c=m("--s1"),u=m("--s2"),f=CMP.mapBtoA(n.map,o.b.start),h=CMP.mapBtoA(n.map,o.b.end),d=Math.min(o.a.start,isFinite(f)?f:o.a.start)-.3,p=Math.max(o.a.end,isFinite(h)?h:o.a.end)+.3,g=Math.max(0,Ua(a.time,d)),b=Math.min(a.time.length,Ua(a.time,p)),w=CMP.mapAtoB(n.map,d),y=CMP.mapAtoB(n.map,p),M=Math.max(0,Ua(i.time,isFinite(w)?w:o.b.start-.3)),k=Math.min(i.time.length,Ua(i.time,isFinite(y)?y:o.b.end+.3)),v=Array.from(a.time.subarray(g,b)),S=[]
 ;for(let t=M;t<k;t++)S.push(CMP.mapBtoA(n.map,i.time[t]));t("hitTitle").textContent="Hit "+(r+1)+" · "+ds(l)+" position · mm";const x=qn("","Time in A (s)"),A=qn("","Time in A (s)");Plotly.react("chHitP",[oo("A",v,Array.from(a[l].subarray(g,b)),c),oo("B",S,Array.from(i[l].subarray(M,k)),u)],x,Hn),
 Promise.resolve(Plotly.react("chHitV",[oo("A",v,Array.from(a[l+"Vel"].subarray(g,b)),c),oo("B",S,Array.from(i[l+"Vel"].subarray(M,k)),u)],A,Hn)).then(()=>{!t("chHitP").__synced&&t("chHitP").on&&(ro([t("chHitP"),t("chHitV")]),t("chHitP").__synced=!0);try{Hs()}catch(e){}}),s&&js(d,p,isFinite(o.a.peak)?o.a.peak:NaN,"Hit "+(r+1))}function Ua(t,e){let n=0,o=t.length;for(;n<o;){const r=n+o>>1
-;t[r]<e?n=r+1:o=r}return n}const Va=window.ADVISOR,Wa=()=>Object.assign({url:"",token:"",auto:!1},o.get("adv",{})||{}),qa=()=>!(!Va||!Wa().url);let Ka=null,$a=null;const Ja=()=>Ka||(Ka=o.get("advLog",{})||{}),Za=t=>Object.values(Ja()).filter(e=>e&&e.bike===t&&e.output).sort((t,e)=>(e.at||0)-(t.at||0));function Xa(t,e){t.updated=Date.now();const n=Object.assign({},Ja());n[t.id]=t
+;t[r]<e?n=r+1:o=r}return n}const Va=window.ADVISOR,Wa=()=>{const n=Object.assign({url:"",token:"",auto:!0},o.get("adv",{})||{});return n.url||(n.url="https://shoqiq-tuning.vesselbicycles.workers.dev"),n},qa=()=>!(!Va||!Wa().url);let Ka=null,$a=null;const Ja=()=>Ka||(Ka=o.get("advLog",{})||{}),Za=t=>Object.values(Ja()).filter(e=>e&&e.bike===t&&e.output).sort((t,e)=>(e.at||0)-(t.at||0));function Xa(t,e){t.updated=Date.now();const n=Object.assign({},Ja());n[t.id]=t
 ;const r=Object.values(n).sort((t,e)=>(e.at||0)-(t.at||0));for(const o of r.slice(150))delete n[o.id];Ka=n,o.set("advLog",n),e||function(t){qa()&&!1!==$a&&Ya("/log",{record:t}).then(()=>{$a=!0},t=>{/no RECS/.test(t.message)&&($a=!1)})}(t)}function Ya(t,e,n){const o=Wa();if(!o.url)return Promise.reject(new Error("no advisor"));if(!navigator.onLine)return Promise.reject(new Error("You’re offline"))
 ;const r={};return o.token&&(r["X-ShokIQ-Token"]=o.token),e&&(r["Content-Type"]="application/json"),fetch(o.url.replace(/\/+$/,"")+t,{method:n||"POST",headers:r,body:e?JSON.stringify(e):void 0}).then(t=>t.json().catch(()=>null).then(e=>{if(!t.ok||e&&e.error&&!Array.isArray(e))throw new Error(e&&"unauthorized"===e.error?"wrong token":e&&e.error||"error "+t.status);return e}),()=>{
 throw new Error("the advisor didn’t answer")})}function Qa(t){const e=Wa(),n=t&&(o.get("advTrail",{})||{})[t]||{};return{goal:e.goal||null,bars:e.bars||null,skill:e.skill||null,tag:n.tag||e.tag||null,steep:n.steep||e.steep||null,bo:n.bo||e.bo||null}}function ti(t,n,o,r){if(!t||!n||!Va)return null;isFinite(o)||(o=n.time[0]),isFinite(r)||(r=n.time[n.rows-1])
@@ -9192,29 +9253,29 @@ const u=t.card||{},_S=x=>"string"==typeof x?x:x&&x.text||"",
 _rows=x=>(x||[]).map(_S).filter(Boolean).map(q=>({t:q,static:!0,cls:"wrap"})),
 _hd=h=>h?String(h).replace(/:\s*$/,""):null,_put=(x,h)=>{const L=_rows(x);L.length&&o.append(l.list(L,{head:_hd(h)}))};
 if("blocked"===t.output.mode){const _w=u.warnings||[],_in=u.intro||t.output.message||"Can’t give advice on this run",L=_rows([_w.length&&/:\s/.test(_in)?_in.split(/:\s/)[0]+".":_in].concat(_w));o.append(l.list(L,{head:n.head||null}));return o}
-const _P=u.plan||null,_top=[];
-_P&&_P.intro?_top.push({t:_P.intro,static:!0,cls:"wrap advmain"}):r.length?u.intro&&_top.push({t:u.intro,static:!0,cls:"wrap"}):_top.push({t:u.intro||t.output.message||"Nothing to change",static:!0,cls:"wrap advmain"});
-_P&&(_P.alsoFixes||[]).length&&_top.push({t:_P.alsoIntro||"The same change should also fix:",s:_P.alsoFixes.map(x=>"• "+x).join("\n"),static:!0,cls:"wrap"});
+const _P=u.plan||null,_top=[],
+_fx=_P&&(_P.alsoFixes||[]).length?{t:_P.alsoIntro||"The same change should also fix:",s:_P.alsoFixes.map(x=>"• "+x).join("\n")}:null;
+_P&&_P.intro?_top.push(__advLead(_P.intro,_fx?[_fx.t].concat(_fx.s):null)):(r.length?u.intro&&_top.push({t:u.intro,static:!0,cls:"wrap"}):_top.push(__advLead(u.intro||t.output.message||"Nothing to change")),_fx&&_top.push(Object.assign({static:!0,cls:"wrap"},_fx)));
 !r.length&&u.fineWouldChange&&_top.push({t:u.fineWouldChange,static:!0,cls:"wrap"});
 _top.length&&o.append(l.list(_top,{head:n.head&&!r.length?n.head:null}));
 _put(u.sinceLast,u.sinceIntro||"Since last time");
 if(r.length){const E=[],_term=x=>{x=String(x||"").replace(/([a-z])([A-Z])/g,"$1 $2").replace(/_/g," ");return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()},
 _why=ch=>{const k=c(ch),B=[];k.feelFor&&B.push({t:"Feel for",s:k.feelFor,static:!0,cls:"wrap"});k.how&&B.push({t:"How it works",s:k.how,static:!0,cls:"wrap"});(k.details||[]).length&&B.push({t:"What the data shows",s:k.details.map(_S).join("\n"),static:!0,cls:"wrap"});
 for(const g of k.learn||[])g&&g.text&&B.push({t:_term(g.term),s:g.text,static:!0,cls:"wrap"});return B.length?i("li",{class:"advwhy"},l.more("Why?",l.list(B),{open:!1})):null},
-_add=(ch,x)=>{E.push(x);const w=_why(ch);w&&E.push(w)};
+_add=(ch,x)=>{const w=_why(ch),e=__advEnd(ch);e&&(x.ic=i("span",{class:"tag advend"},e));w&&x.s&&(x.cls+=" advclamp");E.push(x);w&&E.push(w)};
 for(const m of r.filter(t=>!t.linked).slice(0,3)){_add(m,{t:Va.changeLine(t,m),s:c(m).why||m.why||null,v:a(m),static:!0,cls:"wrap advch"});for(const q of r.filter(t=>t.linked&&t.linkedTo===m.id))_add(q,{t:"+ "+Va.changeLine(t,q),s:c(q).why||q.why||null,static:!0,cls:"wrap advch advlink"})}
 for(const q of r.filter(t=>t.linked&&!r.some(e=>e.id===t.linkedTo&&!e.linked)))_add(q,{t:"+ "+Va.changeLine(t,q),s:c(q).why||q.why||null,static:!0,cls:"wrap advch advlink"});
 const _nMain=r.filter(t=>!t.linked).slice(0,3).length;o.append(l.list(E,{head:n.head||_hd(u.countLine)||"Try",foot:_nMain>1?"Change one thing at a time.":null}))}
 const f=[...new Set(u.tradeoffs&&u.tradeoffs.length?u.tradeoffs:t.output.tradeoffs||[])];f.length&&o.append(l.list([{t:f[0],static:!0,cls:"wrap"}],{head:"Watch for"}));
 _put(u.leaveAlone,"Leave alone");_put(u.notes,"Notes");_put((u.couplings||[]).concat(u.conflicts||[]),"Front and rear");
-const _then=_P&&_P.then||u.then;_then&&_put([_then],"Next run");
+const _then=_P&&_P.then||u.then;_then&&_put([_S(_then).replace(/^next run[,:]?\s+/i,"").replace(/^./,c=>c.toUpperCase())],"Next run");
 const D=[],_grp=(x,h,more)=>{const L=_rows(x).concat(more||[]);L.length&&D.push(l.list(L,{head:_hd(h)}))};
 _grp(u.checks,u.checksIntro||"Check first");_grp(u.couplingNotes,"Front and rear");_grp(u.teach,u.teachIntro||"Good to know",u.couplingLearn&&_S(u.couplingLearn)?[{t:_S(u.couplingLearn),static:!0,cls:"wrap"}]:null);_grp(u.good,u.goodIntro||"What looks good");
 const _also=(u.alsoConsider||[]).map(x=>({t:_S(x),s:"string"==typeof x?null:x.why||null,static:!0,cls:"wrap"})).filter(x=>x.t);_also.length&&D.push(l.list(_also,{head:_hd(u.alsoIntro)||"Other options"}));
 _grp(u.warnings,"Heads-up");_grp(f.slice(1),"Also watch for");
 const _all=(u.allFindings||[]).map(x=>({t:x.text,s:x.detail||null,static:!0,cls:"wrap"})).filter(x=>x.t);_all.length&&D.push(l.list(_all,{head:"All findings"}));
 u.outro&&D.push(l.list([{t:u.outro,static:!0,cls:"wrap",muted:!0}]));
-return!D.length||n.noMore||o.append(l.more("Show details",D)),o}function ui(t){if(!t)return;let e=null,n=!1,r="",s=!1;const a=i("div"),c=()=>{
+return!D.length||n.noMore||o.append(l.more("Show details",D,{open:!1,cls:"advdet"})),o}function ui(t){if(!t)return;let e=null,n=!1,r="",s=!1;const a=i("div"),c=()=>{
 const u=e?e.body.scrollTop:0;if(a.textContent="",!qa())return void a.append(l.list([ai()]));const f=ni(t.r);f&&a.append(l.list([l.row({t:"How did it feel?",s:"You tried "+(f.applied.text||Va.headline(f)),cls:"wrap",onclick:()=>{e.close(),setTimeout(()=>fi(f,t),220)}})]));const h=ei(t.runId);r&&a.append(l.list([{t:r,static:!0,cls:"wrap adverr"}])),!h||s||n?a.append(function(t,e){
 const n=new Set,o=i("div",{class:"advfeel"}),r=i("div",{class:"advchips",role:"group","aria-label":"How it felt"});for(const[l,c]of Va.CHIPS){const t=i("button",{type:"button",class:"advchip","aria-pressed":"false"},c);t.addEventListener("click",()=>{n.has(l)?n.delete(l):n.add(l),t.setAttribute("aria-pressed",String(n.has(l)))}),r.append(t)}const s=i("input",{type:"text",maxlength:"300",
 placeholder:"Anything else? (optional)","aria-label":"Note"}),a=l.btn(e?"Asking for advice…":"Get advice",{kind:"primary",onclick:()=>{const e={chips:[...n]};s.value.trim()&&(e.text=s.value.trim()),t(e.chips.length||e.text?e:null)}});return e&&(a.disabled=!0),o.append(i("div",{class:"ihead"},"How did it feel?"),r,l.list([i("li",null,i("label",{class:"irow fld namef"},s))]),i("div",{class:"setbtns"
@@ -9236,12 +9297,14 @@ cls:"wrap",s:[Qt(t.at),t.label,t.reverted?"Put back":t.followUp?Va.followText(t.
 onclick:r?()=>{n.close(),window.SA_APP.openAnalyze(r.id,t.t0,t.t1,null,t.label)}:null,static:!r}];t.feel&&((t.feel.chips||[]).length||t.feel.text)&&e.push({t:"Felt",s:[(t.feel.chips||[]).map(t=>Va.CHIP[t]||t).join(", "),t.feel.text].filter(Boolean).join(" · "),static:!0,cls:"wrap"}),o.append(l.list(e)),o.append(ci(t,s));const a=[];if(t.applied){const e=t.applied.entry&&gt()[t.applied.entry]
 ;a.push({t:"Tried",s:(t.applied.text||"")+" · "+Qt(t.applied.at),cls:"wrap",onclick:e&&!e.deleted?()=>{n.close(),setTimeout(()=>Nt(e.bike,e),220)}:null,static:!(e&&!e.deleted)})}t.followUp&&t.followUp.answer&&a.push({t:"After",s:Va.followText(t.followUp)+(t.followUp.label?" · "+t.followUp.label:""),cls:"wrap",static:!0}),t.reverted&&a.push({t:"Put back",static:!0}),a.length&&o.append(l.list(a)),
 o.append(l.list([l.row({t:t.review?"Edit review":"Review this advice",s:t.review?{agree:"Agree",partly:"Partly",disagree:"Disagree"}[t.review.verdict]:null,onclick:()=>__advReview(t,s)})]))};s(),n=l.sheet({title:"Setup advice",cls:"advsh",body:[o],onClose:e})}
+const __advEnd=ch=>ch?("tire"===ch.adjuster?{front:"Front",rear:"Rear"}:{front:"Fork",rear:"Shock"})[ch.end]||null:null,
+__advLead=(x,more)=>{x=String(x||"");let a=x,b="";const c=x.indexOf(": ");if(c>0&&c<90)a=x.slice(0,c),b=x.slice(c+2);else{const m=x.match(/^(.{12,140}?[.!?])\s+(\S[\s\S]*)$/);m&&(a=m[1].replace(/\.$/,""),b=m[2])}b&&(b=b.charAt(0).toUpperCase()+b.slice(1));const S=[b].concat(more||[]).filter(Boolean).join("\n");return{t:a,s:S||null,static:!0,cls:"wrap advmain"}};
 const __advADJ=[["air","Air pressure"],["spring","Spring"],["tokens","Volume spacers"],["LSC","Low-speed compression"],["HSC","High-speed compression"],["LSR","Low-speed rebound"],["HSR","High-speed rebound"],["HBO","Bottom-out (HBO)"],["tire","Tire pressure"]];
 function __advReview(t,e){const n=t.review||{};let o=n.verdict||null;const r=new Set(n.tags||[]),pc=Object.assign({},n.perChange||{}),wd=(n.wouldDo||[]).map(x=>Object.assign({},x)),
 V=[{value:"agree",label:"Agree"},{value:"partly",label:"Partly"},{value:"disagree",label:"Disagree"}],
 s=i("textarea",{rows:"3",maxlength:"600",placeholder:"What it got right or missed","aria-label":"Note"});s.value=n.rebuttal||"";
 const a=i("div",{class:"advchips"});for(const g of gi){const b=i("button",{type:"button",class:"advchip","aria-pressed":String(r.has(g))},g);b.addEventListener("click",()=>{r.has(g)?r.delete(g):r.add(g),b.setAttribute("aria-pressed",String(r.has(g)))}),a.append(b)}
-const chs=t.output.changes||[],per=chs.length?i("div",{class:"advrv"},i("div",{class:"ihead"},"Each change"),...chs.map(c=>i("div",{class:"advrvi"},i("div",{class:"advrvt"},(c.linked?"+ ":"")+Va.changeLine(t,c)),i("div",{class:"advseg"},l.seg(V,pc[c.id]||null,v=>{pc[c.id]=v}))))):null,
+const chs=t.output.changes||[],per=chs.length?i("div",{class:"advrv"},i("div",{class:"ihead"},"Each change"),...chs.map(c=>i("div",{class:"advrvi"},i("div",{class:"advrvt"},__advEnd(c)?i("span",{class:"tag advend"},__advEnd(c)):null,(c.linked?"+ ":"")+Va.changeLine(t,c)),i("div",{class:"advseg"},l.seg(V,pc[c.id]||null,v=>{pc[c.id]=v}))))):null,
 wb=i("div"),lab=(L,k)=>(L.find(x=>x[0]===k)||[0,k])[1],ENDS=[["front","Fork"],["rear","Shock"]],DIRS=[["1","More"],["-1","Less"]],
 draw=()=>{wb.textContent="";wd.forEach((w,k)=>{wb.append(l.list([{t:"End",v:lab(ENDS,w.end),onclick:()=>li("End",ENDS,w.end,x=>{x&&(w.end=x),draw()})},{t:"Adjuster",v:lab(__advADJ,w.adjuster),onclick:()=>li("Adjuster",__advADJ,w.adjuster,x=>{x&&(w.adjuster=x),draw()})},{t:"Direction",v:lab(DIRS,String(w.dir)),onclick:()=>li("Direction",DIRS,String(w.dir),x=>{x&&(w.dir=+x),draw()})},{t:"Remove",danger:!0,chev:!1,onclick:()=>{wd.splice(k,1),draw()}}],{head:wd.length>1?"Instead "+(k+1):null}))});
 wb.append(l.list([{t:wd.length?"Add another":"Add what I’d do instead",cls:"accent",chev:!1,onclick:()=>{wd.push({end:"front",adjuster:"LSR",dir:1}),draw()}}]))};draw();
@@ -9249,10 +9312,10 @@ l.sheet({title:"Review",cls:"advsh",done:"Save",body:[i("div",{class:"ihead"},"O
 onDone:()=>{o&&(t.review={verdict:o,tags:[...r],rebuttal:s.value.trim(),perChange:pc,wouldDo:wd.map(w=>({end:w.end,adjuster:w.adjuster,dir:w.dir>0?1:-1})),flags:n.flags||{},reviewer:(Wa().reviewer||"").trim()||null,at:(new Date).toISOString()},Xa(t),e&&e())}})}
 function __advBal(){const B=t("balAdv");if(!B)return;B.textContent="";if(!Va)return;const R=Mi(),rec=R&&ei(R.runId),b=rec&&rec.card&&rec.card.balance;
 if(!b||!b.overall&&!(b.lines||[]).length){R&&qa()&&B.append(l.list([{t:"Get setup advice to compare the two ends",cls:"wrap advnone",onclick:()=>ui(R)}]));return}
-const top=[{t:b.overall,static:!0,cls:"wrap"}].concat((b.insights||[]).map(x=>({t:x&&x.text||x,static:!0,cls:"wrap"}))).filter(x=>x.t);
+const _ins=(b.insights||[]).map(x=>x&&x.text||x).filter(x=>x&&"string"==typeof x),top=(b.overall?[{t:b.overall,s:_ins.join("\n")||null,static:!0,cls:"wrap advmain"}]:_ins.map(x=>({t:x,static:!0,cls:"wrap"}))).filter(x=>x.t);
 top.length&&B.append(l.list(top));
 const L=(b.lines||[]).filter(x=>x&&x.text).map(x=>({dot:m(x.off?"--warn":"ok"===x.status?"--good":"--sMuted"),t:x.text,s:x.meaning||null,static:!0,cls:"wrap"}));
-L.length&&B.append(l.more("Each comparison",l.list(L),{open:!1}))}
+L.length&&B.append(l.more("Each comparison",l.list(L),{open:!1,cls:"advdet"}))}
 const gi=["Right call","Right idea, too much","Right idea, too little","Wrong direction","Wrong end","Missed the real cause","Bad data","The trail, not the setup"];let bi="",wi="";const yi=new Set;function Mi(){const t=M;if(!t||!mo||!mo.one||ce(t))return null;const e=g.find(t=>t.id===mo.id);return e?ti(e,t,t.time[0],t.time[t.rows-1]):null}function ki(){try{__advBal()}catch(e){console.warn("advice balance:",e)}const e=t("anAdvice");if(!e)return
 ;e.textContent="";const n=Mi();if(!n||!Va)return void e.classList.add("hidden");if(e.classList.remove("hidden"),!qa())return void e.append(l.list([ai()]));bi!==n.runId&&(bi=n.runId,wi="");const o=ni(n.r),r=ei(n.runId);let s;s=o?{t:"How did it feel?",s:"You tried "+(o.applied.text||Va.headline(o)),onclick:()=>fi(o,n)}:r?{t:"Setup advice",s:Va.headline(r),onclick:()=>ui(n)}:{t:"Get setup advice",
 s:wi||"Tell it how the run felt",onclick:()=>ui(n)},e.append(l.list([l.row(Object.assign({cls:"wrap"},s))])),!Wa().auto||r||yi.has(n.runId)||(yi.add(n.runId),ri(n,null).then(()=>{bi===n.runId&&ki()},t=>{wi=si(t),bi===n.runId&&ki()}))}function vi(){const e=t("susGrp"),n=H(rt);if(!e||!n)return;const o=n.sus||{};e.textContent="";const r=(t,e)=>{const o=D(),r=o.find(t=>t.id===n.id)
@@ -9446,10 +9509,10 @@ po={id:e,window:[n,o],label:s||""},t("anRide").value=e,t("trimStart").value=(Mat
 Ro().then(e=>(e&&o&&(Ho(o),R(t("anTabs").closest(".card")||t("anTabs"))),e))),openCompare(t,e,n,r,s,a){b=t,w=n,o.set("selA",b),o.set("selB",w),Ae(),Ce(),Ee={A:e,B:r,label:s},Le(),Ml="",Yl="",P("compare",{from:F[N]||null}),a&&ys.includes(a)&&As(a),fs()}},window.SA_APP.libSoon=function(){clearTimeout(Me),Me=setTimeout(()=>{g.map(we).join("|")!==ye&&Ae()},400)},
 window.SA_APP.adviceForRun=function(t,e,n,o,r){return window.SA_APP.openAnalyze(t,e,n,null,o,r).then(t=>{if(!t)return;const e=Mi();e&&setTimeout(()=>ui(e),150)})},window.SA_APP.adviceOn=()=>qa();try{!function e(){const n=t("advSet");if(!n||!Va)return;const r=Wa();n.textContent="";const s=i("input",{id:"advUrl",type:"url",inputmode:"url",autocapitalize:"none",autocorrect:"off",spellcheck:"false",
 placeholder:"https://",value:r.url||""}),a=i("input",{id:"advToken",type:"password",autocapitalize:"none",autocorrect:"off",spellcheck:"false",autocomplete:"off",placeholder:"Optional",value:r.token||""}),c=i("div",{id:"advMsg",class:"msg",role:"status"});if(n.append(i("div",{class:"ihead"},"Setup advice"),l.list([i("li",null,i("label",{class:"irow fld txtf"},i("span",{class:"tx"},i("span",{
-class:"t"},"Advisor")),s)),i("li",null,i("label",{class:"irow fld txtf"},i("span",{class:"tx"},i("span",{class:"t"},"Token")),a))]),i("div",{class:"setbtns"},l.btn("Save & check",{onclick:()=>{const n=Object.assign(Wa(),{url:s.value.trim().replace(/\/+$/,""),token:a.value.trim()});if(n.url&&!/^https?:\/\//i.test(n.url)&&(n.url="https://"+n.url),o.set("adv",n),$a=null,
+class:"t"},"Advisor")),s)),i("li",null,i("label",{class:"irow fld txtf"},i("span",{class:"tx"},i("span",{class:"t"},"Token")),a))]),i("div",{class:"setbtns"},l.btn("Save & check",{onclick:()=>{const n=Object.assign(Wa(),{url:s.value.trim().replace(/\/+$/,"")||"https://shoqiq-tuning.vesselbicycles.workers.dev",token:a.value.trim()});if(n.url&&!/^https?:\/\//i.test(n.url)&&(n.url="https://"+n.url),o.set("adv",n),$a=null,
 !n.url)return c.className="msg",c.textContent="Saved. No advisor.",e(),void ki();c.className="msg busy",c.textContent="Checking…",Ya("/log",null,"GET").then(t=>($a=Array.isArray(t),t),t=>{if(/no RECS/.test(t.message))return $a=!1,null;throw t}).then(n=>{e();const o=t("advMsg");o&&(o.className="msg ok",
-o.textContent=Array.isArray(n)?"Connected · advice log in the cloud":"Connected · advice log stays on this phone"),ki()},n=>{e();const o=t("advMsg");o&&(o.className="msg err",o.textContent="Saved. "+n.message.charAt(0).toUpperCase()+n.message.slice(1))})}})),c),!r.url)return void n.append(i("div",{class:"ifoot wrap"},"The advisor’s address, from whoever set it up."));n.append(l.list([{
-t:"Check the setup after every ride",sw:{checked:!!r.auto,onchange:t=>{o.set("adv",Object.assign(Wa(),{auto:t}))}}}]));{const rv=i("input",{id:"advReviewer",type:"text",maxlength:"60",autocomplete:"name",placeholder:"Optional",value:r.reviewer||""});rv.addEventListener("change",()=>{o.set("adv",Object.assign(Wa(),{reviewer:rv.value.trim()}))}),n.append(l.list([i("li",null,i("label",{class:"irow fld txtf"},i("span",{class:"tx"},i("span",{class:"t"},"Reviewer name")),rv))],{foot:"Added to your reviews of the advice."}))}const u=Va.GOALS,f=(t,n)=>({t:n,v:Va.optText(t,r[t]),onclick:()=>((t,n,s)=>li(n,s,r[t]||null,n=>{const r=Wa();n?r[t]=n:delete r[t],o.set("adv",r),e()},"Not set"))(t,n,u[t])})
+o.textContent=Array.isArray(n)?"Connected · advice log in the cloud":"Connected · advice log stays on this phone"),ki()},n=>{e();const o=t("advMsg");o&&(o.className="msg err",o.textContent="Saved. "+n.message.charAt(0).toUpperCase()+n.message.slice(1))})}})),c),!r.url)n.append(i("div",{class:"ifoot wrap"},"The advisor’s address, from whoever set it up."));else n.append(l.list([{
+t:"Check the setup after every ride",sw:{checked:!!r.auto,onchange:t=>{o.set("adv",Object.assign(Wa(),{auto:t}))}}}]));{const rv=i("input",{id:"advReviewer",type:"text",maxlength:"60",autocomplete:"name",placeholder:"Optional",value:r.reviewer||""});rv.addEventListener("change",()=>{o.set("adv",Object.assign(Wa(),{reviewer:rv.value.trim()}))}),n.append(l.list([i("li",null,i("label",{class:"irow fld txtf"},i("span",{class:"tx"},i("span",{class:"t"},"Reviewer name")),rv))],{foot:"Added to your reviews of the advice."}))}if(!r.url)return;const u=Va.GOALS,f=(t,n)=>({t:n,v:Va.optText(t,r[t]),onclick:()=>((t,n,s)=>li(n,s,r[t]||null,n=>{const r=Wa();n?r[t]=n:delete r[t],o.set("adv",r),e()},"Not set"))(t,n,u[t])})
 ;n.append(l.list([f("goal","Ride feel"),f("bars","Front height"),f("skill","Skill"),f("tag","Usual trails"),f("steep","Steepness"),f("bo","Bottom-outs")],{head:"Your riding",foot:"A trail can have its own, from its advice."}))}()}catch(e){console.warn("advice settings:",e)}window.SA_APP.sagCheck=t=>pe(t)||null,window.SA_APP.sagLine=me,window.SA_APP.analyzeRide=t=>{const e=g.find(e=>e.id===t)
 ;e&&ve(e)},window.SA_APP.pageBar=pc;window.SA_APP.chart={layout:t=>Wn("string"==typeof t?{y:t}:t),rev:ar,range:ir,trace:oo,cfg:Hn,zoom:t=>{nr(t),rr(!0)},showZoomReset:rr,sync:or};try{Ho(Io),As(Ms)}catch(e){console.warn("tabs:",e)}if(window.SegUI)try{window.SegUI.init(window.SA_APP)}catch(e){console.warn("Trails:",e)}try{"https:"===location.protocol&&window.isSecureContext&&navigator.serviceWorker&&navigator.serviceWorker.register("push-sw.js",{scope:"./"}).then(()=>navigator.serviceWorker.ready).then(()=>{const e=t("offlineState")
 ;e&&(e.textContent="Analyzer "+(t("appVer")?t("appVer").textContent:"")+" is saved on this device: it opens, with your rides, even with no signal.")}).catch(()=>{})}catch(e){}try{const t=new URL("./",location.href).href;navigator.serviceWorker&&navigator.serviceWorker.getRegistrations&&navigator.serviceWorker.getRegistrations().then(e=>e.forEach(e=>{const n=e.active||e.waiting||e.installing
