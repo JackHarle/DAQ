@@ -6420,7 +6420,7 @@ details.plainmore[open] > summary:after {
 #momList li.advwhy details.more > .ilist > li > .irow {
   padding-left: 0;
 }
-/* v2026.12.07d advice card: same grouped-list look as Settings / Pick a ride */
+/* v2026.12.07f advice card: same grouped-list look as Settings / Pick a ride */
 :is(.advres,#balAdv) .igroup > .ilist,
 :is(.advres,#balAdv) > .ilist,
 .advres details.advdet > .igroup > .ilist,
@@ -7148,7 +7148,7 @@ details.plainmore[open] > summary:after {
     <div id="advSet" class="setgrp" style="scroll-margin-top:110px"></div>
     <div class="ihead">About</div>
     <ul class="ilist">
-      <li><div class="irow static"><span class="tx"><span class="t">Version</span></span><span class="v" id="appVer">v2026.12.07d</span></div></li>
+      <li><div class="irow static"><span class="tx"><span class="t">Version</span></span><span class="v" id="appVer">v2026.12.08a</span></div></li>
       <li><div class="irow static wrap"><span class="tx"><span class="t">Offline</span><span class="s" id="offlineState"></span></span></div></li>
     </ul>
     </div>
@@ -7533,7 +7533,7 @@ try{
       if (type === "noseHeavy") why.push("The extra rotation came later in the flight: the front was pushed down.");
       if (type === "noseUp") why.push("The rear likely landed first.");
       const lip = potOn.rear && res.rearVel ? peakIn(res.rearVel, t0 - 0.25, t0 + 0.02, -1) : NaN;
-      if (ok(lip) && ok(usual) && usual > 0) { const r = lip / usual; why.push("Rear rebound at the lip: " + Math.round(lip) + " mm/s (" + r.toFixed(1) + "× this ride’s usual fast rebound)." + (type === "buck" && r >= 1.3 ? " Try a little slower rear rebound." : "")); }
+      if (ok(lip) && ok(usual) && usual > 0) { const r = lip / usual; why.push("Rear rebound at the lip: " + Math.round(lip) + " mm/s (" + r.toFixed(1) + "× this ride’s 95th pct rebound velocity)." + (type === "buck" && r >= 1.3 ? " Try a little slower rear rebound." : "")); }
       const first = (arr) => { if (!arr) return NaN; for (let i = J.i1; i < n && t[i] <= t1 + 0.3; i++) if (arr[i] > 250) return t[i]; return NaN; };
       const lf = potOn.front ? first(res.frontVel) : NaN, lr = potOn.rear ? first(res.rearVel) : NaN;
       if (ok(lf) && ok(lr)) { const d = Math.round((lr - lf) * 1000); why.push(Math.abs(d) < 20 ? "Landed on both wheels together." : d > 0 ? "Front wheel landed " + d + " ms first." : "Rear wheel landed " + -d + " ms first."); }
@@ -7660,8 +7660,8 @@ const d=t[t.length-1],p=n[r+1],m=Math.min(f-1,p?p.i0:E(s,d.peak_time+1.5));let g
 }).filter(isFinite),N=F.length?F.reduce((t,e)=>t+e,0)/F.length:NaN,P=Math.max(e.peak_position,...t.map(t=>t.peak_position)),T=n.slice(Math.max(0,o-6),o-1).filter(t=>t.start_time>=y-3),B=T.length?T.reduce((t,e)=>t+e.vel,0)/T.length:NaN,R=k(t=>t.vel);let C=NaN,O=NaN;if(l){let t=0,n=0,o=-Infinity;for(let r=e.i0;r<=g;r++)t+=l[r],n++,l[r]>o&&(o=l[r]);C=n?t/n:NaN,O=o}
 const L=k(t=>t.E),I=new Set(["Initial"]);for(let w=1;w<t.length;w++){const e=t[w].floor-t[w-1].floor;I.add(e>u.ratchetDelta?"Progressive Ratcheting":Math.abs(e)<u.stuckThreshold?"Stuck Deep":"Mixed")}
 const j=t=>Math.max(0,Math.min(1,t)),_=M-y,z=Math.min(100,Math.round(35*j(v/(.25*c))+x/t.length*20+15*j((t.length-2)/6)+15*j((P/c-.6)/.35)+15*j(_/2))),G=isFinite(N)&&N<.7?"Rebound slow":"Hits too close",D=t=>Math.round(t),H=[D(t.length)+" hits in a row each started "+D(v)+" mm (up to "+D(S)+") deeper than "+(l?"the load explains (expected "+D(L)+" mm at "+(isFinite(C)?C.toFixed(1):"1")+" g)":"the typical riding position ("+D(L)+" mm)")+"."]
-;return H.push(x+" of "+t.length+" came before rebound could get back at this ride’s usual rebound speed"+(isFinite(N)?"; rebound ran at "+D(100*N)+"% of that speed between hits":"")+"."),
-H.push("Rebound slow"===G?"Likely cause: rebound too slow for these hits (it ran well under its usual speed). Try less rebound damping.":"Likely cause: hits too close together for the rebound to recover, even at its usual speed. Less rebound damping or more support (spring, compression) helps."),
+;return H.push(x+" of "+t.length+" came before rebound could get back at this ride’s average rebound speed"+(isFinite(N)?"; rebound ran at "+D(100*N)+"% of that speed between hits":"")+"."),
+H.push("Rebound slow"===G?"Likely cause: rebound too slow for these hits (it ran well under its average speed). Try less rebound damping.":"Likely cause: hits too close together for the rebound to recover, even at its usual speed. Less rebound damping or more support (spring, compression) helps."),
 H.push("Compression speed of the hits: "+D(R)+" mm/s while packed"+(isFinite(B)?", "+D(B)+" mm/s in the 3 s before"+(R<.75*B?" (lower: deeper in the stroke, the spring is stiffer and absorbs less)":""):"")+"."),{hit_count:t.length,start_time:y,end_time:M,duration:_,baseline_used:L,max_depth:P,max_start_depth:Math.max(...t.map(t=>t.floor)),depth_above_baseline:v,excess_mean:v,excess_max:S,
 deficit_hits:x,rebound_ratio:N,cause:G,comp_vel_before:B,comp_vel_during:R,load_g:C,load_g_peak:O,phases_present:[...I],severity:z,category:w(z),why:H}}function j(t,e,n,o){const r={verdict:"unsure",front:0,rear:0,lag:null};if(!o||!o.front||!o.rear||t.length<200)return r;const s=t[t.length-1]-t[0],a=Math.floor(100*s);if(a<600)return r;const i=new Float32Array(a),l=new Float32Array(a)
 ;for(let b=0,w=0;b<a;b++){const o=t[0]+b/100;for(;w<t.length-1&&t[w+1]<=o;)w++;i[b]=Math.max(0,e[w]),l[b]=Math.max(0,n[w])}const c=t=>{const e=Array.from(t).filter(t=>t>0).sort((t,e)=>t-e);return e.length?e[Math.floor(.9*e.length)]:0},u=c(i),f=c(l);if(u<150||f<150)return r;const h=300,d=Math.round(5),p=Math.round(50),m=[];for(let b=p;b+h+p<a;b+=h){let t=0,e=0;for(let r=b;r<b+h;r++)i[r]>u&&t++,
@@ -7822,7 +7822,7 @@ qPots:null,qImu:null,dis:null,act:new Float32Array(M),r:new Float32Array(M),rn:n
 ;x.every(t=>0===t)&&(c.notes.push("No sensor matched well between the rides. The rides may not cover the same trail."),x.fill(1)),b.forEach((t,e)=>{c.channels[e].weight=x[e]});const A=k.filter(t=>x[t]>0);let F=A.filter(t=>"pots"===b[t].group),N=A.filter(t=>"imu"===b[t].group),P=["Pots","IMU"];if(!N.length){const t=A.filter(t=>"front"===b[t].key),e=A.filter(t=>"rear"===b[t].key)
 ;t.length&&e.length?(F=t,N=e,P=["Front pot","Rear pot"]):(F=[],N=[])}const T=Y(w,A,x,a),B=F.length&&N.length?Y(w,F,x,a):null,R=F.length&&N.length?Y(w,N,x,a):null;c.groups=B?P:null,c.map=T.map,c.maps={all:T.map,g1:B?B.map:null,g2:R?R.map:null},c.fine={rate:T.rate,edgeFraction:Math.max(T.edge1,T.edge2||0),cells:T.cells,band:a.alignBand||2.5},
 c.fine.edgeFraction>.05&&c.notes.push(Math.round(100*c.fine.edgeFraction)+"% of the ride reached the limit of the sensor search window. Widen it (Line-up options → Expert settings) if the rides may be further apart."),
-"Front pot"===P[0]&&c.notes.push(b.some(t=>"imu"===t.group)?"The motion sensors did not match between the rides, so the timing cross-check is weaker than usual.":"No motion sensor (IMU) data, so the timing cross-check is weaker than usual."),B||c.notes.push("Only one sensor matched between the rides, so the timing could not be cross-checked. Treat line and speed calls with care."),
+"Front pot"===P[0]&&c.notes.push(b.some(t=>"imu"===t.group)?"The motion sensors did not match between the rides, so the timing cross-check is weaker than normal.":"No motion sensor (IMU) data, so the timing cross-check is weaker than normal."),B||c.notes.push("Only one sensor matched between the rides, so the timing could not be cross-checked. Treat line and speed calls with care."),
 b.forEach((t,e)=>{const n=c.channels[e];n.rCoarse=J(S,e,l.map,f,5).median,n.rFused=J(S,e,T.map,f,5).median,n.rHeld=B?F.includes(e)?J(S,e,R.map,f,5).median:N.includes(e)?J(S,e,B.map,f,5).median:NaN:NaN});const C=$(w,T.rate,Math.min(10,.4*T.rate)),E=Q(w,C,A,x,T.map,y,1),O=B?Q(w,C,F,x,T.map,y,1,!0):null,L=R?Q(w,C,N,x,T.map,y,1,!0):null,I=t=>{const e=[],n=[];for(let o=0;o<M;o++){
 const r=f+o*y,a=t.lag[o],i=s(T.map,r);isFinite(a)&&isFinite(i)&&t.rBest[o]>.3&&(e.push(r),n.push(i+a))}return e.length>=2?{a:Float64Array.from(e),b:Float64Array.from(n)}:null};if(O&&L){const t=I(O),e=I(L);c.maps.g1=t,c.maps.g2=e,b.forEach((n,o)=>{c.channels[o].rHeld=F.includes(o)&&e?J(S,o,e,f,5).median:N.includes(o)&&t?J(S,o,t,f,5).median:NaN})}
 const j=new Float32Array(M),_=Math.floor(20*(p-f))+1,z=new Float64Array(_);for(let n=0;n<_;n++)z[n]=s(T.map,f+n/20);const G=(t,e)=>{const n=t-e,o=t+e;if(n<0||o>=_)return NaN;const r=z[o]-z[n];return r>0?Math.log(20*r/(2*e)):NaN};for(let n=0;n<M;n++){const t=Math.round(n*y*20);let e=0,o=0;for(let n=t-30;n<=t+30;n+=2){const t=G(n,5)-G(n,30);isFinite(t)&&(e+=t*t,o++)}j[n]=o?Math.sqrt(e/o):0}
@@ -7863,7 +7863,7 @@ T.hitsAll&&T.lineReasons.push(T.hitsBoth+" of "+T.hitsAll+" hits found in both")
 ;if(n.n>=4&&R[e]<.05&&Math.abs(n.mean)>=2&&(t.pitchDiff=n.mean,
 t.drivers.unshift(n.mean>0?"B rode more nose-down here than elsewhere (fork "+n.mean.toFixed(0)+"% of travel deeper relative to the shock): harder braking or weight further forward":"B rode less nose-down here than elsewhere (fork "+(-n.mean).toFixed(0)+"% of travel shallower relative to the shock): less braking or weight further back")),o.n>=4&&C[e]<.05&&Math.abs(o.mean)>=.05){
 t.hitSpeedPct=100*(Math.exp(o.mean)-1);const e=t.gain<0,n=t.hitSpeedPct>0
-;t.drivers.push("B hit the same bumps "+Math.abs(t.hitSpeedPct).toFixed(0)+"% "+(n?"harder":"softer")+" than its usual difference to A (peak compression speed, "+o.n+" hits)"+(t.sig&&e===n?n?", consistent with carrying more speed into them":", consistent with less speed into them":t.sig?n?" even though B was slower here: body position or line within the trail":" while B was faster: smoother through them (unweighting or body position)":""))
+;t.drivers.push("B hit the same bumps "+Math.abs(t.hitSpeedPct).toFixed(0)+"% "+(n?"harder":"softer")+" than its normal gap to A (peak compression speed, "+o.n+" hits)"+(t.sig&&e===n?n?", consistent with carrying more speed into them":", consistent with less speed into them":t.sig?n?" even though B was slower here: body position or line within the trail":" while B was faster: smoother through them (unweighting or body position)":""))
 }delete t.blocks,delete t.hitLr});const E=[];P.n>=8&&P.p<.01&&Math.abs(F)>=2&&E.push("Through the whole run B’s fork sat "+Math.abs(F).toFixed(0)+"% of travel "+(F>0?"deeper":"shallower")+" relative to the shock than A’s: a setup / sag difference rather than braking, so it is taken out before judging each sector.");for(const n of["front","rear"]){const t=w(A[n]),e=N[n]
 ;t.n>=8&&t.p<.01&&Math.abs(e)>=.05&&E.push("Across all paired "+n+" hits B’s peak compression speed was "+Math.abs(100*(Math.exp(e)-1)).toFixed(0)+"% "+(e>0?"higher":"lower")+" than A’s (setup, or speed over the whole run); sectors are judged against that.")}const O=b(S.map(t=>t.p));S.forEach((t,e)=>{t.q=O[e],t.sig=t.q<(c.alpha||.05)
 ;const n=t.gain<0?"B":"A",o=Math.abs(t.gain<0?t.pct:100*(t.tb/t.ta-1)).toFixed(1),r={same:"same line",different:"different line",partial:"line partly differs",unknown:"smooth section, line can’t be checked by the sensors"}[t.line];t.sig?(t.verdict="same"===t.line?"faster-same":"different"===t.line?"faster-different":"partial"===t.line?"faster-partial":"faster-unknown",
@@ -8315,7 +8315,7 @@ onclick:()=>{let t=null;t=i.sheet({title:"Pick a day",body:i.list(r.slice(0,30).
 ;const H=function(t,e,o){const r=[],s=t=>SEG.ranked(t)&&!Ut(t),a=o.filter(t=>s(t)&&(()=>{const e=g.filter(e=>s(e)&&e.segId===t.segId&&e.rider===t.rider&&N(e)<N(t));return e.length&&t.time<Math.min(...e.map(t=>t.time))-.05})());a.length?r.push(n.plural(a.length,"personal best")+": "+a.map(t=>{const e=p.find(e=>e.id===t.segId);return(e?e.name:"?")+" "+j(t.time)
 }).join(", ")):o.length&&r.push(n.plural(o.length,"timed run")+" on "+n.plural(new Set(o.map(t=>t.segId)).size,"trail")+".");for(const n of new Set(o.map(t=>t.segId))){const e=p.find(t=>t.id===n);if(!e)continue;const s=o.filter(t=>t.segId===n&&t.stats),a=g.filter(e=>e.segId===n&&e.rider===t.rider&&e.stats&&!o.includes(e));if(!s.length||a.length<2)continue
 ;const i=(t,e)=>t.reduce((t,n)=>t+(e(n.stats)??NaN),0)/t.length,l=i(s,t=>t.travelR)-i(a,t=>t.travelR),c=i(s,t=>t.travelF)-i(a,t=>t.travelF),u=i(s,t=>t.bottomF+t.bottomR)-i(a,t=>t.bottomF+t.bottomR)
-;(Math.abs(l)>=5||Math.abs(c)>=5)&&r.push(e.name+": "+(Math.abs(l)>=Math.abs(c)?"rear":"front")+" used "+Math.abs(Math.round(Math.abs(l)>=Math.abs(c)?l:c))+"% "+((Math.abs(l)>=Math.abs(c)?l:c)>0?"more":"less")+" travel than your usual"+(Math.abs(u)>=1?", "+(u>0?"+":"")+u.toFixed(1)+" bottom-outs per run":"")+".")}const i=p.filter(e=>e.auto&&t.rides.some(t=>t.key===e.ref.rideKey))
+;(Math.abs(l)>=5||Math.abs(c)>=5)&&r.push(e.name+": "+(Math.abs(l)>=Math.abs(c)?"rear":"front")+" used "+Math.abs(Math.round(Math.abs(l)>=Math.abs(c)?l:c))+"% "+((Math.abs(l)>=Math.abs(c)?l:c)>0?"more":"less")+" travel than your average"+(Math.abs(u)>=1?", "+(u>0?"+":"")+u.toFixed(1)+" bottom-outs per run":"")+".")}const i=p.filter(e=>e.auto&&t.rides.some(t=>t.key===e.ref.rideKey))
 ;return i.length&&r.push("New trail"+(i.length>1?"s":"")+" from runs you repeated: "+i.map(t=>t.name).join(", ")+" (rename in Trails)."),r}(s,0,M).filter(t=>!/personal best|timed run|travel|bottom|packing|packed/i.test(t));n.libSoon&&n.libSoon(),Promise.all(L).then(t=>{if(a!==Ht)return;const e=function(t,e,o,r){const s=[],a=t=>SEG.ranked(t)&&!Ut(t),i=r.filter(t=>a(t)&&(()=>{
 const e=g.filter(e=>a(e)&&e.segId===t.segId&&e.rider===t.rider&&N(e)<N(t));return e.length&&t.time<Math.min(...e.map(t=>t.time))-.05})());i.length&&s.push(["good",n.plural(i.length,"personal best")+": "+i.map(t=>{const e=p.find(e=>e.id===t.segId);return(e?e.name:"?")+" "+j(t.time)}).join(", ")+"."]);const l=s.filter(t=>"warn"===t[0])
 ;return s.filter(t=>"warn"!==t[0]).slice(0,Math.max(1,4-l.length)).concat(l).slice(0,Math.max(4,l.length))}(0,0,0,M);b&&e.push(["warn",b]),R.textContent="";const o=([t,e,n])=>{return i.row({dot:(o=t,"good"===o?"var(--good)":"warn"===o?"var(--warn)":"bad"===o?"var(--crit)":"var(--sMuted)"),t:e,static:!n,onclick:n?n[1]:null,cls:"wrap"});var o}
@@ -8651,8 +8651,8 @@ v:n.value?n.value(t):a(t),check:!0,checked:!!n.checked(t),onclick:()=>n.onPick(t
 ;if(!t.length)return;de=!0;let n=!1;const r=()=>{const s=t.shift();if(!s){de=!1;for(const t of Object.keys(he))g.some(e=>e.key===t)||delete he[t];if(o.set("sagChk",he),n){Ae(),Ne();try{window.SegUI&&window.SegUI.renderReport&&window.SegUI.renderReport()}catch(e){console.warn(e)}}return be()}Store.get(s.id).then(t=>{if(!t)return
 ;const e=SA.analyze(SA.parseCSV(t.text),nt(s.id)),o=ce(e)?e.sag:null,r={sig:fe(s.id)};o?(n=!0,o.front&&(r.f={mm:o.front.mm,pct:o.front.pct}),o.rear&&(r.r={mm:o.rear.mm,pct:o.rear.pct,shockMm:o.rear.shockMm,shockPct:o.rear.shockPct})):he[s.key]&&(he[s.key].f||he[s.key].r)&&(n=!0),he[s.key]=r}).catch(t=>console.warn("sag check:",t)).then(()=>setTimeout(r,0))};r()}function we(t){const e=pe(t)
 ;if(e)return me(e);const n=window.SegUI&&window.SegUI.trailNames?window.SegUI.trailNames(t):[],o=window.SegUI&&window.SegUI.runCount?window.SegUI.runCount(t):null;return[n.length?n.slice(0,2).join(" + ")+(n.length>2?" +"+(n.length-2):""):null,null!=o?Rn(o,"run"):null,isFinite(t.duration)?Oo(t.duration):null].filter(Boolean).join(" · ")}let ye="",Me=0;const ke=(t,e)=>{"A"===e?(b=t.id,
-w===t.id&&(w=null)):(w=t.id,b===t.id&&(b=null)),Oe(),o.set("selA",b),o.set("selB",w),Ae(),Ce()},ve=e=>{po=null,t("anRide").value=e.id,t("anPart").dataset.ride="",t("trimStart").value=0,t("trimEnd").value="",t("anPart").value="desc",P("analyze",{from:"Rides"}),Ro()};function Se(t){const e=et(t);l.actions(Yt(t)+" · "+ie(t),[{label:"Analyze",onclick:()=>ve(t)},t.summary?{label:"Quick look",
-onclick:()=>Qe(t.summary,t.name,t.id)}:null,{label:t.id===b?"Use as A ✓":"Use as A",onclick:()=>ke(t,"A")},{label:t.id===w?"Use as B ✓":"Use as B",onclick:()=>ke(t,"B")},{label:"Setup",sub:vt(kt(t)),onclick:()=>Bt(t)},{label:"Bike",sub:e.bike.name+("default"===e.how&&D().length>1?" (not chosen yet)":""),onclick:()=>ft(t)},{label:"Delete",danger:!0,onclick:()=>function(t){
+w===t.id&&(w=null)):(w=t.id,b===t.id&&(b=null)),Oe(),o.set("selA",b),o.set("selB",w),Ae(),Ce()},ve=e=>{po=null,t("anRide").value=e.id,t("anPart").dataset.ride="",t("trimStart").value=0,t("trimEnd").value="",t("anPart").value="desc",P("analyze",{from:"Rides"}),Ro()};function rideCsvSave(ride){const fname=(/\.csv$/i.test(ride.name||"")?ride.name:(ride.name||"ride")+".csv").replace(/[\\/:*?"<>|]+/g,"_"),stat=i("div",{class:"ifoot wrap",role:"status"},"Preparing "+fname+"…"),box=i("div",{class:"row csvbtns"});let url=null,gone=!1;l.sheet({title:"Download CSV",body:[l.list([l.row({t:fname,s:"The logger file as imported: same header, columns and rows. It opens in Excel and can be imported again.",static:!0,cls:"wrap"})]),stat,box],onClose:()=>{gone=!0,url&&setTimeout(()=>URL.revokeObjectURL(url),6e4)}});Store.get(ride.id).then(rec=>{if(!rec||"string"!=typeof rec.text||!rec.text)throw new Error("The original file of this ride is not on this device.");const txt=rec.text,parts=[],CH=4194304;let at=0;return new Promise(done=>{const step=()=>{if(gone)return done(null);const to=Math.min(txt.length,at+CH);parts.push(txt.slice(at,to)),at=to,stat.textContent="Preparing "+fname+"… "+Math.round(100*at/txt.length)+" %",at<txt.length?setTimeout(step,0):done(new Blob(parts,{type:"text/csv"}))};step()})}).then(blob=>{if(!blob||gone)return;url=URL.createObjectURL(blob);let file=null;try{file=new File([blob],fname,{type:"text/csv"})}catch(e){}box.append(i("a",{class:"btn primary",href:url,download:fname,"data-csv":"download"},"Download"));let share=!1;try{share=!!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}share&&box.append(l.btn("Save to Files or share…",{onclick:()=>navigator.share({files:[file],title:fname}).catch(()=>{})}));stat.textContent=(blob.size/1048576).toFixed(1)+" MB ready."+(share?" On iPhone, Save to Files keeps the whole file in Files.":"")}).catch(e=>{stat.textContent=e.message})}function Se(t){const e=et(t);l.actions(Yt(t)+" · "+ie(t),[{label:"Analyze",onclick:()=>ve(t)},t.summary?{label:"Quick look",
+onclick:()=>Qe(t.summary,t.name,t.id)}:null,{label:t.id===b?"Use as A ✓":"Use as A",onclick:()=>ke(t,"A")},{label:t.id===w?"Use as B ✓":"Use as B",onclick:()=>ke(t,"B")},{label:"Setup",sub:vt(kt(t)),onclick:()=>Bt(t)},{label:"Bike",sub:e.bike.name+("default"===e.how&&D().length>1?" (not chosen yet)":""),onclick:()=>ft(t)},{label:"Download CSV",sub:"Original logger file",onclick:()=>rideCsvSave(t)},{label:"Delete",danger:!0,onclick:()=>function(t){
 const e=Ut(t),n=!(!e||!sn()||!t.cloud&&"logger"!==t.source);if(!confirm("Delete "+t.name+" from this phone?"+(n?"":" (The copy on the logger is not affected.)")))return
 ;(n&&confirm("Also delete "+t.name+" from the cloud?\n\nOK = delete it for every phone (the logger's SD card keeps its copy).\nCancel = only from this phone.")?ze(e,t.name).then(()=>h("cloudLine",t.name+" deleted from the cloud.","ok"),e=>h("cloudLine","Couldn’t delete "+t.name+" from the cloud ("+e.message+"). It was removed from this phone only.","err")):Promise.resolve(e?_e(e,t.name):null)).then(()=>Store.remove(t.id)).then(()=>{
 y.delete(t.id),Xt()})}(t)}])}t("libSortBtn").addEventListener("click",function(){let e=null;const n=(n,o)=>l.list([...t(n).options].map(r=>l.row({t:r.textContent,check:!0,checked:r.value===t(n).value,onclick:()=>{((e,n)=>{const o=t(e);o&&o.value!==n&&(o.value=n,o.dispatchEvent(new Event("change")))})(n,r.value),e.close(),o&&o()}}))),o=[i("div",{class:"ihead"},"Order"),n("rideSort")]
@@ -8830,7 +8830,7 @@ const e=t("anFullOnly");e.checked=So(),e.addEventListener("change",()=>{o.set("a
 t("anStatTiles"));o.textContent="";const r=le(e);if(r){o.append(l.stats(Jo(e)));const t=Yo(e);t&&o.append(l.list([t],{cls:"sagnote"}))}
 o.append(l.stats([Ko(e,"Max travel",(t,e)=>e.position.max,"mm",0,(t,n)=>c(n.position.max/$o(e,t)*100,0)+"% of travel"),Ko(e,"Dynamic sag",(t,n)=>n.position.mean/$o(e,t)*100,"%",0,(t,e)=>c(e.position.mean,0)+" mm"),Ko(e,"Bottom-outs",(t,e)=>e.strokes.compression.bottomOutCount,"",0),Ko(e,"Fastest compression",(t,e)=>e.strokes.compression.max,"mm/s",0)]));const s=t=>{
 const n=e.stats[t],o=n.position,s=n.strokes.compression,a=n.strokes.rebound,i=$o(e,t),l=t=>c(t/i*100,0)+"%",u=r?[r[t]?["Sag",c(r[t].mm,0),l(r[t].mm)]:["Sag","–"]]:[]
-;return[["Position · mm",[["Max travel",c(o.max,0),l(o.max)],...u,["Dynamic sag",c(o.mean,0),l(o.mean)],["Usual max",c(o.p95,0),l(o.p95)],["Movement spread",c(o.std,1)],["Total movement",c(o.totalMovement/1e3,1)+" m"]]],["Compression · mm/s",[["Fastest",c(s.max,0)],["Avg top speed",c(s.mean,0)],["Strokes",String(s.count)],["Average depth",c(s.depthMean,1)+" mm"],["Usual fast",c(s.p95,0)],["Bottom-outs",String(s.bottomOutCount)]]],["Rebound · mm/s",[["Fastest",c(a.max,0)],["Avg top speed",c(a.mean,0)],["Strokes",String(a.count)],["Average depth",c(a.depthMean,1)+" mm"],["Usual fast",c(a.p95,0)],["Top-outs",String(a.topOutCount)]]]]
+;return[["Position (mm)",[["Max travel",c(o.max,0),l(o.max)],...u,["Dynamic sag",c(o.mean,0),l(o.mean)],["95th pct depth",c(o.p95,0),l(o.p95)],["Std deviation","±"+c(o.std,1)],["Total travel distance",c(o.totalMovement/1e3,1)+" m"]]],["Compression (mm/s)",[["Peak velocity",c(s.max,0)],["Mean peak velocity",c(s.mean,0)],["Stroke count",String(s.count)],["Mean stroke depth",c(s.depthMean,1)+" mm"],["95th pct velocity",c(s.p95,0)],["Bottom-outs",String(s.bottomOutCount)]]],["Rebound (mm/s)",[["Peak velocity",c(a.max,0)],["Mean peak velocity",c(a.mean,0)],["Stroke count",String(a.count)],["Mean stroke length",c(a.depthMean,1)+" mm"],["95th pct velocity",c(a.p95,0)],["Top-outs",String(a.topOutCount)]]]]
 },a=t=>t?i("span",{class:"fr"},t[1],t[2]?i("small",{},t[2]):""):i("span",{class:"fr none"},"–"),u=["front","rear"].filter(t=>n[t]),f=(t,e,n,o)=>{const r=e[0].slice(n,o).map((t,o)=>{return r=t[0],s=e.map(t=>t[n+o]),i("li",{},i("div",{class:"irow static"},i("div",{class:"tx"},i("div",{class:"t"},r)),i("div",{class:"v frv"+(1===s.length?" one":"")},...s.map(a))));var r,s});if(!r.length)return null
 ;const s=i("div",{class:"ihead frhead"},i("span",{},t),2===u.length?i("span",{class:"frv"},i("span",{class:"fr"},"Front"),i("span",{class:"fr"},"Rear")):i("span",{},qo(u[0]||"front")));return i("div",{},s,i("ul",{class:"ilist"},...r))},h=t("statsFront"),d=t("statsRear");if(h.textContent="",d.textContent="",h.classList.remove("hidden"),d.classList.add("hidden"),t("anStatSide").textContent="",
 u.length){const t=u.map(s),o=t[0].map(t=>t[0]),r=e=>t.map(t=>t[e][1]);h.append(...o.map((t,e)=>f(t,r(e),0,3)));const a=o.map((t,e)=>f(t+" · more",r(e),3,99)).filter(Boolean),i=Xo(e);i.length&&a.push(l.list(i,{head:"Rear shock"})),a.length&&h.append(l.more("Show details",a));const c=["front","rear"].find(t=>!n[t]);c&&h.append(l.list([{t:qo(c)+" sensor not connected",static:!0,muted:!0}]))
@@ -9280,7 +9280,7 @@ const u=e?e.body.scrollTop:0;if(a.textContent="",!qa())return void a.append(l.li
 const n=new Set,o=i("div",{class:"advfeel"}),r=i("div",{class:"advchips",role:"group","aria-label":"How it felt"});for(const[l,c]of Va.CHIPS){const t=i("button",{type:"button",class:"advchip","aria-pressed":"false"},c);t.addEventListener("click",()=>{n.has(l)?n.delete(l):n.add(l),t.setAttribute("aria-pressed",String(n.has(l)))}),r.append(t)}const s=i("input",{type:"text",maxlength:"300",
 placeholder:"Anything else? (optional)","aria-label":"Note"}),a=l.btn(e?"Asking for advice…":"Get advice",{kind:"primary",onclick:()=>{const e={chips:[...n]};s.value.trim()&&(e.text=s.value.trim()),t(e.chips.length||e.text?e:null)}});return e&&(a.disabled=!0),o.append(i("div",{class:"ihead"},"How did it feel?"),r,l.list([i("li",null,i("label",{class:"irow fld namef"},s))]),i("div",{class:"setbtns"
 },a),i("div",{class:"ifoot"},"Nothing picked: a setup check.")),o}(e=>{n=!0,r="",c(),ri(t,e).then(()=>{n=!1,s=!1,c(),ki()},t=>{n=!1,r=si(t),c()})},n)):(a.append(ci(h,c)),a.append(l.list([l.row({t:"Ask again",s:h.feel&&h.feel.chips&&h.feel.chips.length?"Felt: "+h.feel.chips.map(t=>Va.CHIP[t]||t).join(", "):"Setup check · "+Qt(h.at),cls:"accent wrap",chev:!1,onclick:()=>{s=!0,c()}})]))),
-t.trail&&a.append(l.list(function(t,e){const n=(o.get("advTrail",{})||{})[t.id]||{},r=Qa(t.id),s=(r,s)=>li(s,Va.GOALS[r],n[r]||null,n=>{const s=o.get("advTrail",{})||{};s[t.id]=Object.assign({},s[t.id],{[r]:n||void 0}),n||delete s[t.id][r],o.set("advTrail",s),e&&e()},"Same as usual");return[{t:"Type",v:Va.optText("tag",r.tag),onclick:()=>s("tag",t.name+" · type")},{t:"Steepness",
+t.trail&&a.append(l.list(function(t,e){const n=(o.get("advTrail",{})||{})[t.id]||{},r=Qa(t.id),s=(r,s)=>li(s,Va.GOALS[r],n[r]||null,n=>{const s=o.get("advTrail",{})||{};s[t.id]=Object.assign({},s[t.id],{[r]:n||void 0}),n||delete s[t.id][r],o.set("advTrail",s),e&&e()},"Same as my normal");return[{t:"Type",v:Va.optText("tag",r.tag),onclick:()=>s("tag",t.name+" · type")},{t:"Steepness",
 v:Va.optText("steep",r.steep),onclick:()=>s("steep",t.name+" · steepness")},{t:"Bottom-outs",v:Va.optText("bo",r.bo),onclick:()=>s("bo",t.name+" · bottom-outs")}]}(t.trail,c),{head:t.trail.name}));const d=Za(t.bike.id).length;d&&a.append(l.list([l.row({t:"Advice log",v:String(d),onclick:()=>{e.close(),setTimeout(()=>pi(t.bike.id),220)}})])),e&&(e.body.scrollTop=u)};return c(),e=l.sheet({
 title:"Setup advice · "+t.label,cls:"advsh",body:[a]}),e}function fi(t,e){let n=null,o=null,r=!1,s="";const a=new Set,c=i("div"),u=()=>{if(c.textContent="",c.append(l.list([{t:t.applied.text||Va.headline(t),s:"From "+t.label+" · "+Qt(t.at),static:!0,cls:"wrap"}],{head:"You tried"})),t.followUp&&t.followUp.items)return void c.append(function(t,e,n){const o=t.followUp,r=[]
 ;for(const a of o.items||[]){const e=t.output.changes.find(t=>t.id===a.change)||{},s=Va.NEXT[a.next]||a.next;let i=null;(a.set||[]).some(t=>t.field)&&!o.done?i=l.btn("Apply",{kind:"small",onclick:()=>hi(t,a,n)}):/^revert/.test(a.next)&&!t.reverted&&(i=l.btn("Put back",{kind:"small",onclick:()=>di(t,n)})),r.push({t:s+(e.text?" · "+Va.changeLine(t,e):""),s:a.why||null,v:i,static:!0,cls:"wrap"})}
@@ -9513,7 +9513,7 @@ class:"t"},"Advisor")),s)),i("li",null,i("label",{class:"irow fld txtf"},i("span
 !n.url)return c.className="msg",c.textContent="Saved. No advisor.",e(),void ki();c.className="msg busy",c.textContent="Checking…",Ya("/log",null,"GET").then(t=>($a=Array.isArray(t),t),t=>{if(/no RECS/.test(t.message))return $a=!1,null;throw t}).then(n=>{e();const o=t("advMsg");o&&(o.className="msg ok",
 o.textContent=Array.isArray(n)?"Connected · advice log in the cloud":"Connected · advice log stays on this phone"),ki()},n=>{e();const o=t("advMsg");o&&(o.className="msg err",o.textContent="Saved. "+n.message.charAt(0).toUpperCase()+n.message.slice(1))})}})),c),!r.url)n.append(i("div",{class:"ifoot wrap"},"The advisor’s address, from whoever set it up."));else n.append(l.list([{
 t:"Check the setup after every ride",sw:{checked:!!r.auto,onchange:t=>{o.set("adv",Object.assign(Wa(),{auto:t}))}}}]));{const rv=i("input",{id:"advReviewer",type:"text",maxlength:"60",autocomplete:"name",placeholder:"Optional",value:r.reviewer||""});rv.addEventListener("change",()=>{o.set("adv",Object.assign(Wa(),{reviewer:rv.value.trim()}))}),n.append(l.list([i("li",null,i("label",{class:"irow fld txtf"},i("span",{class:"tx"},i("span",{class:"t"},"Reviewer name")),rv))],{foot:"Added to your reviews of the advice."}))}if(!r.url)return;const u=Va.GOALS,f=(t,n)=>({t:n,v:Va.optText(t,r[t]),onclick:()=>((t,n,s)=>li(n,s,r[t]||null,n=>{const r=Wa();n?r[t]=n:delete r[t],o.set("adv",r),e()},"Not set"))(t,n,u[t])})
-;n.append(l.list([f("goal","Ride feel"),f("bars","Front height"),f("skill","Skill"),f("tag","Usual trails"),f("steep","Steepness"),f("bo","Bottom-outs")],{head:"Your riding",foot:"A trail can have its own, from its advice."}))}()}catch(e){console.warn("advice settings:",e)}window.SA_APP.sagCheck=t=>pe(t)||null,window.SA_APP.sagLine=me,window.SA_APP.analyzeRide=t=>{const e=g.find(e=>e.id===t)
+;n.append(l.list([f("goal","Ride feel"),f("bars","Front height"),f("skill","Skill"),f("tag","Trails I ride most"),f("steep","Steepness"),f("bo","Bottom-outs")],{head:"Your riding",foot:"A trail can have its own, from its advice."}))}()}catch(e){console.warn("advice settings:",e)}window.SA_APP.sagCheck=t=>pe(t)||null,window.SA_APP.sagLine=me,window.SA_APP.analyzeRide=t=>{const e=g.find(e=>e.id===t)
 ;e&&ve(e)},window.SA_APP.pageBar=pc;window.SA_APP.chart={layout:t=>Wn("string"==typeof t?{y:t}:t),rev:ar,range:ir,trace:oo,cfg:Hn,zoom:t=>{nr(t),rr(!0)},showZoomReset:rr,sync:or};try{Ho(Io),As(Ms)}catch(e){console.warn("tabs:",e)}if(window.SegUI)try{window.SegUI.init(window.SA_APP)}catch(e){console.warn("Trails:",e)}try{"https:"===location.protocol&&window.isSecureContext&&navigator.serviceWorker&&navigator.serviceWorker.register("push-sw.js",{scope:"./"}).then(()=>navigator.serviceWorker.ready).then(()=>{const e=t("offlineState")
 ;e&&(e.textContent="Analyzer "+(t("appVer")?t("appVer").textContent:"")+" is saved on this device: it opens, with your rides, even with no signal.")}).catch(()=>{})}catch(e){}try{const t=new URL("./",location.href).href;navigator.serviceWorker&&navigator.serviceWorker.getRegistrations&&navigator.serviceWorker.getRegistrations().then(e=>e.forEach(e=>{const n=e.active||e.waiting||e.installing
 ;0!==e.scope.indexOf(t)||n&&/push-sw\.js$/.test(n.scriptURL)||e.unregister()})).catch(()=>{})}catch(e){}}()}catch(e){"function"==typeof reportError?reportError(e):setTimeout(function(){throw e})}try{!function(){"use strict";const t="shokiqLinkCal",n=[75,125,200],o=[.6,2.6],r=.6,s=t=>document.getElementById(t);function a(t,e,...n){const o=document.createElement(t);if(e)for(const r in e){
@@ -9583,7 +9583,7 @@ sag:f("p_sagPercent")},d),X(),t),W(4)}catch(e){SA_APP.msg(n,e.message||String(e)
 const s=d.rideId&&e.some(t=>String(t.id)===d.rideId)?d.rideId:(e.find(t=>(t.importedAt||0)>=d.started)||e.find(t=>n(t)>=r)||{}).id;null!=s&&(t.value=String(s))}function Z(){const t=a("select",{id:"lcRide","aria-label":"Calibration recording"});J(t);const e=a("div",{class:"msg",id:"lcMsg3",role:"status"}),n=s("btnGetNew")?a("button",{type:"button",class:"btn",onclick:()=>{
 SA_APP.msg("lcMsg3","Getting new rides from the logger… (if a logger tab opens, keep it in front until it closes)","busy"),s("btnGetNew").click()}},"Get new rides from the logger"):null,o=a("button",{type:"button",class:"btn primary",onclick:()=>{const e=(SA_APP.rides()||[]).find(e=>String(e.id)===t.value);if(!e)return SA_APP.msg("lcMsg3","Bring the recording into the app first.","err")
 ;d.rideId=t.value,g(),SA_APP.msg("lcMsg3","Finding your points…","busy"),o.disabled=!0,setTimeout(()=>SA_APP.getParsed(e.id).then(t=>{$(t,"lcMsg3"),o.disabled=!1},t=>{SA_APP.msg("lcMsg3",t.message||String(t),"err"),o.disabled=!1}),30)}},"Work out the curve");let r=(SA_APP.rides()||[]).length;const i=setInterval(()=>{if(!document.body.contains(t))return clearInterval(i)
-;const e=(SA_APP.rides()||[]).length;e!==r&&(r=e,d.rideId="",J(t),SA_APP.msg("lcMsg3","Recording found ★. Tap Work out the curve.","ok"))},1500);G(D(3,"Bring in the recording"),a("ol",{class:"lc-list"},a("li",null,a("b",null,"Stop the recording")," on the logger."),a("li",null,"Get it into the app the usual way",n?":":" (Logger card above, or add the file in Rides).")),n?a("div",{class:"row"
+;const e=(SA_APP.rides()||[]).length;e!==r&&(r=e,d.rideId="",J(t),SA_APP.msg("lcMsg3","Recording found ★. Tap Work out the curve.","ok"))},1500);G(D(3,"Bring in the recording"),a("ol",{class:"lc-list"},a("li",null,a("b",null,"Stop the recording")," on the logger."),a("li",null,"Get it into the app as normal",n?":":" (Logger card above, or add the file in Rides).")),n?a("div",{class:"row"
 },n):null,a("div",{style:"margin-top:10px"},a("label",{class:"f",for:"lcRide"},"Calibration recording (★ = new since you started)"),t),e,a("div",{class:"row lc-foot"},a("button",{type:"button",class:"btn small",onclick:()=>W(2)},"Back"),o))}function X(){const t=Object.assign({},window.SA&&SA.DEFAULTS||{});return t.rearPotStroke=f("p_rearPotStroke")||t.rearPotStroke||85,
 t.invertRear=!(!s("p_invertRear")||!s("p_invertRear").checked),t.swapPots=!(!s("p_swapPots")||!s("p_swapPots").checked),t}function Y(){const n=p;if(!n)return W(v()?3:2);const o=(n.lrStart-n.lrEnd)/n.lrStart*100,r=Math.abs(o)<5?"close to linear":o>0?i(o)+"% progressive":i(-o)+"% regressive",u={zero:"",mid:"",bottom:" (bottom-out)",end:" (full)"},f=a("table",{class:"lc-tbl"
 },a("thead",null,a("tr",null,a("th",null,"Wheel"),a("th",null,"Shock moved"),a("th",null,"Leverage"))),a("tbody",null,n.all.map((t,e)=>a("tr",null,a("td",null,i(t.h)+" mm"+u[t.kind]),a("td",null,l(t.x-n.x0)+" mm"+("end"===t.kind?" (stroke)":"")),a("td",null,e?c(n.seg[e-1].lr):"–"))))),g=n.all.some(t=>"end"===t.kind);G(D(4,"Check and save"),a("div",{class:"lc-sum"},a("div",null,a("span",{
@@ -9602,6 +9602,126 @@ const e=JSON.parse(localStorage.getItem(t+"Done:"+h())||"null");n.textContent=e?
 e2e:NaN,heights:"box",read:"sensor",bottom:!1,rows:null,started:Date.now(),rideId:""},g(),s("lcDone").textContent="",U(),_.scrollIntoView({block:"nearest",behavior:"smooth"})}),document.addEventListener("change",t=>{t.target&&"bikeEditSel"===t.target.id&&tt()}),d=function(){try{const e=JSON.parse(localStorage.getItem(t)||"null");return e&&2===e.v?e:null}catch(e){return null}}(),
 d&&(d.read="sensor"),d&&4===d.step&&(d.step=v()?3:2),U(),tt())):o<200&&setTimeout(()=>n(o+1),50)}(0)}()}catch(e){"function"==typeof reportError?reportError(e):setTimeout(function(){throw e})}
 </script>
+
+<script id="sa-plugin-host">
+/* ==== SA PLUG-IN HOST v2 (beta tools behind buttons) ===================================================
+ * Keep this block when updating the analyzer. Plug-in code lives ONLY in plug-in files (PLUGINS); see
+ * LAB_PLUGINS.md. Each plug-in gets one button row on Analyze (#anResults) and one on Compare (#cmpResults).
+ * The rows stay hidden until a quiet same-origin HEAD probe at idle finds the plug-in file (so nothing shows
+ * on the logger SD card). The file itself loads on the first tap and opens in the app's sheet.
+ * Uses only public hooks: window.SA_APP (ui, rides, bikeOf, rideWhen, _cmp, LS), window.SA.analyze (wrapped
+ * read-only so the host can pair an analysis with its ride + settings), SA.bt, window.SETUP, and the DOM ids
+ * #anResults #anRate #anRide #anPart #btnAnalyze #cmpResults #btnCompare #appVer.
+ */
+(function () {
+  "use strict";
+  const PLUGINS = [{ src: "rebound_lab.js", id: "rebound", label: "Rebound dyno", tag: "beta",
+    an: "Rebound damping measured from this run", cmp: "Rebound damping of ride A vs ride B" }];
+  const $ = (id) => document.getElementById(id), APP = window.SA_APP, ui = APP && APP.ui;
+  if (!APP || !ui || window.SA_PLUGINS) return;
+  const LS = { get: (k, d) => { try { const v = localStorage.getItem("sa." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: (k, v) => { try { localStorage.setItem("sa." + k, JSON.stringify(v)); } catch (e) {} } };
+  const regs = {}, waits = {}, loads = {}, subs = new Set(), calls = new WeakMap();
+  let last = null, snap = null, cmpC = null;
+  // ---- SA.analyze is wrapped (result unchanged): each analysis is paired with its parsed ride + settings.
+  // #anRate changes right after the Analyze view's own call, so that call is the Analyze view's ride.
+  function watch() {
+    if (watch.done || !window.SA || !SA.analyze) return; watch.done = true;
+    const orig = SA.analyze; SA.analyze = function (parsed, p) { const f = orig.apply(this, arguments); if (f && typeof f === "object") { calls.set(f, { parsed, p }); last = { parsed, p, f }; } return f; };
+    $("anRate") && new MutationObserver(() => { if (last && last.f !== (snap && snap.f)) { snap = last; anRide.c = null; subs.forEach((fn) => { try { fn(); } catch (e) { console.warn(e); } }); } })
+      .observe($("anRate"), { childList: true, characterData: true, subtree: true });
+  }
+  // read-only views of one analyzed ride + run trim (do not modify the arrays)
+  function rideCtx(n, p, f, id, runId) {
+    const o = f.rowOffset || 0, N = f.rows, sl = (a) => (a && a.length >= o + N ? a.subarray(o, o + N) : null);
+    const ride = (APP.rides() || []).find((r) => r.id === id) || null, bike = ride ? APP.bikeOf(ride).bike : null;
+    let setup = null; try { const log = LS.get("setupLog", {}), pin = ride && LS.get("setupPin", {})[ride.key];
+      const e = pin && pin.entry && log[pin.entry] && !log[pin.entry].deleted ? log[pin.entry] : (ride && bike && window.SETUP ? SETUP.entryAt(log, bike.id, APP.rideWhen(ride)) : null);
+      setup = e ? Object.assign({}, e.f || {}) : null; } catch (e) {}
+    const poly = (s) => p.rearA + p.rearB * s + p.rearC * s * s + p.rearD * s * s * s, dpoly = (s) => p.rearB + 2 * p.rearC * s + 3 * p.rearD * s * s;
+    const lev = []; { const z = (f.zero && f.zero.rear) || 0; let s = 0; for (let x = 0; x <= p.rearTravel + 1e-9; x += 5) { while (poly(s) < x + z && s < 300) s += 0.01; lev.push({ x, lr: dpoly(s) }); } }
+    let ori = null; try { ori = n.fax && SA.bt ? SA.bt(n, p) : null; } catch (e) {}
+    // per end: the app's sensor notices (f.zero.warn) and the samples where the pot is out of range
+    // (adjusted ADC ≤ 2 → 1: pinned at full extension; ≥ 4093 → 2: pinned compressed), as the app counts them
+    const zw = (f.zero && f.zero.warn) || [];
+    const sens = (end) => { const W = end === "front" ? "Front" : "Rear", raw = (end === "front") !== !!p.swapPots ? n.front : n.rear, inv = end === "front" ? p.invertFront : p.invertRear;
+      let clip = null, nc = 0; if (raw && raw.length >= o + N) { clip = new Uint8Array(N); for (let i = 0; i < N; i++) { const v = inv ? 4095 - raw[o + i] : raw[o + i]; if (v <= 2) { clip[i] = 1; nc++; } else if (v >= 4093) { clip[i] = 2; nc++; } } }
+      const ex = zw.map((t) => new RegExp("^" + W + " sensor hits its end-stop at full extension \\((\\d+)%").exec(t)).find(Boolean);
+      return { clip: nc ? clip : null, reversed: zw.some((t) => t.indexOf(W + " sensor direction looks reversed") === 0), endStopPct: ex ? +ex[1] : 0 }; };
+    return { rideId: id, rideKey: ride && ride.key, runId, name: f.name || n.name || (ride && ride.name) || "", fs: f.rate, rows: N, time: f.time,
+      trim: { t0: f.time[0], t1: f.time[N - 1], trimStart: p.trimStart, trimEnd: p.trimEnd }, sag: f.sag || null,
+      front: f.potOn && f.potOn.front ? Object.assign({ pos: f.frontRaw, travel: p.frontTravel }, sens("front")) : null,
+      rear: f.potOn && f.potOn.rear ? Object.assign({ pos: f.rearRaw, travel: p.rearTravel, stroke: p.shockStroke || null, leverage: lev, ratio: p.shockStroke > 0 ? p.rearTravel / p.shockStroke : p.rearB }, sens("rear")) : null,
+      imu: n.fax ? { acc: { x: sl(n.fax), y: sl(n.fay), z: sl(n.faz) }, gyro: n.gfx ? { x: sl(n.gfx), y: sl(n.gfy), z: sl(n.gfz) } : null, orientation: ori } : null,
+      gps: n.speed ? { speed: sl(n.speed), unit: (f.track && f.track.speedUnit) || "km/h" } : null,
+      bike: bike ? { id: bike.id, name: bike.name, springF: p.springF || null, springR: p.springR || null, wheelbase: p.wheelbase, imuFromFront: p.imuFromFront, params: Object.assign({}, p) } : null,
+      setup, rider: { massKg: null } };
+  }
+  function anRide() { // the ride + run trim shown on Analyze now (cached per analysis)
+    if (!snap) return null; if (anRide.c) return anRide.c;
+    return (anRide.c = rideCtx(snap.parsed, snap.p, snap.f, +$("anRide").value || null, $("anPart").value || null));
+  }
+  function compare() { // the two rides of the last Compare run: {a, b, labels, colors}, or null
+    const K = APP._cmp && APP._cmp(); if (!K || !K.A || !K.B) return null;
+    if (cmpC && cmpC.k === K) return cmpC.v;
+    const L = K.lab || {}, run = (n) => (n.parts && n.parts.length ? "part " + n.parts.map((q) => (+q.srcT0 || 0).toFixed(2)).join("+") : "whole");
+    const side = (f, id) => { const c = calls.get(f); return c ? rideCtx(c.parsed, c.p, f, id, run(c.parsed)) : null; };
+    const a = side(K.A, L.idA != null ? L.idA : LS.get("selA", null)), b = side(K.B, L.idB != null ? L.idB : LS.get("selB", null));
+    const v = a && b ? { a, b, labels: { a: L.A || a.name, b: L.B || b.name }, colors: { a: "var(--sA)", b: "var(--sB)" } } : null;
+    cmpC = { k: K, v }; return v;
+  }
+  // ---- loading: one <script> per plug-in file, on the first tap only
+  function load(def) {
+    if (regs[def.id]) return Promise.resolve(regs[def.id]);
+    if (loads[def.id]) return loads[def.id];
+    return (loads[def.id] = new Promise((res, rej) => {
+      waits[def.id] = res; const s = document.createElement("script"); s.src = def.src;
+      s.onload = () => setTimeout(() => regs[def.id] ? res(regs[def.id]) : rej(new Error(def.src + " did not register")), 0);
+      s.onerror = () => { s.remove(); rej(new Error(def.src + " could not be loaded")); };
+      document.body.append(s);
+    }).catch((e) => { delete loads[def.id]; throw e; }));
+  }
+  function ctxOf(def) {
+    return { host: 2, app: ($("appVer") || {}).textContent, ui, cssVar: APP.cssVar, ride: anRide, compare,
+      onChange: (fn) => (subs.add(fn), () => subs.delete(fn)), reanalyze: () => $("btnAnalyze") && $("btnAnalyze").click(),
+      store: { get: (k, d) => LS.get("lab." + def.id + "." + k, d), set: (k, v) => LS.set("lab." + def.id + "." + k, v) } };
+  }
+  function open(def, where) {
+    const body = document.createElement("div"); body.className = "saplugbody"; let inst = null, gone = false;
+    body.append(ui.list([{ t: "Loading " + def.label + "…", static: true, muted: true }]));
+    ui.sheet({ title: def.label + " · " + def.tag, cls: "saplugsheet", body: [body], onClose: () => { gone = true; try { inst && inst.destroy && inst.destroy(); } catch (e) { console.warn(e); } } });
+    load(def).then((pl) => { if (gone) return; body.textContent = ""; inst = pl.open(body, ctxOf(def), where); }, (e) => {
+      if (gone) return; body.textContent = ""; body.append(ui.list([{ t: "This tool could not be loaded. " + e.message, static: true, muted: true, cls: "wrap" }])); });
+  }
+  // ---- button rows (hidden until the probe finds the file)
+  const rows = [];
+  function addRows(def) {
+    const mk = (where, sub) => { const t = document.createElement("span"); t.append(def.label + " ", ui.tag("", def.tag));
+      const ul = ui.list([{ t, s: sub, onclick: () => open(def, where) }], { cls: "saplug" }); ul.dataset.plugin = def.id; ul.dataset.where = where; ul.hidden = true; rows.push(ul); return ul; };
+    const an = $("anResults"), tc = an && an.querySelector(":scope > .tabcard"); if (tc) tc.before(mk("analyze", def.an));
+    const cr = $("cmpResults"), hd = cr && cr.querySelector(":scope > .cmphead"); if (hd) hd.after(mk("compare", def.cmp));
+  }
+  function probe(def) {
+    const show = () => rows.forEach((r) => { if (r.dataset.plugin === def.id) r.hidden = false; });
+    const get = (m) => fetch(def.src, { method: m, cache: "no-store", credentials: "same-origin" });
+    get("HEAD").then((r) => (r.status === 405 || r.status === 501 ? get("GET") : r)).then((r) => { if (r.ok) show(); }, () => {});
+  }
+  function register(def) {
+    if (!def || !def.id || regs[def.id] || typeof def.open !== "function") return false;
+    regs[def.id] = def; if (waits[def.id]) waits[def.id](def); return true;
+  }
+  const st = document.createElement("style");
+  st.textContent = ".ilist.saplug{margin:0 0 var(--sp-3)}.ilist.saplug .t .tag{margin-left:2px;font-size:10px;vertical-align:1px}" +
+    "dialog.sheet.saplugsheet{max-width:1000px;height:94vh;max-height:94vh}@media (min-width:700px){dialog.sheet.saplugsheet{height:90vh;max-height:90vh}}";
+  document.head.append(st);
+  window.SA_PLUGINS = { version: 2, register, list: () => Object.keys(regs), shown: () => rows.filter((r) => !r.hidden).map((r) => r.dataset.plugin + ":" + r.dataset.where),
+    ride: anRide, compare }; // ride()/compare(): the same read-only views the plug-ins get (for tests and debugging)
+  watch(); PLUGINS.forEach(addRows);
+  const idle = window.requestIdleCallback ? (fn) => requestIdleCallback(fn, { timeout: 4000 }) : (fn) => setTimeout(fn, 1500);
+  if (/^https?:$/.test(location.protocol)) idle(() => PLUGINS.forEach(probe));
+})();
+/* ==== /SA PLUG-IN HOST ================================================================================ */
+</script><!-- /sa-plugin-host -->
 
 </body>
 </html>
