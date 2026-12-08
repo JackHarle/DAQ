@@ -7148,7 +7148,7 @@ details.plainmore[open] > summary:after {
     <div id="advSet" class="setgrp" style="scroll-margin-top:110px"></div>
     <div class="ihead">About</div>
     <ul class="ilist">
-      <li><div class="irow static"><span class="tx"><span class="t">Version</span></span><span class="v" id="appVer">v2026.12.08a</span></div></li>
+      <li><div class="irow static"><span class="tx"><span class="t">Version</span></span><span class="v" id="appVer">v2026.12.08b</span></div></li>
       <li><div class="irow static wrap"><span class="tx"><span class="t">Offline</span><span class="s" id="offlineState"></span></span></div></li>
     </ul>
     </div>
@@ -7203,6 +7203,7 @@ details.plainmore[open] > summary:after {
 <li><label class="irow fld"><span class="tx"><span class="t">Wheelbase</span></span><input id="p_wheelbase" type="number" min="800" max="1600" step="5"><span class="unit">mm</span></label></li>
 <li><label class="irow fld"><span class="tx"><span class="t">IMU from front axle</span></span><input id="p_imuFromFront" type="number" min="-600" max="2000" step="10"><span class="unit">mm</span></label></li>
 <li><label class="irow fld"><span class="tx"><span class="t">IMU forward arrow</span></span><select id="p_imuForward"><option value="auto">Auto-detect</option><option value="+x">+X</option><option value="-x">&minus;X</option><option value="+y">+Y</option><option value="-y">&minus;Y</option><option value="+z">+Z</option><option value="-z">&minus;Z</option></select></label></li>
+<li id="imuDetRow" class="hidden"><div class="irow static wrap"><span class="tx"><span class="t">Detected on this ride</span><span class="s" id="imuDet"></span></span></div></li>
 <li><label class="irow fld"><span class="tx"><span class="t">Harsh hit above</span></span><input id="p_harshHit" type="number" min="50" max="5000" step="50"><span class="unit">g/s</span></label></li>
       </ul>
       <div class="ifoot wrap">Measure level with the ground (mid-downtube &asymp; 450&ndash;550&nbsp;mm).</div>
@@ -7672,9 +7673,179 @@ if(b.rear){const t=l.rear||0,e=P(t,i),n=P(b.rear.mm+t,i)-e;b.rear.shockMm=n,i.sh
 ;const s=Math.tan(Math.PI*Math.min(n,.45*e)/e),a=Math.SQRT1_2,i=1/(1+s/a+s*s),l=s*s*i,c=2*l,u=l,f=2*(s*s-1)*i,h=(1-s/a+s*s)*i,d=(t,e,n)=>{const r=n?o-1:0,s=n?-1:1;let a=t[r],i=t[r],d=t[r],p=t[r];for(let m=0,g=r;m<o;m++,g+=s){const n=t[g],o=l*n+c*a+u*i-f*d-h*p;i=a,a=n,p=d,d=o,e[g]=o}},p=new Float64Array(o);return d(t,p,!1),d(p,r,!0),r}function D(t,e){const n=t.length,o=new Float64Array(n)
 ;for(let r=1;r<n-1;r++)o[r]=(t[r+1]-t[r-1])*e/2;return n>2&&(o[0]=o[1],o[n-1]=o[n-2]),o}function H(t,e,n){const o=G(t,e,n),r=new Float64Array(t.length);for(let s=0;s<t.length;s++)r[s]=t[s]-o[s];return r}function U(t,e,n,o){let r=0,s=0,a=0,i=0,l=0,c=0;for(let h=n;h<o;h++){const n=t[h],o=e[h];r+=n,s+=o,a+=n*n,i+=o*o,l+=n*o,c++}if(c<10)return 0;const u=a-r*r/c,f=i-s*s/c
 ;return u>0&&f>0?(l-r*s/c)/Math.sqrt(u*f):0}const V={"+x":[1,0,0],"-x":[-1,0,0],"+y":[0,1,0],"-y":[0,-1,0],"+z":[0,0,1],"-z":[0,0,-1]},W=(t,e)=>t[0]*e[0]+t[1]*e[1]+t[2]*e[2],q=t=>{const e=Math.hypot(t[0],t[1],t[2])||1;return[t[0]/e,t[1]/e,t[2]/e]},K=(t,e)=>[t[1]*e[2]-t[2]*e[1],t[2]*e[0]-t[0]*e[2],t[0]*e[1]-t[1]*e[0]],$=t=>{const e=[0,1,2].reduce((e,n)=>Math.abs(t[n])>Math.abs(t[e])?n:e,0)
-;return(t[e]<0?"−":"+")+"XYZ"[e]};function J(t,e,n){const o=["fax","fay","faz","gfx","gfy","gfz"];if(!o.every(e=>t[e]))return null;const r=n-e;if(r<50)return null;const s=[0,1,2].map(()=>new Float64Array(r)),a=[0,1,2].map(()=>new Float64Array(r));let i=0;const l=[0,0,0,0,0,0];for(let m=0;m<r;m++){for(let n=0;n<6;n++){const r=t[o[n]][e+m];isFinite(r)&&(l[n]=r),(n<3?s[n]:a[n-3])[m]=l[n]}
+;return(t[e]<0?"−":"+")+"XYZ"[e]};/* sa-imu-fix v1 (app_imu_patch.py): gyro offset removal, gyro units, IMU "detected" line, reversed-pot check. */
+/* saGyroUnit(accUnit, p999) — the gyro unit from the 99.9th percentile of max |axis|. The standard logger (data_024
+   format: acc in g) logs °/s, so with acc in g only a near-motionless ride (< 5 units) reads as rad/s; with acc in
+   m/s² (Owen's 2000 Hz format) the old rule stays: under 30 → rad/s. */
+function saGyroUnit(accUnit, p999) { return accUnit === "g" ? (p999 < 5 ? "rad/s" : "°/s") : (p999 < 30 ? "rad/s" : "°/s"); }
+/* saGyroDebias(parsed) — runs once per parsed ride (at the end of parseCSV), in place on gfx/gfy/gfz, before
+   anything reads the gyro (IMU orientation, pitch, Moments, IMU charts, the plug-in ctx).
+   1. Static offset per axis: median of 1 s window means over still windows (every axis' sd under 2 °/s, |acc|
+      within 3 % of 1 g and steady, GPS under 3 km/h when there is GPS). Fewer than 3 still seconds → whole-ride
+      median per axis.
+   2. Riding drift: MEMS gyros on a rough trail read a pitch rate offset of 10–15 °/s that a still bike does not show
+      (data_024, Owen's rides). Pitch and roll angles stay bounded, so their true mean over 20 s is ≈ 0: the 20 s
+      running mean of the rate across the up axis (pitch + roll plane) is removed. Yaw (along up) keeps step 1 only.
+   Result: parsed._gyroBias = {unit, axes:[x,y,z] °/s, mag, how:'still'|'median', stillS, driftMean, driftMax} (°/s). */
+function saGyroDebias(t) {
+  const C = ["gfx", "gfy", "gfz"], A = ["fax", "fay", "faz"];
+  if (!t || t._gyroBias !== undefined || !C.every((k) => t[k]) || !A.every((k) => t[k])) return null;
+  const n = t.rows, fs = r(t.time) || 250, G = C.map((k) => t[k]), Ac = A.map((k) => t[k]);
+  const set = (v) => { try { Object.defineProperty(t, "_gyroBias", { value: v, configurable: !0, writable: !0, enumerable: !1 }); } catch (e) {} return v; };
+  if (n < 5 * fs) return set(null);
+  const hold = (a) => { const o = new Float64Array(n); let l = NaN; for (let i = 0; i < n; i++) { const v = +a[i]; if (isFinite(v)) l = v; o[i] = l; } let f = 0; while (f < n && !isFinite(o[f])) f++; for (let i = 0; i < f && f < n; i++) o[i] = o[f]; return o; };
+  const g = G.map(hold), a = Ac.map(hold);
+  if (!isFinite(g[0][0]) || !isFinite(a[0][0])) return set(null);
+  const am = new Float64Array(n); for (let i = 0; i < n; i++) am[i] = Math.hypot(a[0][i], a[1][i], a[2][i]);
+  const st = Math.max(1, Math.floor(n / 4000)), sm = [], sg = [];
+  for (let i = 0; i < n; i += st) { sm.push(am[i]); sg.push(Math.max(Math.abs(g[0][i]), Math.abs(g[1][i]), Math.abs(g[2][i]))); }
+  sm.sort((p, q) => p - q); sg.sort((p, q) => p - q);
+  const g0 = sm[sm.length >> 1], unitA = g0 > 0.4 && g0 < 3 ? "g" : g0 > 4 && g0 < 30 ? "m/s²" : null;
+  if (!unitA || !(g0 > 0)) return set(null);
+  const unit = saGyroUnit(unitA, sg[Math.floor(0.999 * (sg.length - 1))]), kD = unit === "rad/s" ? 180 / Math.PI : 1;
+  // still = |acc| within 3 % of 1 g (in the file's unit; the ride median of |acc| is no reference: on Owen's rides it is
+  // 0.75 g) and steady (sd under 2 % of 1 g)
+  const W = Math.max(10, Math.round(fs)), spd = t.speed || null, wm = [[], [], []], g1 = unitA === "g" ? 1 : 9.80665;
+  for (let w0 = 0; w0 + W <= n; w0 += W) {
+    let ma = 0, qa = 0; for (let i = w0; i < w0 + W; i++) { ma += am[i]; qa += am[i] * am[i]; }
+    ma /= W; const sa = Math.sqrt(Math.max(0, qa / W - ma * ma));
+    if (Math.abs(ma / g1 - 1) > 0.03 || sa / g1 > 0.02) continue;
+    if (spd) { let s = 0, c = 0; for (let i = w0; i < w0 + W; i += 5) { const v = +spd[i]; if (isFinite(v)) { s += v; c++; } } if (c && s / c > 3) continue; }
+    const mu = [0, 0, 0]; let ok = !0;
+    for (let k = 0; k < 3 && ok; k++) { let m = 0, q = 0; for (let i = w0; i < w0 + W; i++) { m += g[k][i]; q += g[k][i] * g[k][i]; } m /= W; if (Math.sqrt(Math.max(0, q / W - m * m)) * kD > 2) ok = !1; mu[k] = m; }
+    if (ok) for (let k = 0; k < 3; k++) wm[k].push(mu[k]);
+  }
+  const med = (v) => { const s = Float64Array.from(v).sort(); return s.length ? s[s.length >> 1] : 0; };
+  let how = "still", b;
+  if (wm[0].length >= 3) b = wm.map(med);
+  else { how = "median"; b = g.map((x) => { const v = []; for (let i = 0; i < n; i += st) v.push(x[i]); return med(v); }); }
+  for (let k = 0; k < 3; k++) { const x = G[k], bk = b[k]; for (let i = 0; i < n; i++) x[i] -= bk; }
+  // riding drift across the up axis (pitch + roll plane), 20 s running mean
+  let u = [0, 0, 0]; for (let i = 0; i < n; i += st) for (let k = 0; k < 3; k++) u[k] += a[k][i];
+  const un = Math.hypot(u[0], u[1], u[2]) || 1; u = u.map((v) => v / un);
+  const H = Math.round(10 * fs), P = [0, 1, 2].map(() => new Float64Array(n + 1));
+  for (let k = 0; k < 3; k++) for (let i = 0; i < n; i++) P[k][i + 1] = P[k][i] + (g[k][i] - b[k]);
+  let dS = 0, dMax = 0, dN = 0;
+  if (n > 2 * H) for (let i = 0; i < n; i++) {
+    const lo = Math.max(0, i - H), hi = Math.min(n, i + H + 1), L = hi - lo;
+    const m = [0, 1, 2].map((k) => (P[k][hi] - P[k][lo]) / L), mu = m[0] * u[0] + m[1] * u[1] + m[2] * u[2];
+    for (let k = 0; k < 3; k++) { const x = G[k]; if (isFinite(x[i])) x[i] -= m[k] - mu * u[k]; }
+    if (i % st === 0) { const d = Math.hypot(m[0] - mu * u[0], m[1] - mu * u[1], m[2] - mu * u[2]) * kD; dS += d; dN++; if (d > dMax) dMax = d; }
+  }
+  const ax = b.map((v) => v * kD);
+  return set({ unit, unitA, axes: ax, mag: Math.hypot(ax[0], ax[1], ax[2]), how, stillS: wm[0].length * W / fs, driftMean: dN ? dS / dN : 0, driftMax: dMax });
+}
+/* saImuDesc(parsed, params) — the read-only "Detected" line (Settings → IMU forward arrow, rebound Inputs). */
+function saImuDesc(t, p) {
+  if (!t || !t.fax || !t.gfx) return { text: "No frame IMU in this ride.", ok: !1 };
+  { let c = 0; const st = Math.max(1, Math.floor(t.rows / 2000)); for (let i = 0; i < t.rows && c < 20; i += st) if (isFinite(+t.fax[i]) && +t.fax[i] !== 0) c++; if (c < 20) return { text: "No frame IMU data in this ride (the IMU columns are empty).", ok: !1 }; }
+  let o = null; try { o = Z(t, p); } catch (e) {}
+  if (!o) return { text: "Frame IMU found, but its direction couldn’t be worked out on this ride.", ok: !1 };
+  const up = o.up, k = [0, 1, 2].reduce((m, i) => (Math.abs(up[i]) > Math.abs(up[m]) ? i : m), 0), tilt = Math.acos(Math.min(1, Math.abs(up[k]))) * 180 / Math.PI;
+  const gb = t._gyroBias;
+  const parts = ["forward = " + o.forwardAxis, "up ≈ " + o.upAxis + " (tilt " + Math.round(tilt) + "°)", "accel in " + o.unitA, "gyro in " + o.unitG];
+  if (gb) parts.push("gyro offset " + gb.mag.toFixed(1) + " °/s removed (" + (gb.how === "still" ? Math.round(gb.stillS) + " s standing still" : "ride median, no still period") + ")" + (gb.driftMean > 0.5 ? ", riding pitch/roll drift " + gb.driftMean.toFixed(1) + " °/s removed" : ""));
+  parts.push(o.how === "auto-detected" ? (o.warn && o.warn.length ? "auto-detected, not sure" : "auto-detected") : o.how === "set in Settings" ? "set in Settings" : "not sure");
+  return { text: "Detected: " + parts.join(", "), ok: !0, tilt, ori: o, gyroBias: gb || null };
+}
+/* saPotDir(parsed, analysis, params) — is each pot read the right way round? Votes on the analyzed rows, under the
+   current settings (larger position = more compressed):
+     speed    compression strokes are faster than rebound: p99.5 / |p0.5| of velocity > 1.15 (+1), < 0.87 (−1)
+     time     rebound takes longer than compression: time moving in / time moving out < 0.95 (+1), > 1.08 (−1)
+     level    the ride sits near the extended end (sag): median within the range < 0.42 (+1), > 0.55 (−1)
+     rest     flat dwell at the extended extreme: time within 3 % of the low end vs the high end, 2× either way (±1)
+     IMU      the frame's vertical acceleration rises with compression (0.7–8 Hz band): corr > 0.15 (+2), < −0.15 (−2)
+   score ≤ −3 → reversed; ≥ +2 → ok; else unsure. An unsure end follows a decided one through the fork–rear
+   correlation on the same band (both ends move together on big hits). Cached on the analysis (non-enumerable).
+   Also: the rear "never reaches full extension" when, read the right way round, it spends half the ride within 10 %
+   of its lowest reading or the app's sag is under 8 % (zero sits at sag, not at full extension). */
+function saPotDir(t, f, p) {
+  if (!f) return null;
+  if (f._potDir) return f._potDir;
+  const out = { v: 1 };
+  try {
+    const N = f.rows, fs = f.rate || 250, off = f.rowOffset || 0;
+    const ma = (x, w) => { const o = new Float64Array(N), h = Math.max(1, Math.round(w / 2)); let s = 0, a = 0, b = -1; for (let i = 0; i < N; i++) { const lo = Math.max(0, i - h), hi = Math.min(N - 1, i + h); while (b < hi) s += x[++b]; while (a < lo) s -= x[a++]; o[i] = s / (b - a + 1); } return o; };
+    const band = (x) => { const lp = ma(x, 0.06 * fs), hp = ma(x, 1.4 * fs), o = new Float64Array(N); for (let i = 0; i < N; i++) o[i] = lp[i] - hp[i]; return o; };
+    const corr = (x, y) => { let sx = 0, sy = 0, xx = 0, yy = 0, xy = 0, c = 0; for (let i = 0; i < N; i++) { const a = x[i], b = y[i]; if (!isFinite(a) || !isFinite(b)) continue; sx += a; sy += b; xx += a * a; yy += b * b; xy += a * b; c++; }
+      if (c < 100) return null; const vx = xx / c - (sx / c) ** 2, vy = yy / c - (sy / c) ** 2; return vx > 0 && vy > 0 ? (xy / c - sx / c * (sy / c)) / Math.sqrt(vx * vy) : null; };
+    let aUp = null;
+    if (t && t.fax && t.fay && t.faz && t.fax.length >= off + N) {
+      const A = [t.fax, t.fay, t.faz]; let u = [0, 0, 0], c = 0; const st = Math.max(1, Math.floor(N / 4000));
+      for (let i = 0; i < N; i += st) { const x = +A[0][off + i], y = +A[1][off + i], z = +A[2][off + i]; if (isFinite(x) && isFinite(y) && isFinite(z)) { u[0] += x; u[1] += y; u[2] += z; c++; } }
+      const un = Math.hypot(u[0], u[1], u[2]);
+      if (c > 100 && un > 0) { u = u.map((v) => v / un); aUp = new Float64Array(N); let l = 0; for (let i = 0; i < N; i++) { const v = A[0][off + i] * u[0] + A[1][off + i] * u[1] + A[2][off + i] * u[2]; if (isFinite(v)) l = v; aUp[i] = l; } aUp = band(aUp); }
+    }
+    const pct = (s, q) => s[Math.min(s.length - 1, Math.max(0, Math.floor(q * (s.length - 1))))];
+    const bp = {};
+    for (const e of ["front", "rear"]) {
+      if (!(f.potOn && f.potOn[e]) || !f[e] || !f[e + "Vel"]) { out[e] = null; continue; }
+      const x = f[e], v = f[e + "Vel"], st = Math.max(1, Math.floor(N / 20000)), xs = [], vs = [];
+      for (let i = 0; i < N; i += st) { if (isFinite(x[i])) xs.push(x[i]); if (isFinite(v[i])) vs.push(v[i]); }
+      if (xs.length < 200) { out[e] = null; continue; }
+      xs.sort((a, b) => a - b); vs.sort((a, b) => a - b);
+      const lo = pct(xs, 0.005), hi = pct(xs, 0.995), rg = hi - lo;
+      if (!(rg > 5)) { out[e] = null; continue; }
+      const vp = pct(vs, 0.995), vn = -pct(vs, 0.005), thr = 0.1 * Math.max(vp, vn);
+      let tp = 0, tn = 0, nl = 0, nh = 0;
+      for (let i = 0; i < N; i += st) { const a = v[i], b = x[i]; if (a > thr) tp++; else if (a < -thr) tn++; if (b < lo + 0.03 * rg) nl++; else if (b > hi - 0.03 * rg) nh++; }
+      const ev = { speed: vn > 0 ? vp / vn : null, time: tn ? tp / tn : null, level: (pct(xs, 0.5) - lo) / rg, rest: nh ? nl / nh : nl ? 9 : 1, imu: null };
+      bp[e] = band(Float64Array.from(x, (q) => (isFinite(q) ? q : 0)));
+      if (aUp) ev.imu = corr(aUp, bp[e]);
+      let sc = 0;
+      sc += ev.speed > 1.15 ? 1 : ev.speed < 0.87 ? -1 : 0;
+      sc += ev.time < 0.95 ? 1 : ev.time > 1.08 ? -1 : 0;
+      sc += ev.level < 0.42 ? 1 : ev.level > 0.55 ? -1 : 0;
+      sc += ev.rest > 2 ? 1 : ev.rest < 0.5 ? -1 : 0;
+      if (ev.imu != null) sc += ev.imu > 0.15 ? 2 : ev.imu < -0.15 ? -2 : 0;
+      out[e] = { score: sc, verdict: sc <= -3 && !(ev.imu > 0.15) ? "reversed" : sc >= 2 ? "ok" : "unsure", ev };
+    }
+    if (bp.front && bp.rear && out.front && out.rear) {
+      const cfr = corr(bp.front, bp.rear); out.frontRear = cfr;
+      for (const [a, b] of [["front", "rear"], ["rear", "front"]]) {
+        if (out[a].verdict === "unsure" && out[b].verdict !== "unsure" && cfr != null && Math.abs(cfr) > 0.15) {
+          const same = cfr > 0, rev = out[b].verdict === "reversed";
+          out[a].verdict = same === rev ? "reversed" : "ok"; out[a].via = "fork–rear";
+        }
+      }
+    }
+    const R = out.rear;
+    if (R && R.verdict !== "reversed") {
+      const sg = f.sag && f.sag.rear, lowSag = sg && isFinite(sg.pct) && f.sag.secs > 2 && sg.pct < 8;
+      if (R.ev.level < 0.1 || lowSag) out.rearNoTop = { level: R.ev.level, sagPct: sg ? sg.pct : null };
+    }
+  } catch (e) { out.error = String(e && e.message || e); }
+  try { Object.defineProperty(f, "_potDir", { value: out, configurable: !0, enumerable: !1 }); } catch (e) {}
+  return out;
+}
+/* saPotNotes(parsed, analysis, params, benchTest) — the Analyze notices about pot direction, as lines in the app's
+   own zero-check wording (the notice list turns "X sensor direction looks reversed" into "Flip it", and "Both …"
+   into "Flip both"). saPotDir decides; the old spread check is kept only where saPotDir is unsure. A bench test
+   (short, mostly standing) shows none, as before. The zero-check lines in the analysis (advice, cloud log) are not
+   changed. */
+function saPotNotes(t, f, p, bench) {
+  const out = []; if (bench || !f) return out;
+  const D = saPotDir(t, f, p) || {}, old = (f.zero && f.zero.warn) || [];
+  const rev = (e, W) => { const d = D[e]; if (!d) return !1; if (d.verdict === "reversed") return !0; return d.verdict === "unsure" && old.some((w) => w.indexOf(W + " sensor direction looks reversed") === 0); };
+  const fr = rev("front", "Front"), rr = rev("rear", "Rear");
+  if (fr && rr) out.push("Both sensor direction looks reversed (fork and shock both read compression the wrong way).");
+  else if (fr) out.push("Front sensor direction looks reversed (compression reads the wrong way).");
+  else if (rr) out.push("Rear sensor direction looks reversed (compression reads the wrong way).");
+  if (!rr && D.rearNoTop) out.push("Rear sensor never seems to reach full extension. It sits at its lowest reading most of the ride, so zero is probably at sag and sag reads too low: check the shock is not held compressed and the sensor range covers full extension.");
+  return out;
+}
+/* saImuDetectedUI(parsed, params) — fills Settings → Sensors → "Detected on this ride" (read-only). */
+function saImuDetectedUI(t, p) {
+  const el = document.getElementById("imuDet"), row = document.getElementById("imuDetRow");
+  if (!el || !row) return;
+  const d = saImuDesc(t, p); el.textContent = d.text.replace(/^Detected: /, ""); row.classList.remove("hidden");
+}
+/* New-bike defaults for the standard logger (data_024 format): both pots wired reversed, 200 / 210 mm travel. */
+const SA_NEW_BIKE = { invertFront: !0, invertRear: !0, frontTravel: 200, rearTravel: 210 };
+/* /sa-imu-fix v1 */
+function J(t,e,n){const o=["fax","fay","faz","gfx","gfy","gfz"];if(!o.every(e=>t[e]))return null;const r=n-e;if(r<50)return null;const s=[0,1,2].map(()=>new Float64Array(r)),a=[0,1,2].map(()=>new Float64Array(r));let i=0;const l=[0,0,0,0,0,0];for(let m=0;m<r;m++){for(let n=0;n<6;n++){const r=t[o[n]][e+m];isFinite(r)&&(l[n]=r),(n<3?s[n]:a[n-3])[m]=l[n]}
 Math.abs(s[0][m])+Math.abs(s[1][m])+Math.abs(s[2][m])>.05&&i++}if(i<.5*r)return null;const c=[],u=[],f=Math.max(1,Math.floor(r/4e3));for(let m=0;m<r;m+=f)c.push(Math.hypot(s[0][m],s[1][m],s[2][m])),u.push(Math.max(Math.abs(a[0][m]),Math.abs(a[1][m]),Math.abs(a[2][m])));c.sort((t,e)=>t-e),u.sort((t,e)=>t-e);const h=c[c.length>>1];let d;if(h>.4&&h<3)d="g";else{if(!(h>4&&h<30))return null;d="m/s²"}
-if("g"!==d)for(const m of s)for(let t=0;t<r;t++)m[t]/=9.80665;const p=u[Math.floor(.999*(u.length-1))]<30?"rad/s":"°/s";if("°/s"===p)for(const m of a)for(let t=0;t<r;t++)m[t]*=Math.PI/180;return{A:s,G:a,n:r,unitA:d,unitG:p}}function Z(t,n){const o=[(n=Object.assign({},R,n||{})).imuForward,n.invertFront,n.invertRear,n.frontPot,n.rearPot,n.swapPots].join("|")
+if("g"!==d)for(const m of s)for(let t=0;t<r;t++)m[t]/=9.80665;const p=saGyroUnit(d,u[Math.floor(.999*(u.length-1))]);if("°/s"===p)for(const m of a)for(let t=0;t<r;t++)m[t]*=Math.PI/180;return{A:s,G:a,n:r,unitA:d,unitG:p}}function Z(t,n){const o=[(n=Object.assign({},R,n||{})).imuForward,n.invertFront,n.invertRear,n.frontPot,n.rearPot,n.swapPots].join("|")
 ;if(t._imuOri&&t._imuOri.key===o)return t._imuOri.v;let s=null;try{s=function(t,e){const n=t.rows,o=r(t.time)||250,s=J(t,0,n);if(!s)return null;const{A:a,G:i}=s,l=[];let c=[0,0,0];for(let r=0;r<n;r++)c[0]+=a[0][r],c[1]+=a[1][r],c[2]+=a[2][r];c=q(c);const u=V[e.imuForward];let f;if(u)f=u;else{let t=-1;const e=a.map(t=>G(t,o,1));for(const o of["+x","+y","+z"]){
 const r=V[o],s=W(r,c),a=[r[0]-s*c[0],r[1]-s*c[1],r[2]-s*c[2]];if(Math.hypot(a[0],a[1],a[2])<.5)continue;const i=q(a);let l=0,u=0;for(let t=0;t<n;t++){const n=e[0][t]*i[0]+e[1][t]*i[1]+e[2][t]*i[2];l+=n,u+=n*n}const h=u/n-l/n*(l/n);h>t&&(t=h,f=r)}if(!f)return null}const h=W(f,c);let d=q([f[0]-h*c[0],f[1]-h*c[1],f[2]-h*c[2]]),p=K(d,c)
 ;const m=Math.max(5,Math.min(e.jerkCutoff||20,.4*o)),g=new Float64Array(n),b=new Float64Array(n);for(let r=0;r<n;r++)g[r]=i[0][r]*p[0]+i[1][r]*p[1]+i[2][r]*p[2],b[r]=a[0][r]*c[0]+a[1][r]*c[1]+a[2][r]*c[2];const w=D(G(g,o,m),o),y=G(b,o,m);let M=0,k=0;const v=C(t,0,n,e);if(v.front||v.rear){const r=H(w,o,3),s=Math.round(.3*o),a=(t,e)=>{const r=new Float64Array(n)
@@ -7682,13 +7853,13 @@ const r=V[o],s=W(r,c),a=[r[0]-s*c[0],r[1]-s*c[1],r[2]-s*c[2]];if(Math.hypot(a[0]
 ;const i=D(a,o);for(let t=0;t<n;t++)i[t]=Math.abs(i[t]);const l=G(i,o,2),c=new Float64Array(r);let u=0;for(let t=0;t<r;t++)c[t]=l[t*e],u+=c[t];u/=r||1;let f=0;for(let t=0;t<r;t++)c[t]-=u,f+=c[t]*c[t];f=Math.sqrt(f/(r||1))||1;for(let t=0;t<r;t++)c[t]/=f;return c},a=s(!1),i=s(!0),l=Math.round(3),c=Math.round(40);let u=-Infinity,f=-Infinity;for(let n=l;n<=c;n++){let t=0,e=0
 ;for(let o=0;o+n<r;o++)t+=a[o]*i[o+n],e+=i[o]*a[o+n];u=Math.max(u,t/r),f=Math.max(f,e/r)}return u-f},x=(S(1)-S(-1))/2,A=Math.abs(x)>.02?x>0?1:-1:0;let F,N=1;return u?(F="set in Settings",M<0&&l.push("The IMU seems to face the other way round from the “IMU forward” setting; front and rear may be swapped.")):M?(N=M,F="auto-detected",
 A&&A!==M&&Math.abs(k)<.3&&Math.abs(x)>.05&&l.push("Auto-detect isn’t sure which way the IMU faces; check how it is mounted.")):A?(N=A,F="auto-detected"):(F="not confirmed",l.push("Couldn’t tell which way the IMU faces on this ride, so front and rear could be swapped. Set “IMU forward” in Settings → Sensors.")),N<0&&(d=d.map(t=>-t),p=p.map(t=>-t)),{up:c,fwd:d,rt:p,how:F,warn:l,manual:!!u,
-forwardAxis:$(d),upAxis:$(c),potScore:k,lagMargin:x,unitA:s.unitA,unitG:s.unitG}}(t,n)}catch(e){s=null}try{Object.defineProperty(t,"_imuOri",{value:{key:o,v:s},configurable:!0,writable:!0,enumerable:!1})}catch(e){}return s}const X={parseCSV:function(t){65279===t.charCodeAt(0)&&(t=t.slice(1));let e=null;const r=t=>{const n=/^#\s*start_utc=([\d.]+)/.exec(t);n&&+n[1]>16e8&&null==e&&(e=+n[1])}
+forwardAxis:$(d),upAxis:$(c),potScore:k,lagMargin:x,unitA:s.unitA,unitG:s.unitG,gyroBias:t._gyroBias||null}}(t,n)}catch(e){s=null}try{Object.defineProperty(t,"_imuOri",{value:{key:o,v:s},configurable:!0,writable:!0,enumerable:!1})}catch(e){}return s}const X={parseCSV:function(t){65279===t.charCodeAt(0)&&(t=t.slice(1));let e=null;const r=t=>{const n=/^#\s*start_utc=([\d.]+)/.exec(t);n&&+n[1]>16e8&&null==e&&(e=+n[1])}
 ;for(;35===t.charCodeAt(0);){let e=t.indexOf("\n");e<0&&(e=t.length),r(t.slice(0,e)),t=t.slice(e+1)}let s=t.indexOf("\n");s<0&&(s=t.length);const a=t.slice(0,s).replace(/\r$/,"").split(",").map(t=>t.trim().replace(/^"|"$/g,"")),i={};for(const o in n){i[o]=-1;for(const t of n[o]){const e=a.indexOf(t);if(e>=0){i[o]=e;break}}}const l=[];if(i.front<0&&l.push("front_disp"),
 i.rear<0&&l.push("rear_disp"),i.time<0&&i.micros<0&&l.push("time"),l.length){const t=new Error("Missing column(s): "+l.join(", ")+". Found: "+a.slice(0,8).join(", "));throw t.header=a,t}let c=Math.max(16,Math.ceil(t.length/Math.max(20,s))+16),u=new Float64Array(c),f=new Float32Array(c),h=new Float32Array(c),d=0,p=0,m=s+1;const g=Math.max(i.time,i.front,i.rear,i.micros),b=[]
 ;for(const n in o)for(const t of o[n]){const e=a.indexOf(t);if(e>=0){b.push([n,e,"lat"===n||"lon"===n?new Float64Array(c):new Float32Array(c)]);break}}const w=a.indexOf("flag"),y=Math.max(g,w,...b.map(t=>t[1]))+1,M=i.time<0,k={lat:1,lon:1,speed:1};let v=0,S=null;for(;m<t.length;){let e=t.indexOf("\n",m);if(e<0&&(e=t.length),35===t.charCodeAt(m))r(t.slice(m,e));else if(e-m>1){
 const n=t.slice(m,e).split(",",y),o=+n[i.front],r=+n[i.rear];let s;if(M){const t=+n[i.micros];null===S&&(S=t),s=(t-S>>>0)/1e6}else s=+n[i.time];if(w>=0&&2&+n[w]){v++;for(const t of b)if(k[t[0]]){const e=n[t[1]];""!==e&&null!=e&&isFinite(+e)&&(t.last=+e)}}else if(isFinite(o)&&isFinite(r)&&isFinite(s)&&n.length>g){if(d>=c){c*=2;const t=new Float64Array(c);t.set(u),u=t;const e=new Float32Array(c)
 ;e.set(f),f=e;const n=new Float32Array(c);n.set(h),h=n;for(const o of b){const t=new o[2].constructor(c);t.set(o[2]),o[2]=t}}u[d]=s,f[d]=o,h[d]=r;for(const t of b){const e=n[t[1]];if(""!==e&&null!=e||!k[t[0]]){const n=+e;t[2][d]=isFinite(n)?n:NaN,k[t[0]]&&isFinite(n)&&(t.last=n)}else t[2][d]=null!=t.last?t.last:NaN}d++}else p++}m=e+1}const x=[]
-;for(let n=1;n<d;n++)u[n]-u[n-1]>1&&x.push([u[n-1],u[n]]);const A={time:u.subarray(0,d),front:f.subarray(0,d),rear:h.subarray(0,d),rows:d,badRows:p,columns:a,pausedRows:v,pauses:x,startUtc:e};for(const n of b)A[n[0]]=n[2].subarray(0,d);return A},detectRate:r,O:s,I:a,H:h,U:d,K:p,$:i,J:m,Z:function(t){const e=t.length;if(!e)return 0
+;for(let n=1;n<d;n++)u[n]-u[n-1]>1&&x.push([u[n-1],u[n]]);const A={time:u.subarray(0,d),front:f.subarray(0,d),rear:h.subarray(0,d),rows:d,badRows:p,columns:a,pausedRows:v,pauses:x,startUtc:e};for(const n of b)A[n[0]]=n[2].subarray(0,d);try{saGyroDebias(A)}catch(e){console.warn("gyro offset:",e)}return A},detectRate:r,O:s,I:a,H:h,U:d,K:p,$:i,J:m,Z:function(t){const e=t.length;if(!e)return 0
 ;const n=Float64Array.from(t).sort(),o=Math.max(10,Math.floor(.05*e)),r=Math.min(e,o);let s=0;for(let l=0;l<r;l++)s+=n[l];const a=s/r;let i=0;for(let l=0;l<r;l++)i+=(n[l]-a)*(n[l]-a);return Math.sqrt(i/r)>10?n[Math.floor(.05*e)]:n[Math.floor(.02*e)]},tt:T,et:B,nt:P,ot:N,toMM:g,lt:b,ct:y,ut:M,rating:v,posStats:x,velStats:A,travelHistogram:F,analyze:function(t,n){let o=Object.assign({},R,n||{})
 ;const u=r(t.time),f=o.rateOverride>0?o.rateOverride:u||250,h=t.time.length?t.time[0]:0,w=isFinite(o.trimEnd)&&o.trimEnd>0?o.trimEnd:Infinity;let S=0,N=t.rows;for(;S<N&&t.time[S]-h<o.trimStart;)S++;for(;N>S&&t.time[N-1]-h>w;)N--
 ;const P=N-S,D=new Float64Array(P),H=new Float64Array(P),U=new Float64Array(P),V=new Uint16Array(P),W=new Uint16Array(P),q=C(t,S,N,o),K=o.swapPots?t.rear:t.front,$=o.swapPots?t.front:t.rear;let X=Infinity,Y=-Infinity,Q=Infinity,tt=-Infinity;for(let e=0;e<P;e++){D[e]=t.time[S+e]-h;let n=K[S+e],r=$[S+e];n<X&&(X=n),n>Y&&(Y=n),r<Q&&(Q=r),r>tt&&(tt=r),o.invertFront&&(n=4095-n),o.invertRear&&(r=4095-r),
@@ -7725,7 +7896,7 @@ rating:v(Ct),packedSeconds:k(Pt),sag:_(D,ut,ft,q,t.speed,S,f,o,mt),shockDynSag:q
 },c=l(a),u=l(i),f=Math.min(Math.round(25*(r||60)),Math.max(c.length,u.length));let h=0,d=-Infinity;for(let p=-f;p<=f;p++){const t=Math.max(0,p),e=Math.min(c.length,u.length+p),n=e-t;if(n<.3*Math.min(c.length,u.length)||n<10)continue;let o=0,r=0;for(let h=t;h<e;h++)o+=c[h],r+=u[h-p];const s=o/n,a=r/n;let i=0,l=0,f=0;for(let h=t;h<e;h++){const t=c[h]-s,e=u[h-p]-a;i+=t*e,l+=t*t,f+=e*e}
 const m=i/(Math.sqrt(l*f)||1);m>d&&(d=m,h=p)}return{offset:h/25+(t[0]-n[0]),score:d}},ht:function(t){const e=[];for(const n of t.split(/\r?\n/)){const t=n.trim();if(!t||"#"===t[0])continue;const o=t.split(/[,\s\t]+/).map(Number);o.length>=2&&isFinite(o[0])&&isFinite(o[1])&&e.push([o[0],o[1]])}return e},gt:function(t,e,n){if(!e.length)return Float64Array.from(t);const o=new Map;for(const[u,f]of e){
 const t=f,e=o.get(t);e?(e.s+=u,e.c++):o.set(t,{s:u,c:1})}const r=[...o.keys()].sort((t,e)=>t-e),s=r.map(t=>t/n),a=r.map(t=>o.get(t).s/o.get(t).c/n),i=new Float64Array(t.length);let l=0;const c=t[0]||0;for(let u=0;u<t.length;u++){const e=t[u]-c;for(;l<s.length-2&&s[l+1]<e;)l++;const n=s[l],o=s[Math.min(l+1,s.length-1)],r=a[l],f=a[Math.min(l+1,a.length-1)];i[u]=o>n?r+(f-r)*(e-n)/(o-n):r+(e-n)}
-return i},packedSeconds:k,potsConnected:C,bt:Z,wt:function(t,e,n){const o=Z(t,n=Object.assign({},R,n||{}));if(!o)return null;const r=e.rowOffset||0,s=e.rows,a=e.rate,i=J(t,r,r+s);if(!i)return null
+return i},packedSeconds:k,potsConnected:C,bt:Z,potDir:saPotDir,potNotes:saPotNotes,imuDesc:saImuDesc,imuDetectedUI:saImuDetectedUI,gyroUnit:saGyroUnit,gyroDebias:saGyroDebias,NEW_BIKE:SA_NEW_BIKE,wt:function(t,e,n){const o=Z(t,n=Object.assign({},R,n||{}));if(!o)return null;const r=e.rowOffset||0,s=e.rows,a=e.rate,i=J(t,r,r+s);if(!i)return null
 ;const{A:l,G:c}=i,{up:u,rt:f}=o,h=Math.max(5,Math.min(n.jerkCutoff||20,.4*a)),d=Math.max(.6,(n.wheelbase||1250)/1e3),p=Math.max(-.5*d,Math.min(1.5*d,(null!=n.imuFromFront?n.imuFromFront:500)/1e3)),m=new Float64Array(s),g=new Float64Array(s),b=new Float64Array(s);let w=0;for(let R=0;R<s;R++)m[R]=l[0][R]*u[0]+l[1][R]*u[1]+l[2][R]*u[2],g[R]=c[0][R]*f[0]+c[1][R]*f[1]+c[2][R]*f[2],
 b[R]=Math.hypot(l[0][R],l[1][R],l[2][R]),"g"===i.unitA&&(Math.abs(l[0][R])>=7.95||Math.abs(l[1][R])>=7.95||Math.abs(l[2][R])>=7.95)&&w++;const y=G(m,a,h),M=D(G(g,a,h),a),k=new Float64Array(s),v=new Float64Array(s);for(let R=0;R<s;R++)k[R]=y[R]+p*M[R]/9.80665,v[R]=y[R]-(d-p)*M[R]/9.80665;const S=D(k,a),x=D(v,a),A=new Uint8Array(s).fill(1),F=G(b,a,10),N=Math.round(.2*a);let P=0
 ;for(let R=0;R<s;R++)F[R]<.35&&(A[R]=0,P++);const T=t.time,B=Math.max(.01,3/a),C=t=>{for(let e=Math.max(0,t-N);e<Math.min(s,t+N);e++)A[e]=0};C(0),C(s-1);for(let R=1;R<s;R++)T[r+R]-T[r+R-1]>B&&C(R);const E=n.harshHit||400,O=Math.round(.1*a),L=t=>{let e=0,n=0,o=0;const r=[];for(let a=0;a<s;a++)if(A[a]){const s=Math.abs(t[a]);e+=t[a]*t[a],n++,s>o&&(o=s),a%2==0&&r.push(s)}r.sort((t,e)=>t-e)
@@ -8147,7 +8318,7 @@ return t.map((t,n)=>{const o=[];for(const s of e){const e=s.times[n];if(null==e)
 i+=e*e,l+=e*o;const c=t.length,u=c*i-n*n;if(!(Math.abs(u)>1e-9))continue;const f=(a-(c*l-n*a)/u*n)/c;o.push(e-s.t0-f);continue}let a;if(r.length<4){const t=r.filter(t=>t[0]<0).sort((t,e)=>e[0]-t[0])[0],e=r.filter(t=>t[0]>0).sort((t,e)=>t[0]-e[0])[0];a=t[1]+(e[1]-t[1])*(0-t[0])/(e[0]-t[0])}else{let t=0,e=0,n=0,o=0,s=0,i=0,l=0,c=0;for(const[a,h]of r){const r=a*a;t++,e+=a,n+=r,o+=r*a,s+=r*r,i+=h,
 l+=a*h,c+=r*h}const u=(t,e,n,o,r,s,a,i,l)=>t*(r*l-s*i)-e*(o*l-s*a)+n*(o*i-r*a),f=u(t,e,n,e,n,o,n,o,s);if(!(Math.abs(f)>1e-12))continue;a=u(i,e,n,l,n,o,c,o,s)/f}o.push(e-s.t0-a)}if(o.length<3)return null;const r=d(o,.5);return 1.4826*d(o.map(t=>Math.abs(t-r)),.5)})},timeCandidate:function(t,n,o){const r={snip:t.snippet,type:t.type,air:t.air,label:t.label};let s;try{s=A(t.snippet,n,o,.6)}catch(e){
 return null}return s.ncc>=.6&&s.margin>=.06?(s=$(r,n,s),!1===s.edge?null:s.t):null},combineParts:function(t){const e=t[0].parsed,n=Object.keys(e).filter(n=>e[n]&&e[n].length===e.rows&&"columns"!==n&&t.every(t=>t.parsed[n]&&t.parsed[n].length===t.parsed.rows)),o=t.map(t=>{const e=t.parsed.time,n=e[0],o=h(e,n+t.t0),r=Math.min(t.parsed.rows,h(e,n+t.t1));return[o,Math.max(o,r)]
-}),r=o.reduce((t,e)=>t+e[1]-e[0],0),s={rows:r,badRows:0,pausedRows:0,pauses:[],columns:e.columns,parts:[]};for(const l of n)s[l]=new e[l].constructor(r);let a=0,i=0;return t.forEach((t,e)=>{const[r,l]=o[e],c=t.parsed.time,u=c[r];s.parts.push({name:t.name,from:i,to:i+(l>r?c[l-1]-u:0),srcT0:u-c[0]});for(const o of n){const e=t.parsed[o]
+}),r=o.reduce((t,e)=>t+e[1]-e[0],0),s={rows:r,badRows:0,pausedRows:0,pauses:[],columns:e.columns,parts:[]};e._gyroBias!==void 0&&Object.defineProperty(s,"_gyroBias",{value:e._gyroBias,configurable:!0,writable:!0,enumerable:!1});for(const l of n)s[l]=new e[l].constructor(r);let a=0,i=0;return t.forEach((t,e)=>{const[r,l]=o[e],c=t.parsed.time,u=c[r];s.parts.push({name:t.name,from:i,to:i+(l>r?c[l-1]-u:0),srcT0:u-c[0]});for(const o of n){const e=t.parsed[o]
 ;if("time"===o)for(let t=r;t<l;t++)s.time[a+t-r]=c[t]-u+i;else s[o].set(e.subarray(r,l),a)}i+=6+(l>r?c[l-1]-u:0),a+=l-r}),s},linePoints:Y,FSC:s,FSF:a,ie:function(t,s,a){const i=n(),l=r(),c=o();a=a||i.analyze(t,s);const u=new Float64Array(t.rows);for(let e=0;e<t.rows;e++)u[e]=t.time[e]-t.time[0];let f=null;try{const e=l.re(t,["fax","fay","faz"],a.rate,20);e&&(f=e.acc)}catch(e){f=null}let h=[];try{
 h=c.gpsFixes(t,t.time[0])||[]}catch(e){h=[]}return{parsed:t,p:s,r:a,tp:u,imu:f,fixes:h,dur:u[u.length-1],travel:{F:s.frontTravel||150,R:s.rearTravel||150}}},digest:function(t){const e=t.r,n=Math.max(2,Math.ceil(t.dur*s)+1),o=w(b(e.time,e.front,0,s,n),2),r=w(b(e.time,e.rear,0,s,n),2),a=new Float64Array(e.rows);for(let s=0;s<e.rows;s++)a[s]=Math.abs(e.frontVel[s])+Math.abs(e.rearVel[s])
 ;const i=b(e.time,a,0,s,n),l=w(Float32Array.from(i,t=>Math.log1p(t/50)),1);let c=null;if(t.imu){const e=b(t.tp,t.imu,0,s,n,t=>(t-1)*(t-1));c=w(Float32Array.from(e,t=>Math.log1p(10*Math.sqrt(Math.max(0,t)))),1)}const u=Math.max(25,.3*(d(i,.9)||0)),f=new Uint8Array(n);for(let s=0;s<n;s++)f[s]=i[s]>u?1:0;const h={F:y(o,f),R:y(r,f),V:y(l,f)};c&&(h.A=y(c,f)),e.potOn&&!e.potOn.front&&delete h.F,
@@ -8562,7 +8733,7 @@ t:t.label,s:t.sub,danger:t.danger,chev:!1,onclick:()=>{n.close(),t.onclick&&setT
 })(),c=(t,e=1)=>null!=t&&isFinite(t)?Number(t).toFixed(e):"–",u=t=>t>1e6?(t/1e6).toFixed(1)+" MB":Math.max(1,Math.round(t/1e3))+" KB",f=t=>{if(!isFinite(t))return"–";t=Math.round(t);const e=Math.floor(t/60);return e?e+" min "+t%60+" s":t+" s"};function h(e,n,o){const r=t(e);r.textContent=n||"",r.className="msg"+(o?" "+o:"")}const d=()=>new Promise(t=>requestAnimationFrame(()=>setTimeout(t,0)))
 ;function p(t,e){return h(t,e,"busy"),d()}const m=t=>{const e=getComputedStyle(document.documentElement);let n=e.getPropertyValue(t).trim();const o=/^var\(\s*(--[\w-]+)\s*(?:,\s*([^)]*))?\)$/.exec(n);return o&&(n=e.getPropertyValue(o[1]).trim()||(o[2]||"").trim()),n};let g=[],b=o.get("selA",null),w=o.get("selB",null);const y=new Map;let M=null,k=null,v=null,S=!1;if(null==o.get("params",null))try{
 const t=JSON.parse(localStorage.getItem("suspensionAnalyzerSettings")||"null");if(t&&"object"==typeof t){const e={};["frontTravel","rearTravel","frontPotStroke","rearPotStroke","velocityFilterWindow","rearA","rearB","rearC","rearD","velocityWindow","velocityThreshold"].forEach(n=>{const o=parseFloat(t[n]);isFinite(o)&&(e[n]=o)}),["invertFront","invertRear"].forEach(n=>{
-"boolean"==typeof t[n]&&(e[n]=t[n])}),["savgol","moving_average","none"].includes(t.filterType)&&(e.filterType=t.filterType),Object.keys(e).length&&(o.set("params",e),S=!0)}}catch(e){}let x=Object.assign({},SA.DEFAULTS,o.get("params",{}));function A(t){setTimeout(()=>(t?t.querySelectorAll(".js-plotly-plot"):[]).forEach(t=>{
+"boolean"==typeof t[n]&&(e[n]=t[n])}),["savgol","moving_average","none"].includes(t.filterType)&&(e.filterType=t.filterType),Object.keys(e).length&&(o.set("params",e),S=!0)}}catch(e){}let x=Object.assign({},SA.DEFAULTS,null==o.get("params",null)&&null==o.get("bikes",null)?SA.NEW_BIKE:{},o.get("params",{}));function A(t){setTimeout(()=>(t?t.querySelectorAll(".js-plotly-plot"):[]).forEach(t=>{
 null!==t.offsetParent&&window.Plotly&&Promise.resolve(Plotly.Plots.resize(t)).catch(()=>{})}),30)}delete x.trimStart,delete x.trimEnd;const F={rides:"Rides",trails:"Trails",analyze:"Analyze",compare:"Compare",setup:"Settings"};let N=null;function P(n,r){if(r=r||{},N!==n&&!r.pop)try{N?(history.replaceState(Object.assign({},history.state,{v:N,y:window.scrollY}),""),history.pushState({v:n,
 from:r.from||null},"")):history.replaceState(Object.assign({},history.state,{v:n}),"")}catch(e){}const s=N!==n;if(N=n,document.querySelectorAll("nav.tabs button").forEach(t=>t.classList.toggle("on",t.dataset.view===n)),document.querySelectorAll("section.view").forEach(t=>t.classList.toggle("on",t.id==="view-"+n)),o.set("view",n),function(e,n){
 if(document.querySelectorAll(".backbar").forEach(t=>t.remove()),!n)return;const o=t("view-"+e);if(!o)return;const r=i("div",{class:"backbar"},i("button",{class:"btn small",type:"button",onclick:()=>history.back()},"← Back to "+n));o.prepend(r)}(n,r.pop?history.state&&history.state.from:r.from),!s||r.pop||r.keepScroll||window.scrollTo(0,0),A(t("view-"+n)),function(e){
@@ -8575,7 +8746,7 @@ for(const t of["medianFilterSize","velocityWindow","positionFilterWindow","veloc
 ;t("filterHelp").textContent="savgol"===e?"Position uses the position window. Velocity uses the Velocity window in Filtering & velocity below (velocity smoothing is only used by Moving average).":"moving_average"===e?"Position uses the position window; velocity uses the velocity window.":"No smoothing: position and velocity are shown as recorded, with only spikes removed."}let j=0
 ;document.querySelectorAll('[id^="p_"]').forEach(e=>e.addEventListener("change",()=>{const n=e.id.slice(2);if(L(),I(),/^(rear[ABCD]|rearTravel|frontTravel|shockStroke)$/.test(n)&&setTimeout(at,0),"showRawData"===n&&(t("rawToggle").checked=!!x.showRawData),n in E)return M&&"charts"===E[n]&&lr(M),M&&"balance"===E[n]&&pr(M),void h("paramMsg","Saved.","ok");x.autoReprocess&&M?(clearTimeout(j),
 j=setTimeout(Ro,250),h("paramMsg","Saved. Analyze updated"+(k?"; re-run Compare to apply there.":"."),"ok")):h("paramMsg","Saved. Re-run Analyze / Compare to apply.","ok")})),t("rawToggle").addEventListener("change",e=>{x.showRawData=e.target.checked,t("p_showRawData").checked=x.showRawData,o.set("params",x),M&&lr(M)}),t("btnResetParams").addEventListener("click",()=>{
-confirm("Reset all setup values to defaults?")&&(x=Object.assign({},SA.DEFAULTS),delete x.trimStart,delete x.trimEnd,o.set("params",x),st(),O(),zt(),h("paramMsg","Defaults restored.","ok"))}),t("linkageFile").addEventListener("change",t=>{const e=t.target.files[0];e&&(e.text().then(t=>{
+confirm("Reset all setup values to defaults?")&&(x=Object.assign({},SA.DEFAULTS,SA.NEW_BIKE),delete x.trimStart,delete x.trimEnd,o.set("params",x),st(),O(),zt(),h("paramMsg","Defaults restored.","ok"))}),t("linkageFile").addEventListener("change",t=>{const e=t.target.files[0];e&&(e.text().then(t=>{
 const e=[],n=[],r=t.trim().replace(/\r\n?/g,"\n").split("\n").filter(t=>t.trim()),s=r[0]||"",a=s.includes(";")?";":s.includes(",")?",":"\t",i=s.split(a).map(t=>t.trim().toLowerCase()).filter(t=>t);let l=i.findIndex(t=>t.includes("shock")||t.includes("compression")),c=i.findIndex(t=>t.includes("wheel")||t.includes("travel"));if(l<0&&(l=0),c<0&&(c=1),l===c&&(l=0,c=1),r.slice(1).forEach(t=>{
 const o=t.split(a).map(t=>t.trim()),r=parseFloat(o[l]),s=parseFloat(o[c]);isFinite(r)&&isFinite(s)&&(e.push(r),n.push(s))}),e.length<4)return void h("linkageMsg","Need at least 4 data points.","err");const u=[],f=[];for(let o=0;o<4;o++){u.push([]);for(let t=0;t<4;t++)u[o].push(e.reduce((e,n)=>e+Math.pow(n,o+t),0));f.push(e.reduce((t,e,r)=>t+Math.pow(e,o)*n[r],0))}
 const d=u.map((t,e)=>t.concat([f[e]]));for(let o=0;o<4;o++){let t=o;for(let e=o+1;e<4;e++)Math.abs(d[e][o])>Math.abs(d[t][o])&&(t=e);[d[o],d[t]]=[d[t],d[o]];for(let e=o+1;e<4;e++){const t=d[e][o]/d[o][o];for(let n=o;n<=4;n++)d[e][n]-=t*d[o][n]}}const p=new Array(4);for(let o=3;o>=0;o--){let t=d[o][4];for(let e=o+1;e<4;e++)t-=d[o][e]*p[e];p[o]=t/d[o][o]}let m=0,g=0;e.forEach((t,e)=>{
@@ -8816,14 +8987,14 @@ trimStart:po.window[0],trimEnd:po.window[1],fixedZero:t}),note:po.label}));const
 note:Rn(t.length,"lap")+" joined"+(t.length<s.length?" (laps with a stop or a cut left out)":"")+". Lap times and sectors are on the Laps tab.",sub:"laps"}}const l="laps"===i?s[0]:s.find(t=>"lap"+t.n===i);if(l)return{parsed:n,p:Object.assign(o,{trimStart:l.t0,trimEnd:l.t1,fixedZero:a}),note:"Lap "+l.n+" ("+zi(l.time)+")."}}if(t("trimBox").classList.toggle("hidden","whole"!==i),
 "whole"===i||!s.length)return s.length||"whole"===i||(t("anPart").value="whole",t("trimBox").classList.remove("hidden")),Object.assign(r(),{note:s.length?"":"No downhill runs found: showing the whole ride."});if("desc"===i&&s.length>1){const t=window.SEG.combineParts(s.map(t=>({parsed:n,t0:t.t0,t1:t.t1,name:n.name})));return t.name=n.name+" (descents)",{parsed:t,p:Object.assign(o,{fixedZero:a}),
 note:Rn(s.length,"run")+" joined."}}const l="desc"===i?s[0]:s[+i.slice(3)]||s[0];return{parsed:n,p:Object.assign(o,{trimStart:l.t0,trimEnd:l.t1,fixedZero:a}),note:"desc"===i?"":ko(l,s.indexOf(l),e)}}):(Bo(e,null),t("anPart").value="whole",t("trimBox").classList.remove("hidden"),Promise.resolve(r()))}(e,n).then(t=>(mo={id:e,one:t.parsed===n},t))).then(t=>{const e=Eo(t.parsed,t.p,t.note)
-;return e&&t.sub&&Ho(t.sub),e}).catch(t=>(console.error(t),h("anMsg",t.message,"err"),null))}let Co=null;function Eo(n,r,a){const u=performance.now(),f=SA.analyze(n,r);f.name=n.name;!f.potOn||f.potOn.front&&f.potOn.rear||f.potOn.front;const d=(f.zero&&f.zero.warn||[]).filter(t=>!(/direction looks reversed/.test(t)&&ce(f)));if(d.length&&d.join(" "),
+;return e&&t.sub&&Ho(t.sub),e}).catch(t=>(console.error(t),h("anMsg",t.message,"err"),null))}let Co=null;function Eo(n,r,a){const u=performance.now(),f=SA.analyze(n,r);f.name=n.name;!f.potOn||f.potOn.front&&f.potOn.rear||f.potOn.front;try{SA.imuDetectedUI(n,r)}catch(e){}const d=(f.zero&&f.zero.warn||[]).filter(t=>!/direction looks reversed/.test(t)).concat((()=>{try{return SA.potNotes(n,f,r,ce(f))}catch(e){return console.warn(e),[]}})());if(d.length&&d.join(" "),
 f.rows<10)return h("anMsg","Not enough data after trimming ("+f.rows+" rows).","err"),null;Object.defineProperty(f,"_parsed",{value:n,enumerable:!1});try{f.track=TRACK.build(n,f)}catch(e){console.warn(e),f.track={ok:!1,reason:"The GPS track could not be read ("+e.message+")."}}try{f.imu={frame:CMP.re(n,["fax","fay","faz"],f.rate,20),bar:CMP.re(n,["bax","bay","baz"],f.rate,20)}}catch(e){f.imu=null}
 try{f.harsh=SA.wt(n,f,r)}catch(e){console.warn(e),f.harsh=null}try{SA.packingHarshness(f,f.harsh)}catch(e){console.warn(e)}try{f.moments=window.MOMENTS?MOMENTS.detect(n,f,r):null}catch(e){console.warn("moments:",e),f.moments=null}M=f,t("anRate").textContent=Math.round(f.rate)+" Hz"+(x.rateOverride>0?" (override)":""),t("trimEnd").placeholder=c(n.time[n.rows-1]-n.time[0],1),Qo(f);try{ki()}catch(e){console.warn("advice:",e)}!function(e,n){const r=t("anSwap");if(Co=null,!r)return;r.textContent="",
 r.classList.add("hidden");const s=e.hitOrder,a="swapSeen:"+(n&&n.name||"");if(!s||"swapped"!==s.verdict||o.get(a,!1))return;const i=t("p_swapPots"),c=()=>{i&&(i.checked=!i.checked,i.dispatchEvent(new Event("change",{bubbles:!0})),x.autoReprocess||setTimeout(Ro,0))},u=()=>{if(o.set(a,!0),Co&&Co.isConnected){const t=Co;Co=null,t.remove()}};Co=l.notice({text:"Front and rear look swapped",btn:{
 label:"Fix",onclick:()=>l.actions("Front and rear look swapped",[{label:"Swap front and rear",sub:"Rear moved first on "+s.rear+" of "+(s.front+s.rear)+" rough stretches",onclick:c},{label:"They are right",onclick:u}])}})}(f,n),function(e,n,o,r){const a=t("anMsg");a.textContent="",a.className="annotes";const c=[]
 ;for(const t of["front","rear"])e.potOn&&!e.potOn[t]&&c.push([("front"===t?"Front":"Rear")+" sensor not connected","setup"]);for(const t of n){let e
-;(e=/^(\w+) sensor hits its end-stop at full extension \((\d+)%/.exec(t))?c.push([e[1]+" sensor out of range at full extension ("+e[2]+"% of the ride): sag is approximate","setup"]):(e=/^(\w+) sensor hits its end-stop when compressed \((\d+)%/.exec(t))?c.push([e[1]+" sensor out of range when compressed ("+e[2]+"% of the ride)","setup"]):(e=/^(\w+) sensor direction looks reversed/.exec(t))?c.push([e[1]+" sensor may be mounted the other way round","flip"+e[1]]):c.push([t.split(/\. /)[0].replace(/\.$/,""),"setup"])
-}const u=c.map(([e,n])=>({text:e,btn:"setup"===n?{label:"Settings",onclick:()=>P("setup")}:{label:"Flip it",onclick:()=>{const e=t("p_invert"+n.slice(4));e&&(e.checked=!e.checked,e.dispatchEvent(new Event("change",{bubbles:!0})),x.autoReprocess||setTimeout(Ro,0))}}}));Co&&u.unshift(Co),u.length&&a.append(l.notices(u)),s()||a.append(i("div",{class:"chartnote"
+;(e=/^(\w+) sensor hits its end-stop at full extension \((\d+)%/.exec(t))?c.push([e[1]+" sensor out of range at full extension ("+e[2]+"% of the ride): sag is approximate","setup"]):(e=/^(\w+) sensor hits its end-stop when compressed \((\d+)%/.exec(t))?c.push([e[1]+" sensor out of range when compressed ("+e[2]+"% of the ride)","setup"]):(e=/^(\w+) sensor direction looks reversed/.exec(t))?c.push(["Both"===e[1]?"Both sensors may be mounted the other way round":e[1]+" sensor may be mounted the other way round","flip"+e[1]]):c.push([t.split(/\. /)[0].replace(/\.$/,""),"setup"])
+}const u=c.map(([e,n])=>({text:e,btn:"setup"===n?{label:"Settings",onclick:()=>P("setup")}:{label:"Both"===n.slice(4)?"Flip both":"Flip it",onclick:()=>{for(const k of"Both"===n.slice(4)?["Front","Rear"]:[n.slice(4)]){const e=t("p_invert"+k);e&&(e.checked=!e.checked,e.dispatchEvent(new Event("change",{bubbles:!0})))}x.autoReprocess||setTimeout(Ro,0)}}}));Co&&u.unshift(Co),u.length&&a.append(l.notices(u)),s()||a.append(i("div",{class:"chartnote"
 },[o,"Done in "+(r/1e3).toFixed(1)+" s."].filter(Boolean).join(" ")))}(f,d,ce(f)&&/^No downhill runs/.test(a||"")?"":a,performance.now()-u);try{xo()}catch(e){}const p=t("procLogText");return p&&(p.textContent="Analyzed "+f.rows.toLocaleString()+" rows in "+Math.round(performance.now()-u)+" ms.\n"+p.textContent),f}function Oo(t){return t=Math.max(0,Math.round(t)),
 Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}t("btnAnalyze").addEventListener("click",()=>Ro()),t("anRide").addEventListener("change",()=>{Ne(),dt(),po=null,t("trimStart").value=0,t("trimEnd").value="",t("anPart").value="desc",t("anPart").dataset.ride="",Ro()}),t("anPart").addEventListener("change",()=>{po=null,t("trimBox").classList.toggle("hidden","whole"!==t("anPart").value),xo(),Ro()});{
 const e=t("anFullOnly");e.checked=So(),e.addEventListener("change",()=>{o.set("anFullOnly",e.checked),xo()})}const Lo=["charts","laps","map","imu","stats","events","balance","advanced"];let Io=o.get("anSub","charts");Lo.includes(Io)||(Io="charts");let jo=new Set;const _o={charts:t=>lr(t),laps:()=>qi(),map:()=>qr(),imu:t=>fr(t),stats:e=>function(e){const n=e.potOn||{front:!0,rear:!0},o=(Wo(e),
@@ -9647,12 +9818,15 @@ d&&(d.read="sensor"),d&&4===d.step&&(d.step=v()?3:2),U(),tt())):o<200&&setTimeou
     const sens = (end) => { const W = end === "front" ? "Front" : "Rear", raw = (end === "front") !== !!p.swapPots ? n.front : n.rear, inv = end === "front" ? p.invertFront : p.invertRear;
       let clip = null, nc = 0; if (raw && raw.length >= o + N) { clip = new Uint8Array(N); for (let i = 0; i < N; i++) { const v = inv ? 4095 - raw[o + i] : raw[o + i]; if (v <= 2) { clip[i] = 1; nc++; } else if (v >= 4093) { clip[i] = 2; nc++; } } }
       const ex = zw.map((t) => new RegExp("^" + W + " sensor hits its end-stop at full extension \\((\\d+)%").exec(t)).find(Boolean);
-      return { clip: nc ? clip : null, reversed: zw.some((t) => t.indexOf(W + " sensor direction looks reversed") === 0), endStopPct: ex ? +ex[1] : 0 }; };
+      // reversed: the app's pot-direction check (SA.potDir, v2026.12.08b) when the app has it, else the zero-check line
+      let rev = zw.some((t) => t.indexOf(W + " sensor direction looks reversed") === 0);
+      try { if (SA.potDir) { const d = SA.potDir(n, f, p), e = d && d[end]; if (e) rev = e.verdict === "reversed" || (e.verdict === "unsure" && rev); } } catch (e) {}
+      return { clip: nc ? clip : null, reversed: rev, endStopPct: ex ? +ex[1] : 0 }; };
     return { rideId: id, rideKey: ride && ride.key, runId, name: f.name || n.name || (ride && ride.name) || "", fs: f.rate, rows: N, time: f.time,
       trim: { t0: f.time[0], t1: f.time[N - 1], trimStart: p.trimStart, trimEnd: p.trimEnd }, sag: f.sag || null,
       front: f.potOn && f.potOn.front ? Object.assign({ pos: f.frontRaw, travel: p.frontTravel }, sens("front")) : null,
       rear: f.potOn && f.potOn.rear ? Object.assign({ pos: f.rearRaw, travel: p.rearTravel, stroke: p.shockStroke || null, leverage: lev, ratio: p.shockStroke > 0 ? p.rearTravel / p.shockStroke : p.rearB }, sens("rear")) : null,
-      imu: n.fax ? { acc: { x: sl(n.fax), y: sl(n.fay), z: sl(n.faz) }, gyro: n.gfx ? { x: sl(n.gfx), y: sl(n.gfy), z: sl(n.gfz) } : null, orientation: ori } : null,
+      imu: n.fax ? { acc: { x: sl(n.fax), y: sl(n.fay), z: sl(n.faz) }, gyro: n.gfx ? { x: sl(n.gfx), y: sl(n.gfy), z: sl(n.gfz) } : null, orientation: ori, detected: (() => { try { return SA.imuDesc ? SA.imuDesc(n, p).text : null; } catch (e) { return null; } })(), gyroBias: n._gyroBias || null } : null,
       gps: n.speed ? { speed: sl(n.speed), unit: (f.track && f.track.speedUnit) || "km/h" } : null,
       bike: bike ? { id: bike.id, name: bike.name, springF: p.springF || null, springR: p.springR || null, wheelbase: p.wheelbase, imuFromFront: p.imuFromFront, params: Object.assign({}, p) } : null,
       setup, rider: { massKg: null } };
