@@ -7148,7 +7148,7 @@ details.plainmore[open] > summary:after {
     <div id="advSet" class="setgrp" style="scroll-margin-top:110px"></div>
     <div class="ihead">About</div>
     <ul class="ilist">
-      <li><div class="irow static"><span class="tx"><span class="t">Version</span></span><span class="v" id="appVer">v2026.12.08b</span></div></li>
+      <li><div class="irow static"><span class="tx"><span class="t">Version</span></span><span class="v" id="appVer">v2026.12.08c</span></div></li>
       <li><div class="irow static wrap"><span class="tx"><span class="t">Offline</span><span class="s" id="offlineState"></span></span></div></li>
     </ul>
     </div>
@@ -9818,7 +9818,7 @@ d&&(d.read="sensor"),d&&4===d.step&&(d.step=v()?3:2),U(),tt())):o<200&&setTimeou
     const sens = (end) => { const W = end === "front" ? "Front" : "Rear", raw = (end === "front") !== !!p.swapPots ? n.front : n.rear, inv = end === "front" ? p.invertFront : p.invertRear;
       let clip = null, nc = 0; if (raw && raw.length >= o + N) { clip = new Uint8Array(N); for (let i = 0; i < N; i++) { const v = inv ? 4095 - raw[o + i] : raw[o + i]; if (v <= 2) { clip[i] = 1; nc++; } else if (v >= 4093) { clip[i] = 2; nc++; } } }
       const ex = zw.map((t) => new RegExp("^" + W + " sensor hits its end-stop at full extension \\((\\d+)%").exec(t)).find(Boolean);
-      // reversed: the app's pot-direction check (SA.potDir, v2026.12.08b) when the app has it, else the zero-check line
+      // reversed: the app's pot-direction check (SA.potDir, v2026.12.08c) when the app has it, else the zero-check line
       let rev = zw.some((t) => t.indexOf(W + " sensor direction looks reversed") === 0);
       try { if (SA.potDir) { const d = SA.potDir(n, f, p), e = d && d[end]; if (e) rev = e.verdict === "reversed" || (e.verdict === "unsure" && rev); } } catch (e) {}
       return { clip: nc ? clip : null, reversed: rev, endStopPct: ex ? +ex[1] : 0 }; };
